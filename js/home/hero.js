@@ -36,33 +36,10 @@ function inicia(secao, app) {
   const role = $(".hero-role", secao);
   const noite = $(".hero-noite", secao);
   const h1 = $("[data-hero-titulo]", secao);
-  let cruzaPx = 0;
-  const medeCruza = () => {
-    const w1 = h1 && h1.querySelector(".hp-i");
-    if (!w1 || !tela.offsetHeight) return false;
-    const cs = getComputedStyle(h1);
-    const c = document.createElement("canvas").getContext("2d");
-    c.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
-    const m = c.measureText((w1.textContent || "D").toUpperCase());
-    const L = parseFloat(cs.lineHeight) || parseFloat(cs.fontSize);
-    const tinta = texto.offsetTop + h1.offsetTop + (L - m.fontBoundingBoxAscent - m.fontBoundingBoxDescent) / 2 + m.fontBoundingBoxAscent - m.actualBoundingBoxAscent;
-    const fundo = objeto.offsetTop + tela.offsetTop + tela.offsetHeight;
-    const v = Math.max(0, Math.round(tinta - fundo + Math.max(7, L * 0.12)));
-    if (Math.abs(v - cruzaPx) < 1) return false;
-    cruzaPx = v;
-    tela.style.setProperty("--cruza", `${v}px`);
-    return true;
-  };
-  medeCruza();
-  const roCruza = new ResizeObserver(() => medeCruza());
-  roCruza.observe(palco);
   let pinoMontado = false;
+  const alturaNaMontagem = tela.offsetHeight;
   document.fonts?.ready.then(() => {
-    if (medeCruza() && pinoMontado) ScrollTrigger.refresh();
-  });
-  desfaz.push(() => {
-    roCruza.disconnect();
-    tela.style.removeProperty("--cruza");
+    if (pinoMontado && tela.offsetHeight !== alturaNaMontagem) ScrollTrigger.refresh();
   });
   if (primeira) {
     const marca = () => {
@@ -415,9 +392,10 @@ function inicia(secao, app) {
       ScrollTrigger.removeEventListener("refreshInit", posFaixas);
       Object.assign(faixas.style, { top: "", rowGap: "", transform: "" });
     });
-    let pinado = false, dentro = false;
+    let pinado = false, dentro = false, porCima = false;
     desfaz.push(() => {
       delete secao.dataset.pinado;
+      delete secao.dataset.porCima;
     });
     const origem = () => `50% ${tela.offsetTop + tela.offsetHeight / 2}px`;
     const campo = secao.dataset.campo || "";
@@ -464,6 +442,11 @@ function inicia(secao, app) {
           if (pinado) secao.dataset.pinado = "";
           else delete secao.dataset.pinado;
         }
+        if (p > 0.12 !== porCima) {
+          porCima = p > 0.12;
+          if (porCima) secao.dataset.porCima = "";
+          else delete secao.dataset.porCima;
+        }
         if (noPino() !== dentro) {
           dentro = noPino();
           mudouPino();
@@ -475,7 +458,7 @@ function inicia(secao, app) {
         t.fromTo(objeto, { y: 0, scale: 1, transformOrigin: origem }, { y: () => innerHeight * 0.52 - centro(), scale: escala, transformOrigin: origem, duration: 1, ease: "power1.inOut" }, 0);
         const kObj = (k, el) => el?.dataset.obj === "spryte" ? celular() ? 0.74 : 0.8 : celular() ? 0.8 : 0.88;
         const ALEM = { stud: 7, palco: 9, spryte: 29, sono: 6, interlude: 5 };
-        const sobe = (el) => 100 * cruzaPx / (el.offsetHeight || 1) + (ALEM[el.dataset.obj] || 0);
+        const sobe = (el) => ALEM[el.dataset.obj] || 0;
         t.fromTo([...objs.values()], { yPercent: 0, xPercent: 0, scale: 1 }, { yPercent: (k, el) => 3 - sobe(el), scale: kObj, xPercent: (k, el) => el.dataset.obj === "spryte" ? -9 : 0, transformOrigin: "50% 100%", duration: 0.6, ease: "power1.inOut" }, 0.12);
         const selo = objs.get("interlude")?.querySelector(".obj-selo");
         if (selo) t.fromTo(selo, { scale: 1 }, { scale: () => 1 / (escala() * kObj()), transformOrigin: "100% 100%", duration: 1, ease: "power1.inOut" }, 0);
