@@ -1,0 +1,54 @@
+@font-face {
+  font-family: "Urbanist";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../../fontes/urbanist/urbanist-latin-var.woff2") format("woff2"),
+       url("../../fontes/urbanist/Urbanist-VariableFont_wght.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("../../fontes/inter/inter-latin-var.woff2") format("woff2");
+}
+
+[data-cor="interlude"] {
+  --c-fundo: #F2F1ED;
+  --c-superficie: #FFFFFF;
+  --c-tinta: #16201C;
+  --c-tinta-2: #5C6A64;
+  --c-acento: #2F5D50;
+  --c-sobre-acento: #FFFFFF;
+  --c-linha: #E3E2DC;
+  --c-destaque: #D9A441;
+  --degrau-cor: #1F4A3F;
+}
+
+[data-tipo="interlude"] {
+  --t-titulo: "Urbanist", system-ui, sans-serif;
+  --t-texto: "Inter", system-ui, sans-serif;
+  --t-peso-titulo: 700;
+  --t-peso-texto: 400;
+  --t-tracking-titulo: -0.032em;
+  --t-altura-titulo: 1.08;
+  --t-caixa-titulo: none;
+  --t-tamanho-hero: clamp(2.5rem, 5.6vw, 5.25rem);
+  --t-largura-titulo: 100%;
+  --t-largura-texto: 100%;
+  --t-recursos: normal;
+  --t-escala-texto: 0.98;
+}
+
+[data-forma="interlude"] {
+  --f-raio: 999px;
+  --f-raio-g: 22px;
+  --f-raio-p: 999px;
+  --f-borda: 1px;
+  --f-sombra: 0 2px 7px rgba(22, 32, 28, 0.05);
+  --f-degrau: 0px;
+  --f-botao-altura: 54px;
+  --f-densidade: 1.05;
+}

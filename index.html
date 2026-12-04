@@ -1,0 +1,689 @@
+<!doctype html>
+<html lang="pt-BR" data-cor="bruno" data-tipo="bruno" data-forma="bruno" data-tema="bruno">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Bruno Medeiros de Oliveira, designer de produto que programa</title>
+  <meta name="description" content="Portfólio de Bruno Medeiros de Oliveira, designer de produto e engenheiro de software em Brasília.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Bruno Medeiros de Oliveira, designer de produto que programa">
+  <meta property="og:description" content="Desenho o sistema, escrevo o front e ponho agentes de IA pra construir junto.">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:url" content="https://brunomed.github.io/">
+  <meta property="og:image" content="https://brunomed.github.io/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Bruno Medeiros, designer de produto que programa, no campo índigo do portfólio.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://brunomed.github.io/">
+  <meta name="theme-color" content="#6331FB">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fontes/instrument-sans/InstrumentSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fontes/instrument-serif/instrument-serif-400-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fontes/geist-mono/geist-mono-500-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+  <link rel="stylesheet" href="css/sistema.css">
+
+  <link rel="stylesheet" href="css/temas/stud.tokens.css">
+  <link rel="stylesheet" href="css/temas/palco.tokens.css">
+  <link rel="stylesheet" href="css/temas/spryte.tokens.css">
+  <link rel="stylesheet" href="css/temas/virtualigned.tokens.css">
+  <link rel="stylesheet" href="css/temas/sono.tokens.css">
+  <link rel="stylesheet" href="css/temas/interlude.tokens.css">
+
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/troca.css">
+
+  <link rel="stylesheet" href="css/home/abertura.css">
+  <link rel="stylesheet" href="css/home/hero.css">
+  <link rel="stylesheet" href="css/home/pino.css">
+  <link rel="stylesheet" href="css/home/manifesto.css">
+  <link rel="stylesheet" href="css/home/camadas.css">
+  <link rel="stylesheet" href="css/home/trabalhos.css">
+  <link rel="stylesheet" href="css/home/como.css">
+  <link rel="stylesheet" href="css/home/numeros.css">
+  <link rel="stylesheet" href="css/home/sobre.css">
+  <link rel="stylesheet" href="css/home/videos.css">
+  <link rel="stylesheet" href="css/home/comeco.css">
+  <link rel="stylesheet" href="css/home/chamada.css">
+  <link rel="stylesheet" href="css/home/rodape.css">
+
+  <link rel="stylesheet" href="css/projeto.css">
+  <script>
+(function() {
+  var d = document.documentElement, h = location.hash.replace(/^#\/?/, "");
+  d.classList.add("js");
+  if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) || /[?&]dev\b/.test(location.search)) d.setAttribute("data-dev", "");
+  if (/^[a-z][a-z0-9-]*$/.test(h) && h !== "bruno") d.classList.add("cedo");
+})();
+  </script>
+  <script>
+(function() {
+  var d = document.documentElement;
+  try {
+    if (/[?&]abertura=0\b/.test(location.search)) return;
+    if (sessionStorage.getItem("portfolio-abriu")) return;
+    if (/^#\/?[a-z]/.test(location.hash)) return;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    d.classList.add("abre");
+  } catch (e) {
+    return;
+  }
+  var pula = function() {
+    var ab = document.getElementById("abertura");
+    if (!d.classList.contains("abre") || !ab || !ab.getAnimations || !document.getAnimations) return;
+    var fim = ab.getAnimations().filter(function(a) {
+      return a.animationName === "ab-fim";
+    })[0];
+    if (!fim || fim.currentTime == null) return;
+    var falta = 1510 - fim.currentTime;
+    if (falta < 60) return;
+    document.getAnimations().forEach(function(a) {
+      var t = a.effect && a.effect.target;
+      if (!a.animationName || !t || !t.closest) return;
+      if (t.closest("#abertura") || t.closest(".hero")) a.currentTime = (a.currentTime || 0) + falta;
+    });
+  };
+  requestAnimationFrame(function() {
+    requestAnimationFrame(function() {
+      if (performance.now() > 1200) pula();
+    });
+  });
+  document.addEventListener("DOMContentLoaded", function() {
+    if (performance.now() > 1500) pula();
+  });
+})();
+  </script>
+  <script src="js/vendor/gsap.min.js" defer></script>
+  <script src="js/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="js/vendor/ScrollSmoother.min.js" defer></script>
+  <script src="js/vendor/SplitText.min.js" defer></script>
+  <script src="js/vendor/Draggable.min.js" defer></script>
+  <script src="js/vendor/InertiaPlugin.min.js" defer></script>
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <div id="abertura" aria-hidden="true">
+    <div class="ab-cor"></div>
+    <div class="ab-tinta"></div>
+    <div class="ab-marca">
+      <svg class="ab-seta" viewBox="0 0 22 24" focusable="false"><path d="M2.5 1.8v17.6l4.6-4.4 3.3 7.2 3.1-1.4-3.2-7.1h6.5z" pathLength="1"/></svg>
+      <span class="ab-nome"><span class="ab-pilula"><i style="--i:0">B</i><i style="--i:1">r</i><i style="--i:2">u</i><i style="--i:3">n</i><i style="--i:4">o</i><i style="--i:5">&nbsp;</i><i style="--i:6">M</i><i style="--i:7">e</i><i style="--i:8">d</i><i style="--i:9">e</i><i style="--i:10">i</i><i style="--i:11">r</i><i style="--i:12">o</i><i style="--i:13">s</i></span></span>
+    </div>
+  </div>
+
+  <canvas id="fundo" aria-hidden="true"></canvas>
+
+  <header class="menu" id="menu" data-tom="escuro">
+    <a class="menu-marca" href="#/" data-ir="home" aria-label="Bruno Medeiros, início">Bruno Medeiros</a>
+    <div class="menu-acoes">
+      <a class="menu-link" href="#trabalhos" data-rola>Trabalhos</a>
+      <a class="botao" href="curriculo/Bruno-Medeiros-Curriculo.pdf" download>Currículo
+        <svg class="seta" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4.2 3H9v4.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg></a>
+      <button class="botao-menu" type="button" aria-label="Abrir o menu" aria-expanded="false" aria-controls="menu-painel" data-menu-abre><i></i><i></i></button>
+    </div>
+  </header>
+  <nav class="menu-painel" id="menu-painel" aria-label="Seções" data-tom="escuro" hidden>
+    <button class="botao-menu menu-fecha" type="button" aria-label="Fechar o menu" data-menu-fecha><i></i><i></i></button>
+    <ol>
+      <li><a href="#trabalhos" data-rola>Trabalhos <span>01</span></a></li>
+      <li><a href="#como" data-rola>Como eu trabalho <span>02</span></a></li>
+      <li><a href="#numeros" data-rola>Números <span>03</span></a></li>
+      <li><a href="#sobre" data-rola>Sobre <span>04</span></a></li>
+      <li><a href="#videos" data-rola>Vídeos com IA <span>05</span></a></li>
+      <li><a href="#comeco" data-rola>Começo <span>06</span></a></li>
+      <li><a href="#contato" data-rola>Contato <span>07</span></a></li>
+    </ol>
+    <div class="menu-painel-pe">
+      <a class="botao" href="curriculo/Bruno-Medeiros-Curriculo.pdf" download>Currículo em PDF
+        <svg class="seta" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4.2 3H9v4.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg></a>
+      <a class="botao botao--fio" href="https://www.linkedin.com/in/bruno-medeiros-630785205/" rel="me noopener" target="_blank" data-linkedin>LinkedIn</a>
+      <a class="botao botao--fio" href="https://github.com/brunomed" rel="me noopener" target="_blank">GitHub</a>
+      <a class="botao botao--fio" href="mailto:bruno.med.oliv@gmail.com" data-copia-email="bruno.med.oliv@gmail.com" aria-label="Copiar o e-mail bruno.med.oliv@gmail.com">Copiar e-mail</a>
+    </div>
+  </nav>
+
+  <div id="suave">
+    <div id="suave-conteudo">
+      <main id="conteudo" tabindex="-1">
+
+      <div class="vista" id="vista-home" data-escopo="home" data-cor="bruno" data-tipo="bruno" data-forma="bruno">
+
+        <section class="hero" id="inicio" data-secao="hero" data-tom="escuro" data-campo="indigo" aria-labelledby="hero-titulo">
+          <div class="hero-palco">
+
+            <div class="hero-noite" aria-hidden="true"></div>
+
+            <div class="hero-objeto" data-hero-objeto>
+              <div class="tela" data-tela data-projeto="stud" data-cor="stud" data-tipo="stud" data-forma="stud" data-papel="palco">
+                <div class="tela-camada tela-camada--atras" aria-hidden="true">
+                  <img class="tela-celular" src="midia/stud/trilha.webp" width="752" height="1600" alt="" decoding="async">
+                </div>
+                <a class="tela-quadro" href="#/stud" data-tela-quadro data-voce="Abrir STUD" aria-label="Abrir o projeto STUD">
+                  <span class="tela-rotulo" data-tela-rotulo>Cofundador e CDO<span class="sep"> · </span><span class="nq">2025 – hoje</span></span>
+                  <span class="tela-nome" data-tela-nome>STUD</span>
+                  <span class="tela-chao" aria-hidden="true"></span>
+                </a>
+                <div class="tela-obj ativo" data-obj="stud">
+                  <img class="obj-jaya" src="midia-hero/jaya-recorte-limpa.webp" width="650" height="1000" fetchpriority="high" alt="A Jaya, mascote do STUD, na pose oficial do manual da marca: coruja preta de bico e pés roxos." decoding="async">
+                </div>
+                <div class="tela-camada tela-camada--frente" aria-hidden="true">
+                  <div class="tela-chip" data-tela-chip>
+                    <span class="tela-chip-cab">Sistema · <b data-chip-nome>STUD</b></span>
+                    <ul class="tela-chip-cores" data-chip-cores>
+                      <li><i style="--amostra:#3C14A0"></i><b>Violeta</b><code>#3C14A0</code></li>
+                      <li><i style="--amostra:#F3F3F6"></i><b>Chão</b><code>#F3F3F6</code></li>
+                      <li><i style="--amostra:#FFB238"></i><b>Âmbar</b><code>#FFB238</code></li>
+                    </ul>
+                    <span class="tela-chip-pe" data-chip-pe><b>Urbanist 700</b><span>raio 24</span></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <a class="hero-passo" href="curriculo/Bruno-Medeiros-Curriculo.pdf" download data-hero-passo>
+              <svg class="hero-passo-fio" viewBox="0 0 128 236" preserveAspectRatio="none" aria-hidden="true"><path d="M1 21.5V231a4 4 0 0 0 4 4h118a4 4 0 0 0 4-4V5a4 4 0 0 0-4-4H110L94 21.5Z" fill="none" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke"/></svg>
+              <span class="rotulo rotulo--tinta hero-passo-aba">Próximo passo</span>
+              <svg class="hero-passo-icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 15.5V19a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span class="hero-passo-nome">Currículo</span>
+              <span class="numeral hero-passo-num">2</span>
+              <span class="rotulo rotulo--tinta hero-passo-leg"><span class="so-largo">Páginas em PDF</span><span class="so-celular">PDF, 2 páginas</span> ↓</span>
+            </a>
+
+            <div class="hero-texto">
+              <h1 class="titulo titulo--hero hero-titulo" id="hero-titulo" data-hero-titulo><span class="linha"><span class="hp"><span class="hp-i" style="--i:0">Designer</span></span> <span class="hp"><span class="hp-i" style="--i:1">de</span></span> <span class="hp"><span class="hp-i" style="--i:2">produto</span></span></span> <em class="linha"><span class="hp"><span class="hp-i" style="--i:3">que</span></span> <span class="hp"><span class="hp-i" style="--i:4">programa.</span></span></em></h1>
+              <p class="apoio hero-apoio" data-hero-apoio><span class="hp"><span class="hp-i" style="--i:0">Desenho</span></span> <span class="hp"><span class="hp-i" style="--i:1">o</span></span> <span class="hp"><span class="hp-i" style="--i:2">sistema,</span></span> <span class="hp"><span class="hp-i" style="--i:3">escrevo</span></span> <span class="hp"><span class="hp-i" style="--i:4">o</span></span> <span class="hp"><span class="hp-i" style="--i:5">front</span></span> <span class="hp"><span class="hp-i" style="--i:6">e</span></span> <span class="hp"><span class="hp-i" style="--i:7">ponho</span></span> <span class="hp"><span class="hp-i" style="--i:8">agentes</span></span> <span class="hp"><span class="hp-i" style="--i:9">de</span></span> <span class="hp"><span class="hp-i" style="--i:10">IA</span></span> <span class="hp"><span class="hp-i" style="--i:11">pra</span></span> <span class="hp"><span class="hp-i" style="--i:12">construir</span></span> <span class="hp"><span class="hp-i" style="--i:13">junto.</span></span></p>
+            </div>
+
+            <p class="rotulo rotulo--tinta hero-role" aria-hidden="true">Role <span>↓</span></p>
+          </div>
+        </section>
+
+        <section class="pino" id="pino" data-secao="pino" data-tom="escuro" aria-labelledby="pino-rotulo">
+          <div class="pino-palco">
+            <p class="rotulo rotulo--tinta pino-rotulo" id="pino-rotulo">Seis projetos, seis sistemas</p>
+
+            <div class="pino-faixas">
+              <p class="faixa faixa--serifa" data-faixa data-sentido="-1">
+                <span class="faixa-trilho" data-faixa-trilho>
+                  <span class="faixa-item">STUD · STUD conteúdo · Spryte Labs · Virtualigned · App de sono · Interlude ·&nbsp;</span><span class="faixa-item" aria-hidden="true">STUD · STUD conteúdo · Spryte Labs · Virtualigned · App de sono · Interlude ·&nbsp;</span>
+                </span>
+              </p>
+              <p class="faixa faixa--titulo" data-faixa data-sentido="1">
+                <span class="faixa-trilho" data-faixa-trilho>
+                  <span class="faixa-item">Produto · Design system · Front-end · Motion · Agentes de IA ·&nbsp;</span><span class="faixa-item" aria-hidden="true">Produto · Design system · Front-end · Motion · Agentes de IA ·&nbsp;</span>
+                </span>
+              </p>
+            </div>
+
+            <div class="pino-cartao" data-pino-cartao>
+              <div class="tela tela--p" data-tela data-projeto="spryte" data-cor="spryte" data-tipo="spryte" data-forma="spryte">
+                <a class="tela-quadro" href="#/spryte" data-tela-quadro data-voce="Abrir Spryte" aria-label="Abrir o projeto Spryte Labs">
+                  <span class="tela-rotulo" data-tela-rotulo>UI/UX Designer &amp; Software Engineer<span class="sep"> · </span><span class="nq">2024 – hoje</span></span>
+                  <span class="tela-nome" data-tela-nome>Spryte</span>
+                  <span class="tela-chao" aria-hidden="true"></span>
+                </a>
+                <div class="tela-obj ativo" data-obj="spryte">
+                  <img class="obj-spryte" src="midia-hero/spryte-trial-recorte.webp" width="974" height="1000" alt="O cartão escuro do Free Trial da Spryte Labs: 60 days, $0 e a régua dos 60 dias." decoding="async" loading="lazy">
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="manifesto" id="manifesto" data-secao="manifesto" data-tom="claro" aria-labelledby="manifesto-titulo">
+          <div class="manifesto-palco conteiner">
+            <p class="rotulo manifesto-rotulo">Como eu trabalho</p>
+            <h2 class="titulo titulo--manifesto manifesto-frase" id="manifesto-titulo" data-frase>Desenho o <em data-destaque="forma">sistema,</em> escrevo o <em data-destaque="tipo">front</em> e ponho <em data-destaque="todos">agentes de IA</em><br class="m-quebra"> pra construir junto.</h2>
+            <ol class="manifesto-colunas" data-colunas>
+              <li class="coluna-fio manifesto-coluna">
+                <span class="rotulo manifesto-n" aria-hidden="true">01</span>
+                <h3 class="titulo titulo--p">Sistema antes de tela</h3>
+                <p class="corpo corpo--2">Na Spryte escrevi os princípios do console: papéis de texto, grade de 4 px e tempos de movimento.</p>
+              </li>
+              <li class="coluna-fio manifesto-coluna">
+                <span class="rotulo manifesto-n" aria-hidden="true">02</span>
+                <h3 class="titulo titulo--p">Protótipo é código</h3>
+                <p class="corpo corpo--2">Na Spryte, cada pauta vira uma demo navegável antes de virar produto.</p>
+              </li>
+              <li class="coluna-fio manifesto-coluna">
+                <span class="rotulo manifesto-n" aria-hidden="true">03</span>
+                <h3 class="titulo titulo--p">Agentes com regra e revisão</h3>
+                <p class="corpo corpo--2">214 PRs mesclados, lidos no GitHub em 03/12/2026.</p>
+              </li>
+            </ol>
+          </div>
+        </section>
+
+        <section class="camadas" id="camadas" data-secao="camadas" data-tom="escuro" data-fundo="nao" aria-labelledby="camadas-titulo">
+          <div class="camadas-palco">
+            <div class="camadas-luz" aria-hidden="true"></div>
+            <div class="camadas-quadro" aria-hidden="true">
+              <div class="camadas-miolo">
+                <img class="camadas-poster" src="filme/camadas/poster.webp" alt="" width="1600" height="900" loading="lazy" decoding="async">
+                <canvas class="camadas-filme" data-d="1600x900x185" data-m="960x540x93"></canvas>
+              </div>
+            </div>
+
+            <div class="camadas-texto">
+              <div class="camadas-bloco camadas-bloco--inicio">
+                <p class="rotulo">Por dentro de uma tela</p>
+                <h2 class="titulo" id="camadas-titulo">Uma tela, <em>quatro camadas.</em></h2>
+              </div>
+              <div class="camadas-bloco camadas-bloco--fim">
+                <p class="titulo" role="heading" aria-level="3">Juntas, viram <em>o sistema.</em></p>
+                <p class="camadas-apoio">Cada projeto abaixo tem o seu. Clique num e o site inteiro troca de cor, tipo e forma.</p>
+                <p class="rotulo camadas-nota">Filme gerado com IA · anda com a rolagem</p>
+              </div>
+            </div>
+
+            <ol class="camadas-etiquetas" reversed>
+              <li data-agente="conteudo" style="--x:.79;--y:.27"><div class="camadas-item"><span class="camadas-n">04</span><h3>Conteúdo</h3><p>Texto e imagem do projeto.</p></div></li>
+              <li data-agente="tipo" style="--x:.79;--y:.455"><div class="camadas-item"><span class="camadas-n">03</span><h3>Tipo</h3><p>Uma família, uma escala.</p></div></li>
+              <li data-agente="cor" style="--x:.79;--y:.635"><div class="camadas-item"><span class="camadas-n">02</span><h3>Cor</h3><p>Fundo, tinta e um acento.</p></div></li>
+              <li data-agente="forma" style="--x:.79;--y:.815"><div class="camadas-item"><span class="camadas-n">01</span><h3>Forma</h3><p>Grade, raio e espaço.</p></div></li>
+            </ol>
+            <ul class="camadas-marcas" aria-hidden="true">
+              <li data-agente="cor" data-lado="esq" style="--x:.265;--y:.41"><span>Cor</span></li>
+              <li data-agente="tipo" style="--x:.735;--y:.31"><span>Tipo</span></li>
+              <li data-agente="forma" data-lado="esq" style="--x:.265;--y:.71"><span>Forma</span></li>
+              <li data-agente="conteudo" style="--x:.735;--y:.715"><span>Conteúdo</span></li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="trabalhos" id="trabalhos" data-secao="trabalhos" data-tom="escuro" aria-labelledby="trabalhos-titulo">
+          <div class="trabalhos-palco">
+            <div class="trabalhos-trilho" data-trilho>
+
+              <header class="trabalhos-abertura">
+                <p class="rotulo">Trabalhos</p>
+                <h2 class="trabalhos-titulo" id="trabalhos-titulo"><span class="linha">Seis projetos.</span> <em class="linha">Seis sistemas de&nbsp;design.</em></h2>
+                <p class="rotulo">Role · clique pra entrar</p>
+              </header>
+
+              <ol class="trabalhos-passos">
+                <li class="passo" data-passo data-projeto="stud">
+                  <a class="passo-link" href="#/stud" data-voce="Abrir STUD" aria-labelledby="trab-stud-nome trab-stud-linha" aria-describedby="trab-stud-quando">
+                    <span class="passo-regua rotulo" data-regua aria-hidden="true"><span>01 — STUD</span><i class="passo-traco" aria-hidden="true"></i><span id="trab-stud-quando"><span class="passo-cat">Produto · </span>2025 – hoje</span></span>
+                    <span class="passo-objeto objeto-stud" data-objeto data-cor="stud" data-forma="stud" data-papel="palco">
+                      <img class="objeto-celular objeto-celular--a" src="midia/stud/trilha.webp" width="752" height="1600" alt="A trilha de estudo do STUD: os níveis em verde, a sequência de dias e o capítulo Fundação." loading="lazy" decoding="async">
+                      <img class="objeto-celular objeto-celular--b" src="midia/stud/questao.webp" width="752" height="1600" alt="Uma questão no STUD: o enunciado e cinco alternativas sobre o fundo branco." loading="lazy" decoding="async">
+                    </span>
+                    <div class="passo-texto">
+                      <span class="numeral passo-num" aria-hidden="true">01</span>
+                      <div class="passo-sobre">
+                        <h3 class="passo-titulo"><span class="passo-nome" id="trab-stud-nome" data-tipo="stud">STUD</span></h3>
+                        <p class="passo-linha" id="trab-stud-linha">Criei a marca e as regras da Jaya, desenhei as telas e programei parte delas em React Native.</p>
+                      </div>
+                    </div>
+                  </a>
+                </li>
+
+                <li class="passo" data-passo data-projeto="palco">
+                  <a class="passo-link" href="#/palco" data-voce="Abrir STUD conteúdo" aria-labelledby="trab-palco-nome trab-palco-linha" aria-describedby="trab-palco-quando">
+                    <span class="passo-regua rotulo" data-regua aria-hidden="true"><span>02 — STUD conteúdo</span><i class="passo-traco" aria-hidden="true"></i><span id="trab-palco-quando"><span class="passo-cat">Conteúdo · </span>2026</span></span>
+                    <span class="passo-objeto objeto-palco" data-objeto data-cor="palco" data-forma="palco">
+                      <img class="objeto-capa objeto-capa--a" src="midia/palco/capa-estagio-probatorio.webp" width="720" height="1280" alt="Capa de Reels: A prova que dura três anos." loading="lazy" decoding="async">
+                      <img class="objeto-capa objeto-capa--b" src="midia/palco/capa-prf-3-motivos.webp" width="720" height="1280" alt="Capa de Reels: 3 motivos pra você não querer ser PRF." loading="lazy" decoding="async">
+                      <img class="objeto-capa objeto-capa--c" src="midia/palco/capa-lei-de-drogas.webp" width="720" height="1280" alt="Capa de Reels: Lei de Drogas em 30 segundos." loading="lazy" decoding="async">
+                    </span>
+                    <div class="passo-texto">
+                      <span class="numeral passo-num" aria-hidden="true">02</span>
+                      <div class="passo-sobre">
+                        <h3 class="passo-titulo"><span class="passo-nome" id="trab-palco-nome" data-tipo="palco">STUD conteúdo</span></h3>
+                        <p class="passo-linha" id="trab-palco-linha">A marca do STUD no Instagram e o estúdio de conteúdo com agentes de IA que a produz.</p>
+                      </div>
+                    </div>
+                  </a>
+                </li>
+
+                <li class="passo" data-passo data-projeto="spryte">
+                  <a class="passo-link" href="#/spryte" data-voce="Abrir Spryte" aria-labelledby="trab-spryte-nome trab-spryte-linha" aria-describedby="trab-spryte-quando">
+                    <span class="passo-regua rotulo" data-regua aria-hidden="true"><span>03 — Spryte Labs</span><i class="passo-traco" aria-hidden="true"></i><span id="trab-spryte-quando"><span class="passo-cat">UI/UX e código · </span>2024 – hoje</span></span>
+                    <span class="passo-objeto objeto-spryte" data-objeto data-cor="spryte" data-forma="spryte">
+                      <img class="objeto-anel" src="midia/spryte/benefits-anel-3x.webp" width="1467" height="1536" alt="O anel da página Benefits da Spryte Labs em volta da palavra You, no passo 6 de 7, com os segmentos em violeta e o botão Start my free trial." loading="lazy" decoding="async">
+                    </span>
+                    <div class="passo-texto">
+                      <span class="numeral passo-num" aria-hidden="true">03</span>
+                      <div class="passo-sobre">
+                        <h3 class="passo-titulo"><span class="passo-nome" id="trab-spryte-nome" data-tipo="spryte">Spryte Labs</span></h3>
+                        <p class="passo-linha" id="trab-spryte-linha">Na Spryte, agência de talentos de tecnologia, desenho e programo telas do talent console e páginas do site.</p>
+                      </div>
+                    </div>
+                  </a>
+                </li>
+
+                <li class="passo" data-passo data-projeto="virtualigned">
+                  <a class="passo-link" href="#/virtualigned" data-voce="Abrir Virtualigned" aria-labelledby="trab-virtualigned-nome trab-virtualigned-linha" aria-describedby="trab-virtualigned-quando">
+                    <span class="passo-regua rotulo" data-regua aria-hidden="true"><span>04 — Virtualigned</span><i class="passo-traco" aria-hidden="true"></i><span id="trab-virtualigned-quando"><span class="passo-cat">Design e desenvolvimento · </span>nov/2026</span></span>
+                    <span class="passo-objeto objeto-virtualigned" data-objeto data-cor="virtualigned" data-forma="virtualigned" data-papel="palco">
+
+                      <img class="objeto-va objeto-va--alinhador" src="midia-trabalhos/va-alinhador.webp" width="1200" height="867" alt="Objeto 3D do site: um alinhador transparente encaixado nos dentes da arcada." loading="lazy" decoding="async">
+                      <img class="objeto-va objeto-va--scanner" src="midia-trabalhos/va-scanner.webp" width="760" height="496" alt="Outro objeto 3D do site: o scanner intraoral." loading="lazy" decoding="async">
+                    </span>
+                    <div class="passo-texto">
+                      <span class="numeral passo-num" aria-hidden="true">04</span>
+                      <div class="passo-sobre">
+                        <h3 class="passo-titulo"><span class="passo-nome" id="trab-virtualigned-nome" data-tipo="virtualigned">Virtualigned</span></h3>
+                        <p class="passo-linha" id="trab-virtualigned-linha">Site de um serviço de ortodontia: dirigi o design e o motion, que o Claude Code escreveu, e liguei o pagamento. No ar em 27 dias.</p>
+                      </div>
+                    </div>
+                  </a>
+                </li>
+
+                <li class="passo" data-passo data-projeto="sono">
+                  <a class="passo-link" href="#/sono" data-voce="Abrir App de sono" aria-labelledby="trab-sono-nome trab-sono-linha" aria-describedby="trab-sono-quando">
+                    <span class="passo-regua rotulo" data-regua aria-hidden="true"><span>05 — App de sono</span><i class="passo-traco" aria-hidden="true"></i><span id="trab-sono-quando"><span class="passo-cat">Interface e front-end · </span>2025 – 2026</span></span>
+                    <span class="passo-objeto objeto-sono" data-objeto data-cor="sono" data-tipo="sono" data-forma="sono" data-papel="palco">
+
+                      <img class="objeto-cobre" src="midia-trabalhos/sono-fluxo.webp" width="1200" height="900" alt="Exemplo recriado do construtor de fluxos e do celular do paciente: à esquerda, os fluxos com o ponto de cor de cada um e os passos do fluxo aberto; à direita, o passo atual no celular, em vidro fosco sobre o gradiente do amanhecer." loading="lazy" decoding="async">
+                      <span class="objeto-nota">Exemplo recriado</span>
+                    </span>
+                    <div class="passo-texto">
+                      <span class="numeral passo-num" aria-hidden="true">05</span>
+                      <div class="passo-sobre">
+                        <h3 class="passo-titulo"><span class="passo-nome" id="trab-sono-nome" data-tipo="sono">App de sono</span></h3>
+                        <p class="passo-linha" id="trab-sono-linha">Plataforma de onboarding clínico de sono pra uma marca de saúde dos EUA: construtor de fluxos, admin e tela do paciente.</p>
+                      </div>
+                    </div>
+                  </a>
+                </li>
+
+                <li class="passo" data-passo data-projeto="interlude">
+                  <a class="passo-link" href="#/interlude" data-voce="Abrir Interlude" aria-labelledby="trab-interlude-nome trab-interlude-linha" aria-describedby="trab-interlude-quando">
+                    <span class="passo-regua rotulo" data-regua aria-hidden="true"><span>06 — Interlude</span><i class="passo-traco" aria-hidden="true"></i><span id="trab-interlude-quando"><span class="passo-cat">UX · TCC em dupla · </span>2025 – 2026</span></span>
+                    <span class="passo-objeto objeto-interlude" data-objeto data-cor="interlude" data-tipo="interlude" data-forma="interlude">
+                      <img class="objeto-celular objeto-celular--a" src="midia/interlude/conceito-datas.webp" width="741" height="1600" alt="Conceito da tela de datas do Interlude, gerado com IA sob a minha direção: o calendário de novembro com as duas cidades." loading="lazy" decoding="async">
+                      <img class="objeto-celular objeto-celular--b" src="midia/interlude/conceito-resultado.webp" width="741" height="1600" alt="Conceito da tela de resultado do Interlude, gerado com IA sob a minha direção: os dias, o mapa com a rota e a linha do tempo." loading="lazy" decoding="async">
+                      <span class="objeto-nota">Conceitos gerados com IA</span>
+                    </span>
+                    <div class="passo-texto">
+                      <span class="numeral passo-num" aria-hidden="true">06</span>
+                      <div class="passo-sobre">
+                        <h3 class="passo-titulo"><span class="passo-nome" id="trab-interlude-nome" data-tipo="interlude">Interlude</span></h3>
+                        <p class="passo-linha" id="trab-interlude-linha">TCC em dupla na UnB: app que monta roteiros de viagem. Dirigi o design e a pesquisa de UX.</p>
+                      </div>
+                    </div>
+                  </a>
+                </li>
+              </ol>
+
+              <div class="trabalhos-fim">
+                <p class="titulo trabalhos-fim-titulo"><span class="linha">Começo e</span> <span class="linha">outros trabalhos.</span></p>
+                <a class="botao trabalhos-fim-botao" href="#comeco" data-rola data-voce="Ver tudo">Ver tudo
+                  <svg class="seta" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4.2 3H9v4.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg></a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="como" id="como" data-secao="como" data-tom="claro" aria-labelledby="como-titulo">
+          <div class="conteiner secao como-palco">
+            <header class="como-cabeca">
+              <h2 class="titulo como-titulo" id="como-titulo" data-como-titulo><span class="linha">O processo</span> <span class="linha">cabe em</span> <em class="linha">três regras.</em></h2>
+              <div class="como-lado">
+                <p class="corpo como-apoio">Do standup ao PR: a pauta vira tela em código, o sistema vira regra escrita e os agentes trabalham com revisão.</p>
+                <a class="botao botao--fio" href="curriculo/Bruno-Medeiros-Curriculo.pdf" download data-magnetico>Baixar currículo
+                  <svg class="seta" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4.2 3H9v4.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg></a>
+              </div>
+            </header>
+
+            <ol class="como-cartoes" data-como-cartoes>
+
+              <li class="cartao-fio como-cartao" data-cartao data-demo="prototipo">
+                <svg class="como-icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 7 3.5 12l5 5M15.5 7l5 5-5 5M13.4 4.5l-2.8 15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <h3 class="titulo titulo--p como-cartao-titulo">Protótipo é <span data-rabisco>código.</span></h3>
+                <p class="corpo corpo--2">A pauta do standup vira uma tela em código com dados inventados, vai pra uma prévia e é revisada antes de virar&nbsp;PR. <button class="info" type="button" aria-label="Mais sobre protótipo em código" aria-describedby="balao" data-info="Na Spryte, cada pauta vira uma demo navegável antes de virar produto."><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 7.3v3.9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="8" cy="5" r=".95" fill="currentColor"/></svg></button></p>
+                <div class="como-demo demo-prototipo" data-demo-palco aria-hidden="true">
+                  <span class="demo-tela">
+                    <span class="demo-wire" data-demo-antes><i></i><i></i><i></i><i></i></span>
+                    <span class="demo-ui" data-demo-depois><b>Pauta do dia</b><i></i><i></i><i></i><em>Enviar</em></span>
+                  </span>
+                  <span class="rotulo demo-leg">Wireframe <span>→</span> tela em código</span>
+                </div>
+                <span class="rotulo rotulo--destaque cartao-fio__indice">01</span>
+              </li>
+
+              <li class="cartao-fio como-cartao" data-cartao data-demo="sistema">
+                <svg class="como-icone" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.5 8.5 4.25L12 12 3.5 7.75 12 3.5ZM3.5 12 12 16.25 20.5 12M3.5 16.25 12 20.5l8.5-4.25" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+                <h3 class="titulo titulo--p como-cartao-titulo"><span data-rabisco>Sistema</span> antes de tela: cor, tipo e forma.</h3>
+                <p class="corpo corpo--2">No STUD, a paleta, a tipografia e a regra de cor 60/30/10 viraram o manual de&nbsp;marca. <button class="info" type="button" aria-label="Mais sobre sistema de design" aria-describedby="balao" data-info="Na Spryte escrevi os princípios do console: cinco papéis de texto, grade de 4 px, tempos de movimento e a regra do (i)."><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 7.3v3.9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="8" cy="5" r=".95" fill="currentColor"/></svg></button></p>
+                <div class="como-demo demo-sistema" data-demo-palco aria-hidden="true">
+                  <span class="demo-botoes">
+                    <span class="demo-botao" data-demo-botao data-cor="bruno" data-tipo="bruno" data-forma="bruno">Começar</span>
+                    <span class="demo-botao" data-demo-botao data-cor="stud" data-tipo="stud" data-forma="stud">Começar</span>
+                    <span class="demo-botao" data-demo-botao data-cor="interlude" data-tipo="interlude" data-forma="interlude">Começar</span>
+                  </span>
+                  <span class="rotulo demo-leg">O mesmo botão em três sistemas</span>
+                </div>
+                <span class="rotulo rotulo--destaque cartao-fio__indice">02</span>
+              </li>
+
+              <li class="cartao-fio como-cartao" data-cartao data-demo="agentes">
+                <svg class="como-icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5 18.5 10l-5.8 1.7L10 17.5 5 3.5Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="m13 12 5.5 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                <h3 class="titulo titulo--p como-cartao-titulo">Agentes com regra e <span data-rabisco>revisão.</span></h3>
+                <p class="corpo corpo--2">Lotes noturnos com uma worktree por tarefa e regras escritas: nunca mesclar, nunca&nbsp;publicar. <button class="info" type="button" aria-label="Mais sobre agentes com revisão" aria-describedby="balao" data-info="Um revisor que nunca viu a peça caça defeito antes de qualquer coisa ir ao ar. 214 PRs mesclados, lidos no GitHub em 03/12/2026."><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 7.3v3.9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="8" cy="5" r=".95" fill="currentColor"/></svg></button></p>
+                <div class="como-demo demo-agentes" data-demo-palco aria-hidden="true">
+                  <span class="demo-raias">
+                    <span class="demo-raia" data-raia><span class="rotulo">Tarefa 1</span><i style="--raia:1"></i><b>✓</b></span>
+                    <span class="demo-raia" data-raia><span class="rotulo">Tarefa 2</span><i style="--raia:1"></i><b>✓</b></span>
+                    <span class="demo-raia" data-raia><span class="rotulo">Tarefa 3</span><i style="--raia:1"></i><b>✓</b></span>
+                    <span class="demo-raia demo-raia--revisor" data-raia><span class="rotulo">Revisor</span><i style="--raia:1"></i><b>✓</b></span>
+                  </span>
+                </div>
+                <span class="rotulo rotulo--destaque cartao-fio__indice">03</span>
+              </li>
+            </ol>
+          </div>
+        </section>
+
+        <section class="numeros-secao" id="numeros" data-secao="numeros" data-tom="escuro" aria-labelledby="numeros-titulo">
+          <div class="conteiner secao numeros-palco">
+            <h2 class="titulo numeros-titulo" id="numeros-titulo" data-numeros-titulo><span class="linha"><em>Resultado</em> que se confere,</span> <span class="linha">com data e <em>fonte.</em></span></h2>
+            <dl class="numeros numeros-grade" data-numeros>
+              <div><dt class="rotulo rotulo--tinta">PRs mesclados · <span class="n-fonte">GitHub, 03/12/2026</span></dt><dd data-odometro>214</dd></div>
+              <div><dt class="rotulo rotulo--tinta">Concurseiros no app do STUD · <span class="n-fonte">Instagram, 05/11/2026</span></dt><dd data-odometro>6.000</dd></div>
+              <div><dt class="rotulo rotulo--tinta">Reproduções do maior Reels do STUD · <span class="n-fonte">contagem pública, 01/12/2026</span></dt><dd data-odometro>249.576</dd></div>
+              <div><dt class="rotulo rotulo--tinta">Do início ao site do Virtualigned no ar · <span class="n-fonte">03/11 a 30/11/2026</span></dt><dd data-odometro>27 dias</dd></div>
+            </dl>
+          </div>
+        </section>
+
+        <section class="sobre" id="sobre" data-secao="sobre" data-tom="escuro" aria-labelledby="sobre-titulo">
+          <div class="conteiner secao sobre-grade">
+
+            <div class="sobre-quadro" data-foto="">
+              <p class="rotulo rotulo--tinta sobre-quadro-nome">Bruno Medeiros de Oliveira</p>
+              <ol class="sobre-ficha">
+                <li><i class="ficha-fio" aria-hidden="true"></i><span class="rotulo ficha-periodo">2022</span><span class="ficha-o-que"><b>UnB</b><span>Monitor de Algoritmos e Programação de Computadores</span></span></li>
+                <li><i class="ficha-fio" aria-hidden="true"></i><span class="rotulo ficha-periodo">2022 – 2024</span><span class="ficha-o-que"><b>Orc'estra Gamificação</b><span>Empresa júnior da UnB, de trainee a gerente de projetos</span></span></li>
+                <li><i class="ficha-fio" aria-hidden="true"></i><span class="rotulo ficha-periodo">03/2024 – hoje</span><span class="ficha-o-que"><b>Spryte Labs</b><span>UI/UX Designer &amp; Software Engineer, Nova York, remoto</span></span></li>
+                <li><i class="ficha-fio" aria-hidden="true"></i><span class="rotulo ficha-periodo">12/2025 – 08/2026</span><span class="ficha-o-que"><b>App de sono</b><span>Desenvolvimento do produto, 108 PRs mesclados</span></span></li>
+                <li><i class="ficha-fio" aria-hidden="true"></i><span class="rotulo ficha-periodo">12/2025 – hoje</span><span class="ficha-o-que"><b>STUD (Genius Tech)</b><span>Cofundador e CDO (Chief Design Officer)</span></span><i class="ficha-fio ficha-fio--pe" aria-hidden="true"></i></li>
+              </ol>
+            </div>
+            <div class="sobre-texto">
+              <p class="rotulo">Sobre · Brasília, DF</p>
+              <h2 class="titulo sobre-titulo" id="sobre-titulo" data-sobre-titulo><span class="linha">Designer.</span> <em class="linha">Engenheiro de software.</em> <span class="linha">Cofundador</span> <em class="linha sobre-titulo-tinta">do STUD.</em></h2>
+              <p class="corpo sobre-paragrafo">Engenharia de Software na UnB, com colação em 04/11/2026. Inglês (CIL, desde 2021) e espanhol (CIL, 2022). Nadador de 2012 a 2024, federado desde 2017, nos 50 m peito, em competições regionais e nacionais.</p>
+              <div class="sobre-botoes">
+                <a class="botao botao--fio" href="curriculo/Bruno-Medeiros-Curriculo.pdf" download>Currículo
+                  <svg class="seta" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4.2 3H9v4.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg></a>
+                <a class="botao botao--fio" href="https://www.linkedin.com/in/bruno-medeiros-630785205/" rel="me noopener" target="_blank" data-linkedin>LinkedIn
+                  <svg class="seta" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4.2 3H9v4.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg></a>
+                <a class="botao botao--fio" href="https://github.com/brunomed" rel="me noopener" target="_blank">GitHub
+                  <svg class="seta" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4.2 3H9v4.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg></a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="videos" id="videos" data-secao="videos" data-tom="claro" aria-labelledby="videos-titulo">
+          <div class="conteiner videos-cabeca">
+            <p class="rotulo rotulo--tinta">Vídeos com IA · STUD</p>
+            <h2 class="titulo videos-titulo" id="videos-titulo" data-videos-titulo><span class="linha">Vídeos pro STUD,</span> <span class="linha">dirigidos por mim,</span> <em class="linha">feitos com IA.</em></h2>
+          </div>
+          <div class="videos-janela" data-videos-janela>
+
+            <ol class="videos-tira" data-videos-tira data-tira data-voce="Arrastar">
+              <li class="cartao-fio video-cartao" data-video="arena-oab">
+                <a class="video-capa" data-voce="Ver com som" href="midia/videos/arena-oab.mp4" data-src="midia/videos/arena-oab.mp4" aria-label="Tocar o vídeo A arena da OAB, 0:20"><img src="midia/videos/arena-oab.webp" width="720" height="1280" alt="" loading="lazy" decoding="async"><span class="video-play" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4.5 2.8v10.4L13 8z" fill="currentColor"/></svg><span class="video-som">Sem som<span class="video-som-mais"> · ouvir</span></span></span></a>
+                <div class="video-texto">
+                  <h3 class="video-titulo">A arena da OAB</h3>
+                  <p class="video-mostra">A Jaya encara a estátua do 40, corta o chefão com o celular e a cena vira a trilha da OAB no app.</p>
+                  <p class="rotulo video-feito">Feito com IA <button class="info" type="button" aria-label="Com que ferramentas" aria-describedby="balao" data-info="Nano Banana Pro, Seedance 2.5 (Higgsfield), ElevenLabs e motor próprio em HTML e GSAP."><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 7.3v3.9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="8" cy="5" r=".95" fill="currentColor"/></svg></button></p>
+                </div>
+                <span class="rotulo rotulo--destaque cartao-fio__indice">0:20</span>
+              </li>
+              <li class="cartao-fio video-cartao" data-video="preco-escondido">
+                <a class="video-capa" data-voce="Ver com som" href="midia/videos/preco-escondido.mp4" data-src="midia/videos/preco-escondido.mp4" aria-label="Tocar o vídeo O preço escondido, 0:20"><img src="midia/videos/preco-escondido.webp" width="720" height="1280" alt="" loading="lazy" decoding="async"><span class="video-play" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4.5 2.8v10.4L13 8z" fill="currentColor"/></svg><span class="video-som">Sem som<span class="video-som-mais"> · ouvir</span></span></span></a>
+                <div class="video-texto">
+                  <h3 class="video-titulo">O preço escondido</h3>
+                  <p class="video-mostra">Atuação só com o corpo: a Jaya acorrenta o ingresso da Black Friday, espia o preço e pede silêncio, e o filme fecha no visual do app.</p>
+                  <p class="rotulo video-feito">Feito com IA <button class="info" type="button" aria-label="Com que ferramentas" aria-describedby="balao" data-info="Nano Banana Pro e Seedance 2.5 (Higgsfield)."><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 7.3v3.9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="8" cy="5" r=".95" fill="currentColor"/></svg></button></p>
+                </div>
+                <span class="rotulo rotulo--destaque cartao-fio__indice">0:20</span>
+              </li>
+              <li class="cartao-fio video-cartao" data-video="prf-3-motivos">
+                <a class="video-capa" data-voce="Ver com som" href="midia/videos/prf-3-motivos.mp4" data-src="midia/videos/prf-3-motivos.mp4" aria-label="Tocar o vídeo 3 motivos pra você não querer ser PRF, 0:19"><img src="midia/videos/prf-3-motivos.webp" width="720" height="1280" alt="" loading="lazy" decoding="async"><span class="video-play" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4.5 2.8v10.4L13 8z" fill="currentColor"/></svg><span class="video-som">Sem som<span class="video-som-mais"> · ouvir</span></span></span></a>
+                <div class="video-texto">
+                  <h3 class="video-titulo">3 motivos pra você não querer ser PRF</h3>
+                  <p class="video-mostra">Animação 3D de blocos escrita em código por agentes de IA, com narração sincronizada palavra por palavra na tela.</p>
+                  <p class="rotulo video-feito">Feito com IA <button class="info" type="button" aria-label="Com que ferramentas" aria-describedby="balao" data-info="Reels Animados Pro (three.js e HyperFrames), ElevenLabs e Claude Code."><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 7.3v3.9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="8" cy="5" r=".95" fill="currentColor"/></svg></button></p>
+                </div>
+                <span class="rotulo rotulo--destaque cartao-fio__indice">0:19</span>
+              </li>
+              <li class="cartao-fio video-cartao" data-video="estagio-probatorio">
+                <a class="video-capa" data-voce="Ver com som" href="midia/videos/estagio-probatorio.mp4" data-src="midia/videos/estagio-probatorio.mp4" aria-label="Tocar o vídeo A prova que dura três anos, 0:19"><img src="midia/videos/estagio-probatorio.webp" width="720" height="1280" alt="" loading="lazy" decoding="async"><span class="video-play" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4.5 2.8v10.4L13 8z" fill="currentColor"/></svg><span class="video-som">Sem som<span class="video-som-mais"> · ouvir</span></span></span></a>
+                <div class="video-texto">
+                  <h3 class="video-titulo">A prova que dura três anos</h3>
+                  <p class="video-mostra">Explicativo 3D narrado que transforma o estágio probatório numa estrada da posse até a estabilidade.</p>
+                  <p class="rotulo video-feito">Feito com IA <button class="info" type="button" aria-label="Com que ferramentas" aria-describedby="balao" data-info="Estúdio 3D Explicado (Remotion e three.js), ElevenLabs e Claude Code."><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 7.3v3.9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="8" cy="5" r=".95" fill="currentColor"/></svg></button></p>
+                </div>
+                <span class="rotulo rotulo--destaque cartao-fio__indice">0:19</span>
+              </li>
+              <li class="cartao-fio video-cartao" data-video="casal-ep2">
+                <a class="video-capa" data-voce="Ver com som" href="midia/videos/casal-ep2.mp4" data-src="midia/videos/casal-ep2.mp4" aria-label="Tocar o vídeo Casal concurseiro, ep. 2: horas de estudo, 0:18"><img src="midia/videos/casal-ep2.webp" width="720" height="1280" alt="" loading="lazy" decoding="async"><span class="video-play" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4.5 2.8v10.4L13 8z" fill="currentColor"/></svg><span class="video-som">Sem som<span class="video-som-mais"> · ouvir</span></span></span></a>
+                <div class="video-texto">
+                  <h3 class="video-titulo">Casal concurseiro, ep. 2: horas de estudo</h3>
+                  <p class="video-mostra">Micro-novela com elenco gerado por IA que termina na tela real do app.</p>
+                  <p class="rotulo video-feito">Feito com IA <button class="info" type="button" aria-label="Com que ferramentas" aria-describedby="balao" data-info="Midjourney, Seedance 2.5 (Higgsfield) e motor próprio em HTML e GSAP."><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 7.3v3.9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="8" cy="5" r=".95" fill="currentColor"/></svg></button></p>
+                </div>
+                <span class="rotulo rotulo--destaque cartao-fio__indice">0:18</span>
+              </li>
+              <li class="cartao-fio video-cartao" data-video="marco-2mil">
+                <a class="video-capa" data-voce="Ver com som" href="midia/videos/marco-2mil.mp4" data-src="midia/videos/marco-2mil.mp4" aria-label="Tocar o vídeo Não. Não. Não. Sim! (2.000 seguidores), 0:13"><img src="midia/videos/marco-2mil.webp" width="720" height="1280" alt="" loading="lazy" decoding="async"><span class="video-play" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4.5 2.8v10.4L13 8z" fill="currentColor"/></svg><span class="video-som">Sem som<span class="video-som-mais"> · ouvir</span></span></span></a>
+                <div class="video-texto">
+                  <h3 class="video-titulo">Não. Não. Não. Sim! (2.000 seguidores)</h3>
+                  <p class="video-mostra">A Jaya confere o contador de madrugada e, no 2.000, atravessa o telhado e vira fogos violeta.</p>
+                  <p class="rotulo video-feito">Feito com IA <button class="info" type="button" aria-label="Com que ferramentas" aria-describedby="balao" data-info="Seedance 2.5 (Higgsfield)."><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 7.3v3.9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="8" cy="5" r=".95" fill="currentColor"/></svg></button></p>
+                </div>
+                <span class="rotulo rotulo--destaque cartao-fio__indice">0:13</span>
+              </li>
+            </ol>
+          </div>
+        </section>
+
+        <section class="comeco" id="comeco" data-secao="comeco" data-tom="escuro" aria-labelledby="comeco-titulo">
+          <div class="conteiner secao comeco-palco">
+
+            <div class="comeco-esq">
+              <p class="rotulo comeco-rotulo">Começo e outros trabalhos</p>
+              <h2 class="titulo comeco-titulo" id="comeco-titulo" data-comeco-titulo><span class="linha">Onde</span> <em class="linha">começou.</em></h2>
+              <ol class="barras comeco-barras" data-comeco-barras>
+                <li data-grupo="Começo"><button class="comeco-barra" type="button" id="comeco-b1" aria-controls="comeco-cartao comeco-l1"><b>Vambora!</b><span class="rotulo">2022</span></button><p class="comeco-linha" id="comeco-l1">Caronas entre alunos da UnB, num time de sete: o protótipo de baixa fidelidade e as rotas de usuário e de carona no back-end.</p></li>
+                <li data-grupo="Começo"><button class="comeco-barra" type="button" id="comeco-b2" aria-controls="comeco-cartao comeco-l2"><b>Tabeçai</b><span class="rotulo">2023</span></button><p class="comeco-linha" id="comeco-l2">Fluxo de caixa pra lojas de açaí, na disciplina de Requisitos: a página de login e o modal de alerta.</p></li>
+                <li data-grupo="Começo"><button class="comeco-barra" type="button" id="comeco-b3" aria-controls="comeco-cartao comeco-l3"><b>Au Encontro!</b><span class="rotulo">2023</span></button><p class="comeco-linha" id="comeco-l3">App sem fins lucrativos pra reunir quem perdeu, achou ou quer ajudar a achar um animal. Concebi e gerenciei na empresa júnior.</p></li>
+                <li data-grupo="Começo"><button class="comeco-barra" type="button" id="comeco-b4" aria-controls="comeco-cartao comeco-l4"><b>Instituto Butantan</b><span class="rotulo">Estudo</span></button><p class="comeco-linha" id="comeco-l4">Redesign pessoal do site: consistência, notícias com imagem e autor, e o “Fato ou Fake” como jogo. Sem vínculo com o instituto.</p></li>
+                <li data-grupo="Começo"><button class="comeco-barra" type="button" id="comeco-b5" aria-controls="comeco-cartao comeco-l5"><b>AliExpress</b><span class="rotulo">Estudo</span></button><p class="comeco-linha" id="comeco-l5">Meu primeiro design, em grupo, na disciplina de IHC: consistência e reconhecimento em vez de lembrança. Sem vínculo com a marca.</p></li>
+                <li data-grupo="Outros trabalhos"><button class="comeco-barra" type="button" id="comeco-b6" aria-controls="comeco-cartao comeco-l6"><b>Portal de energia dos EUA</b><span class="rotulo">2026</span></button><p class="comeco-linha" id="comeco-l6">Redesenhei um portal de demand response em desktop e celular, com um kit em código e um time de agentes de IA que eu dirigi, e fiz o demo de um app de pontos.</p></li>
+                <li data-grupo="Outros trabalhos"><button class="comeco-barra" type="button" id="comeco-b7" aria-controls="comeco-cartao comeco-l7"><b>App de benefícios pra motoristas</b><span class="rotulo">2026</span></button><p class="comeco-linha" id="comeco-l7">Explorei três direções de símbolo e um estudo de ícone com 21 propostas, e fiz o deck de apresentação e dois vídeos de 30 s.</p></li>
+                <li data-grupo="Outros trabalhos"><button class="comeco-barra" type="button" id="comeco-b8" aria-controls="comeco-cartao comeco-l8"><b>Plataforma de prova adaptada</b><span class="rotulo">2026</span></button><p class="comeco-linha" id="comeco-l8">Dirigi o deck de vendas, com duas versões num arquivo só e o modo conforto da prova aplicado ao próprio deck.</p></li>
+                <li data-grupo="Outros trabalhos"><button class="comeco-barra" type="button" id="comeco-b9" aria-controls="comeco-cartao comeco-l9"><b>Landing de uma escola de concursos</b><span class="rotulo">2026</span></button><p class="comeco-linha" id="comeco-l9">Refiz em um dia a página de captura da Black Friday: três direções, formulário acima da dobra e a oferta tarjada até a live.</p></li>
+              </ol>
+            </div>
+            <aside class="comeco-cartao" id="comeco-cartao" data-tom="claro" aria-label="O projeto escolhido na lista" hidden>
+              <p class="rotulo comeco-cartao-rot"><span data-cartao-grupo>Começo</span> · <span data-cartao-ano>2022</span></p>
+              <div class="comeco-cartao-miolo" data-cartao-miolo>
+                <h3 class="comeco-cartao-nome" data-cartao-nome>Vambora!</h3>
+                <p class="comeco-cartao-linha" data-cartao-linha>Caronas entre alunos da UnB, num time de sete: o protótipo de baixa fidelidade e as rotas de usuário e de carona no back-end.</p>
+              </div>
+              <p class="rotulo comeco-cartao-pe"><span data-cartao-indice>01</span> / 09</p>
+            </aside>
+          </div>
+        </section>
+
+        <section class="chamada" id="contato" data-secao="chamada" data-tom="claro" aria-labelledby="chamada-titulo">
+          <div class="conteiner chamada-palco">
+            <p class="rotulo rotulo--tinta chamada-rotulo">Contato</p>
+            <h2 class="titulo titulo--hero chamada-titulo" id="chamada-titulo" data-chamada-titulo><span class="linha">Vamos</span> <em class="linha">construir</em> <span class="linha">alguma coisa?</span></h2>
+            <div class="chamada-botoes">
+              <a class="botao botao--g" href="mailto:bruno.med.oliv@gmail.com" data-copia-email="bruno.med.oliv@gmail.com" data-magnetico aria-label="Copiar o e-mail bruno.med.oliv@gmail.com">Copiar e-mail
+                <svg class="seta" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 4V1.6h6.4V8H8M1.6 4H8v6.4H1.6Z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg></a>
+              <a class="botao botao--g botao--fio" href="curriculo/Bruno-Medeiros-Curriculo.pdf" download data-magnetico>Baixar currículo
+                <svg class="seta" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4.2 3H9v4.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg></a>
+            </div>
+            <p class="chamada-email"><a class="chamada-endereco" href="mailto:bruno.med.oliv@gmail.com" data-copia-email="bruno.med.oliv@gmail.com" data-email-texto aria-label="Copiar o e-mail bruno.med.oliv@gmail.com">bruno.med.oliv@gmail.com</a></p>
+          </div>
+        </section>
+
+        <section class="rodape" id="rodape" data-secao="rodape" data-tom="escuro" aria-labelledby="rodape-titulo">
+          <div class="rodape-campo">
+            <div class="rodape-cartao" data-rodape-cartao>
+              <svg class="rodape-aba" viewBox="0 0 400 44" preserveAspectRatio="none" aria-hidden="true"><path d="M0 44C34 44 46 38 62 22 78 6 92 0 120 0h160c28 0 42 6 58 22 16 16 28 22 62 22Z"/></svg>
+              <h2 class="titulo rodape-titulo" id="rodape-titulo" data-rodape-titulo><span class="linha">Design que já nasce</span> <em class="linha">em código.</em></h2>
+              <div class="rodape-colunas">
+                <nav class="rodape-col" aria-label="Seções do site">
+                  <p class="rotulo">Navegar</p>
+                  <ul>
+                    <li><a href="#trabalhos" data-rola>Trabalhos</a></li>
+                    <li><a href="#como" data-rola>Como eu trabalho</a></li>
+                    <li><a href="#numeros" data-rola>Números</a></li>
+                    <li><a href="#sobre" data-rola>Sobre</a></li>
+                    <li><a href="#videos" data-rola>Vídeos com IA</a></li>
+                    <li><a href="#comeco" data-rola>Começo</a></li>
+                  </ul>
+                </nav>
+                <div class="rodape-figura" data-rodape-figura aria-hidden="true">
+                  <div class="rodape-figura-miolo" data-rodape-miolo>
+                    <svg class="rodape-seta" viewBox="0 0 22 24" focusable="false"><path d="M2.5 1.8v17.6l4.6-4.4 3.3 7.2 3.1-1.4-3.2-7.1h6.5z"/></svg>
+                    <span class="rodape-pilula" data-rodape-pilula>Bruno Medeiros</span>
+                  </div>
+                </div>
+                <div class="rodape-col">
+                  <p class="rotulo">Falar comigo</p>
+                  <ul>
+                    <li><a href="https://www.linkedin.com/in/bruno-medeiros-630785205/" rel="me noopener" target="_blank" data-linkedin>LinkedIn</a></li>
+                    <li><a href="https://github.com/brunomed" rel="me noopener" target="_blank">GitHub</a></li>
+                    <li><a class="rodape-email" href="mailto:bruno.med.oliv@gmail.com" data-copia-email="bruno.med.oliv@gmail.com" data-email-texto aria-label="Copiar o e-mail bruno.med.oliv@gmail.com">bruno.med.oliv@gmail.com</a></li>
+                  </ul>
+                </div>
+              </div>
+              <p class="rodape-faixa" data-faixa aria-hidden="true"><span class="faixa-trilho"><span class="faixa-item">Engenharia de Software, UnB · Brasília, DF · Inglês e espanhol · Nadador de 2012 a 2024 ·&nbsp;Engenharia de Software, UnB · Brasília, DF · Inglês e espanhol · Nadador de 2012 a 2024 ·&nbsp;</span></span></p>
+              <a class="botao botao--g rodape-botao" href="curriculo/Bruno-Medeiros-Curriculo.pdf" download data-magnetico>Baixar currículo
+                  <svg class="seta" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4.2 3H9v4.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg></a>
+            </div>
+            <div class="rodape-pe">
+              <p class="rodape-pe-linha"><b>© 2026 Bruno Medeiros de Oliveira.</b> HTML, CSS e JS, sem build. Escrito com agentes de IA sob a minha direção.</p>
+              <a class="rodape-topo" href="#inicio" data-rola>Voltar ao topo ↑</a>
+              <p class="rotulo rodape-credito">Letras: Instrument Sans, Instrument Serif e Geist Mono, licença OFL</p>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="vista" id="vista-projeto" data-escopo="projeto" data-cor="bruno" data-tipo="bruno" data-forma="bruno" hidden></div>
+
+      </main>
+    </div>
+  </div>
+
+  <div id="cursores" aria-hidden="true"></div>
+  <div id="cortina" aria-hidden="true"></div>
+  <div class="balao" id="balao" role="tooltip" hidden></div>
+  <div id="aviso" role="status" aria-live="polite"></div>
+</body>
+</html>

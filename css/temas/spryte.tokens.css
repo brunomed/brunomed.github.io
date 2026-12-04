@@ -1,0 +1,46 @@
+@font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url("../../fontes/ibm-plex-mono/ibm-plex-mono-400-latin.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 500; font-display: swap;
+  src: url("../../fontes/ibm-plex-mono/ibm-plex-mono-500-latin.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 700; font-display: swap;
+  src: url("../../fontes/ibm-plex-mono/ibm-plex-mono-700-latin.woff2") format("woff2"); }
+
+[data-cor="spryte"] {
+  --c-fundo: #F4F4F0;
+  --c-superficie: #FFFFFF;
+  --c-tinta: #0D0D0D;
+  --c-tinta-2: #6B6B6B;
+  --c-acento: #6449FF;
+  --c-sobre-acento: #FFFFFF;
+  --c-linha: #D8D5CE;
+  --c-destaque: #EFECFF;
+  --degrau-cor: #0D0D0D;
+}
+
+.p-proximo[data-cor="spryte"] .p-proximo-frase { color: var(--c-tinta); }
+
+[data-tipo="spryte"] {
+  --t-titulo: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --t-texto: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --t-peso-titulo: 700;
+  --t-peso-texto: 400;
+  --t-tracking-titulo: -0.01em;
+  --t-altura-titulo: 1.08;
+  --t-caixa-titulo: none;
+  --t-tamanho-hero: clamp(2rem, 4.6vw, 4.4rem);
+  --t-largura-titulo: 100%;
+  --t-largura-texto: 100%;
+  --t-recursos: "ss01", "cv11", "zero";
+  --t-escala-texto: 0.9;
+}
+
+[data-forma="spryte"] {
+  --f-raio: 3px;
+  --f-raio-g: 4px;
+  --f-raio-p: 2px;
+  --f-borda: 1px;
+  --f-sombra: 0 0 0 0 transparent;
+  --f-degrau: 0px;
+  --f-botao-altura: 36px;
+  --f-densidade: 0.9;
+}

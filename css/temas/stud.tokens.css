@@ -1,0 +1,59 @@
+@font-face {
+  font-family: "Urbanist";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../../fontes/urbanist/urbanist-latin-var.woff2") format("woff2"),
+       url("../../fontes/urbanist/Urbanist-VariableFont_wght.ttf") format("truetype");
+}
+
+[data-cor="stud"] {
+  --c-fundo: #F3F3F6;
+  --c-superficie: #FFFFFF;
+  --c-tinta: #0F162E;
+  --c-tinta-2: #626779;
+  --c-acento: #3C14A0;
+  --c-sobre-acento: #FFFFFF;
+  --c-linha: #E6DDF8;
+  --c-destaque: #FFB238;
+  --degrau-cor: #1C0063;
+}
+
+[data-papel="palco"][data-cor="stud"],
+[data-papel="palco"] [data-cor="stud"] {
+  --c-fundo: #F4EFFC;
+  --c-superficie: #FFFFFF;
+  --c-tinta: #0F162E;
+  --c-tinta-2: #626779;
+  --c-acento: #3C14A0;
+  --c-sobre-acento: #FFFFFF;
+  --c-linha: #E6DDF8;
+  --c-destaque: #FFB238;
+  --degrau-cor: #1C0063;
+}
+
+[data-tipo="stud"] {
+  --t-titulo: "Urbanist", system-ui, sans-serif;
+  --t-texto: "Urbanist", system-ui, sans-serif;
+  --t-peso-titulo: 700;
+  --t-peso-texto: 500;
+  --t-tracking-titulo: -0.01em;
+  --t-altura-titulo: 1.08;
+  --t-caixa-titulo: none;
+  --t-tamanho-hero: clamp(2.4rem, 5.2vw, 5rem);
+  --t-largura-titulo: 100%;
+  --t-largura-texto: 100%;
+  --t-recursos: normal;
+  --t-escala-texto: 1.02;
+}
+
+[data-forma="stud"] {
+  --f-raio: 20px;
+  --f-raio-g: 24px;
+  --f-raio-p: 14px;
+  --f-borda: 2px;
+  --f-sombra: 0 4px 12px rgba(28, 0, 99, 0.07);
+  --f-degrau: 5px;
+  --f-botao-altura: 52px;
+  --f-densidade: 1;
+}

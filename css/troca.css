@@ -1,0 +1,44 @@
+#cursores, #cortina { --azul: #0D99FF; }
+
+.agente { position: absolute; left: 0; top: 0; width: 0; height: 0; will-change: transform; color: var(--cor); }
+.agente[hidden] { display: none; }
+.agente svg { position: absolute; max-width: none; overflow: visible; filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, .28)); }
+.agente .f { display: none; }
+.agente[data-ferramenta="seta"] .f-seta,
+.agente[data-ferramenta="balde"] .f-balde,
+.agente[data-ferramenta="texto"] .f-texto,
+.agente[data-ferramenta="raio"] .f-raio,
+.agente[data-ferramenta="mao"] .f-mao,
+.agente[data-ferramenta="agarra"] .f-agarra { display: block; }
+.f-seta { left: -2px; top: -1px; width: 22px; height: 24px; }
+.f-balde { left: -3px; top: -21px; width: 26px; height: 26px; }
+.f-texto { left: -6px; top: -11px; width: 12px; height: 22px; }
+.f-raio { left: -11px; top: -11px; width: 22px; height: 22px; }
+.f-mao, .f-agarra { left: -10px; top: -6px; width: 22px; height: 24px; }
+.agente-nome {
+  position: absolute; left: 13px; top: 17px; padding: 3px 7px 3px 6px; border-radius: 4px 9px 9px 9px;
+  background: var(--cor); color: var(--tinta-nome, #FFFFFF); font: 600 12px/1.15 "Instrument Sans", system-ui, sans-serif;
+  letter-spacing: .01em; white-space: nowrap; box-shadow: 0 1px 2px rgba(0, 0, 0, .18);
+}
+.agente[data-ferramenta="texto"] .agente-nome, .agente[data-ferramenta="raio"] .agente-nome { left: 10px; top: 12px; }
+.agente[data-ferramenta="balde"] .agente-nome { top: 8px; left: 16px; }
+
+.agente[data-lado="esq"][data-ferramenta="seta"] .agente-nome { left: auto; right: 8px; top: 12px; border-radius: 9px 4px 9px 9px; }
+.agente[data-lado="cima"][data-ferramenta="seta"] .agente-nome { left: auto; right: 6px; top: -26px; border-radius: 9px 9px 4px 9px; }
+
+.agente-nome { transition: opacity .16s ease; }
+.agente[data-saindo] .agente-nome { opacity: 0; }
+
+.toque { position: absolute; width: 30px; height: 30px; margin: -15px 0 0 -15px; border-radius: 50%; border: 2px solid var(--cor); pointer-events: none; }
+
+.selecao-linha { position: absolute; background: rgba(13, 153, 255, .3); pointer-events: none; transform-origin: 0 50%; }
+
+.selecao-caixa { position: absolute; border: 1.5px solid var(--azul); pointer-events: none; }
+.selecao-caixa i { position: absolute; width: 8px; height: 8px; background: #FFFFFF; border: 1.5px solid var(--azul); }
+.selecao-caixa i:nth-child(1) { left: -4.5px; top: -4.5px; } .selecao-caixa i:nth-child(2) { right: -4.5px; top: -4.5px; }
+.selecao-caixa i:nth-child(3) { left: -4.5px; bottom: -4.5px; } .selecao-caixa i:nth-child(4) { right: -4.5px; bottom: -4.5px; }
+.alca-raio { position: absolute; width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px; border-radius: 50%; background: #FFFFFF; border: 1.5px solid var(--azul); }
+.valor { position: absolute; padding: 2px 6px; border-radius: 3px; background: var(--azul); color: #0A1A2A; font: 600 11px/1.3 "Instrument Sans", system-ui, sans-serif; white-space: nowrap; }
+
+.fantasma { position: absolute; left: 0; top: 0; border: 1.5px dashed var(--azul); border-radius: 3px; background: rgba(13, 153, 255, .07); }
+.fantasma .valor { left: 0; top: auto; bottom: -22px; }

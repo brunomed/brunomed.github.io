@@ -1,0 +1,65 @@
+@font-face {
+  font-family: "Archivo";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("../../fontes/archivo/archivo-latin-var.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Manrope";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("../../fontes/manrope/manrope-latin-var.woff2") format("woff2");
+}
+
+[data-cor="virtualigned"] {
+  --c-fundo: #F4F4F1;
+  --c-superficie: #FFFFFF;
+  --c-tinta: #1D1D1B;
+  --c-tinta-2: #5C5D58;
+  --c-acento: #22A8E0;
+  --c-sobre-acento: #1D1D1B;
+  --c-linha: #A6A6A0;
+  --c-destaque: #166E9C;
+  --c-acento-texto: #166E9C;
+}
+
+[data-papel="palco"][data-cor="virtualigned"],
+[data-papel="palco"] [data-cor="virtualigned"] {
+  --c-fundo: #1D1D1B;
+  --c-superficie: #232321;
+  --c-tinta: #F4F4F1;
+  --c-tinta-2: #A6A6A0;
+  --c-acento: #22A8E0;
+  --c-sobre-acento: #1D1D1B;
+  --c-linha: #41413F;
+  --c-destaque: #22A8E0;
+  --c-acento-texto: #22A8E0;
+}
+
+[data-tipo="virtualigned"] {
+  --t-titulo: "Archivo", "Arial Narrow", system-ui, sans-serif;
+  --t-texto: "Manrope", system-ui, sans-serif;
+  --t-peso-titulo: 800;
+  --t-peso-texto: 400;
+  --t-tracking-titulo: -0.015em;
+  --t-altura-titulo: 0.92;
+  --t-caixa-titulo: uppercase;
+  --t-tamanho-hero: clamp(2.5rem, 6.4vw, 5.75rem);
+  --t-largura-titulo: 100%;
+  --t-largura-texto: 100%;
+  --t-recursos: normal;
+  --t-escala-texto: 1.04;
+}
+
+[data-forma="virtualigned"] {
+  --f-raio: 8px;
+  --f-raio-g: 6px;
+  --f-raio-p: 4px;
+  --f-borda: 1px;
+  --f-sombra: 0 0 0 0 transparent;
+  --f-degrau: 0px;
+  --f-botao-altura: 52px;
+  --f-densidade: 1.08;
+}

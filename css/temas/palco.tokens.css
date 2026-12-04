@@ -1,0 +1,47 @@
+@font-face {
+  font-family: "Urbanist";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../../fontes/urbanist/urbanist-latin-var.woff2") format("woff2");
+}
+
+[data-cor="palco"] {
+  --c-fundo: #250B92;
+  --c-superficie: #3114AB;
+  --c-tinta: #FFFFFF;
+  --c-tinta-2: #C9BFF2;
+  --c-acento: #FFFFFF;
+  --c-sobre-acento: #340DA0;
+  --c-linha: #563EBA;
+  --c-destaque: #FFB238;
+  --c-acento-texto: #FFFFFF;
+  --degrau-cor: #C9BFF2;
+  --degrau-linha: #1E0A6B;
+}
+
+[data-tipo="palco"] {
+  --t-titulo: "Urbanist", system-ui, sans-serif;
+  --t-texto: "Urbanist", system-ui, sans-serif;
+  --t-peso-titulo: 900;
+  --t-peso-texto: 600;
+  --t-tracking-titulo: -0.03em;
+  --t-altura-titulo: 1.02;
+  --t-caixa-titulo: none;
+  --t-tamanho-hero: clamp(3rem, 7.4vw, 7.6rem);
+  --t-largura-titulo: 100%;
+  --t-largura-texto: 100%;
+  --t-recursos: normal;
+  --t-escala-texto: 1.04;
+}
+
+[data-forma="palco"] {
+  --f-raio: 16px;
+  --f-raio-g: 28px;
+  --f-raio-p: 999px;
+  --f-borda: 1.5px;
+  --f-sombra: 0 0 0 0 transparent;
+  --f-degrau: 5px;
+  --f-botao-altura: 54px;
+  --f-densidade: 1.15;
+}

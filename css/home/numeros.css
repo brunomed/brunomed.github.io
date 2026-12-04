@@ -1,0 +1,47 @@
+.numeros-secao .conteiner { --largura: 1104px; }
+.numeros-palco {
+  min-height: 100vh; min-height: 100svh;
+  display: grid; align-content: center; gap: clamp(36px, 5.5vh, 56px);
+}
+.numeros-titulo { text-align: center; margin-inline: auto; }
+.numeros-titulo .linha { white-space: nowrap; }
+
+.numeros-grade > div { padding: clamp(26px, 3.2vh, 34px) clamp(18px, 2vw, 28px) clamp(30px, 3.6vh, 38px); gap: 12px; }
+.numeros-grade dd { white-space: nowrap; letter-spacing: -.02em; font-size: clamp(46px, 5.4vw, 84px); }
+.numeros-grade dt { max-width: 56ch; }
+
+@media (max-width: 760px) {
+  .numeros-palco { min-height: 0; }
+  .numeros-titulo .linha { white-space: normal; }
+  .numeros-grade { grid-template-columns: minmax(0, 1fr); }
+  .numeros-grade > div:nth-child(odd) { border-right: 0; }
+  .numeros-grade > div { padding-inline: 0; }
+}
+
+.numeros-secao { position: relative; z-index: 2; }
+
+.numeros-titulo .n-palavra { display: inline-block; will-change: transform, opacity; }
+.numeros-titulo .n-letra { display: inline-block; will-change: transform, opacity; }
+.numeros-titulo .n-palavra:has(> .n-contador) { position: relative; }
+.n-contador {
+  position: absolute; left: .1em; top: 100%; margin-top: 4px;
+  font-family: var(--t-mono); font-style: normal; font-size: 11px; line-height: 1; letter-spacing: .1em;
+  text-transform: uppercase; white-space: nowrap; color: var(--c-tinta-2); opacity: 0; pointer-events: none; user-select: none;
+}
+.n-contador::after { content: attr(data-n); }
+
+.numeros-grade dd { position: relative; }
+.n-odo-palco { position: absolute; inset: 0; pointer-events: none; user-select: none; }
+.n-odo-col { position: absolute; display: block; }
+.n-odo-fita { position: absolute; top: 0; left: 0; display: block; white-space: pre; will-change: transform; }
+.n-odo-fita--alg { left: 50%; text-align: center; }
+.n-odo-fita i { display: block; font-style: normal; }
+
+.numeros-grade dd { letter-spacing: .015em; font-variant-numeric: lining-nums tabular-nums; }
+
+.numeros-grade dt { max-width: none; }
+.numeros-grade dt .n-fonte { white-space: nowrap; }
+
+@media (max-width: 760px) {
+  .numeros-secao .numeros-palco { padding-bottom: 48px; }
+}

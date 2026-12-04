@@ -1,0 +1,55 @@
+@font-face { font-family: "Poppins"; font-style: normal; font-weight: 300; font-display: swap;
+  src: url("../../fontes/poppins/poppins-300-latin.woff2") format("woff2"); }
+@font-face { font-family: "Poppins"; font-style: normal; font-weight: 500; font-display: swap;
+  src: url("../../fontes/poppins/poppins-500-latin.woff2") format("woff2"); }
+
+[data-cor="sono"] {
+  --c-fundo: #E4E2CC;
+  --c-superficie: #F7F6F0;
+  --c-tinta: #223F51;
+  --c-tinta-2: #3F6675;
+  --c-acento: #3F6675;
+  --c-sobre-acento: #FFFFFF;
+  --c-linha: #D2C6A0;
+  --c-destaque: #6C96A4;
+  --degrau-cor: #223F51;
+}
+
+[data-papel="palco"][data-cor="sono"], [data-papel="palco"] [data-cor="sono"] {
+  --c-fundo: #223F51;
+  --c-superficie: #435C6B;
+  --c-tinta: #FFFFFF;
+  --c-tinta-2: #E4E2CC;
+  --c-acento: #FFFFFF;
+  --c-acento-texto: #7FA9B8;
+  --c-sobre-acento: #223F51;
+  --c-linha: #647985;
+  --c-destaque: #D2C6A0;
+  --degrau-cor: #223F51;
+}
+
+[data-tipo="sono"] {
+  --t-titulo: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --t-texto: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --t-peso-titulo: 300;
+  --t-peso-texto: 300;
+  --t-tracking-titulo: -0.02em;
+  --t-altura-titulo: 1.1;
+  --t-caixa-titulo: none;
+  --t-tamanho-hero: clamp(2.3rem, 5.4vw, 5.2rem);
+  --t-largura-titulo: 100%;
+  --t-largura-texto: 100%;
+  --t-recursos: normal;
+  --t-escala-texto: 0.96;
+}
+
+[data-forma="sono"] {
+  --f-raio: 12px;
+  --f-raio-g: 16px;
+  --f-raio-p: 999px;
+  --f-borda: 1px;
+  --f-sombra: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -4px rgba(0, 0, 0, 0.05);
+  --f-degrau: 0px;
+  --f-botao-altura: 48px;
+  --f-densidade: 1;
+}

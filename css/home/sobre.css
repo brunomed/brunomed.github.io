@@ -1,0 +1,66 @@
+.sobre .conteiner { --largura: 1104px; }
+.sobre-grade {
+  display: grid; grid-template-columns: minmax(0, 460px) minmax(0, 1fr);
+  gap: 40px clamp(40px, 5vw, 72px); align-items: center;
+}
+
+.sobre-quadro {
+  position: relative; display: grid; gap: 22px; align-content: start;
+  padding: 20px 24px 24px;
+  background: var(--c-superficie); border-radius: 2px;
+}
+
+.sobre-ficha { display: grid; grid-template-columns: max-content minmax(0, 1fr); column-gap: 22px; }
+.sobre-ficha > li {
+  position: relative; grid-column: 1 / -1;
+  display: grid; grid-template-columns: subgrid; align-items: baseline;
+  padding: 16px 0 17px;
+}
+.ficha-fio {
+  position: absolute; left: 0; right: 0; top: 0; height: 1px;
+  background: var(--c-linha); transform-origin: 0 50%;
+}
+.ficha-fio--pe { top: auto; bottom: 0; }
+.ficha-periodo { white-space: nowrap; color: var(--c-tinta-2); }
+.ficha-o-que { display: grid; gap: 6px; min-width: 0; }
+.sobre-ficha b {
+  font-family: var(--t-titulo); font-weight: 700; font-stretch: 76%; text-transform: uppercase;
+  font-size: clamp(18px, 1.4vw, 21px); line-height: 1.12; letter-spacing: -.005em;
+}
+.ficha-o-que > span { font-size: 14px; line-height: 1.38; color: var(--c-tinta-2); text-wrap: pretty; }
+
+.sobre-texto { display: grid; gap: 0; justify-items: start; }
+.sobre-titulo { margin-top: 22px; font-size: clamp(44px, 4.3vw, 72px); }
+
+.sobre-titulo em.sobre-titulo-tinta { color: var(--c-tinta); }
+.sobre-paragrafo { margin-top: clamp(24px, 3.4vh, 34px); max-width: 52ch; color: var(--c-tinta-2); font-size: clamp(16px, 1.25vw, 18px); text-wrap: pretty; }
+.sobre-botoes { display: flex; flex-wrap: wrap; gap: 10px; margin-top: clamp(24px, 3.4vh, 32px); }
+
+@media (max-width: 860px) {
+  .sobre-grade { grid-template-columns: minmax(0, 1fr); }
+  .sobre-texto { order: -1; }
+}
+@media (max-width: 560px) {
+
+  .sobre-titulo { font-size: 13vw; }
+  .sobre-titulo em { white-space: normal; }
+  .sobre-quadro { padding: 16px 16px 18px; gap: 16px; }
+
+  .sobre-ficha { grid-template-columns: minmax(0, 1fr); }
+  .sobre-ficha > li { grid-template-columns: minmax(0, 1fr); row-gap: 8px; padding: 14px 0 15px; }
+
+  .sobre-botoes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; width: 100%; }
+  .sobre-botoes .botao { padding: 0 6px; gap: 6px; font-size: 11px; letter-spacing: .04em; min-width: 0; }
+  .sobre-botoes .botao .seta { width: 10px; height: 10px; }
+}
+
+:is(.sobre, .comeco) .varre { position: relative; display: inline-block; }
+:is(.sobre, .comeco) .varre-barra {
+  position: absolute; top: -.32em; bottom: -.32em; left: -.4em; right: -.4em;
+  background: var(--c-destaque); pointer-events: none;
+}
+
+.cresce-ponta {
+  position: absolute; top: 0; bottom: 0; left: 0; width: 2px; z-index: 2;
+  background: rgba(244, 244, 246, .92); pointer-events: none;
+}

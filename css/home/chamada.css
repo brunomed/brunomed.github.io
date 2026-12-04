@@ -1,0 +1,44 @@
+.chamada-palco {
+  display: grid; justify-items: center; text-align: center;
+  padding-top: var(--respiro); padding-bottom: clamp(88px, 13vh, 150px);
+}
+.chamada-titulo { margin-top: clamp(26px, 4vh, 40px); }
+.chamada-titulo .linha { white-space: nowrap; }
+.chamada-titulo em { margin-block: .02em .04em; }
+.chamada-botoes { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: clamp(36px, 5.5vh, 52px); }
+
+.chamada-email { margin-top: clamp(14px, 2vh, 20px); }
+.chamada-endereco {
+  display: inline-flex; align-items: center; min-height: 44px; padding-inline: 6px;
+  font: 500 15px / 1.2 var(--t-mono); letter-spacing: .01em; color: var(--c-tinta-2);
+  text-decoration: underline; text-decoration-color: var(--c-linha); text-underline-offset: .32em; text-decoration-thickness: 1px;
+  -webkit-user-select: all; user-select: all;
+  transition: color var(--d-micro) var(--e-revela), text-decoration-color var(--d-micro) var(--e-revela);
+}
+.chamada-endereco:hover, .chamada-endereco:focus-visible { color: var(--c-tinta); text-decoration-color: currentColor; }
+
+@media (max-width: 760px) {
+  .chamada-titulo { font-size: clamp(48px, 15.4vw, 72px); }
+  .chamada-botoes { flex-direction: column; align-items: stretch; width: 100%; max-width: 340px; }
+  .chamada-endereco { font-size: 14px; }
+}
+
+.chamada-botoes .botao { --cta-inunda-fundo: var(--c-tinta); --cta-inunda-tinta: var(--c-fundo); }
+.chamada-botoes .botao:has(> .cta-inunda):hover { background: var(--c-acento); border-color: var(--c-acento); color: var(--c-sobre-acento); }
+.chamada-botoes .botao--fio:has(> .cta-inunda):hover { background: transparent; border-color: currentColor; color: var(--c-tinta); }
+.chamada-botoes .seta { transition: transform .5s var(--e-revela); }
+.chamada-botoes .botao:hover .seta, .chamada-botoes .botao:focus-visible .seta { transform: translate(1px, 0) rotate(45deg); }
+
+.chamada-botoes [data-copia-email] .seta { transform: none; }
+.chamada-botoes [data-copia-email]:hover .seta { transform: translate(1px, -1px) scale(1.08); }
+
+.chamada-botoes .botao:has(> .cta-inunda):hover { border-color: var(--c-tinta); }
+
+.chamada-botoes .cta-inunda { inset: 0; translate: none !important; }
+
+@media (hover: none) {
+  .chamada-botoes .botao:hover { background: var(--c-acento); border-color: var(--c-acento); color: var(--c-sobre-acento); }
+  .chamada-botoes .botao--fio:hover { background: transparent; border-color: currentColor; color: var(--c-tinta); }
+  .chamada-botoes .botao:hover .seta, .chamada-botoes [data-copia-email]:hover .seta { transform: none; }
+  .chamada-endereco:hover { color: var(--c-tinta-2); text-decoration-color: var(--c-linha); }
+}

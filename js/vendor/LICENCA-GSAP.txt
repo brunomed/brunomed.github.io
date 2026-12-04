@@ -1,0 +1,6 @@
+gsap.min.js — GSAP 3.15.0 (núcleo), copiado de gerador-instagram/node_modules/gsap/dist/ em 03/12/2026.
+
+Licença: GreenSock "Standard 'no charge' license" (https://gsap.com/standard-license).
+Copyright (c) 2008-2026, GreenSock. All rights reserved.
+
+Só o núcleo é usado; nenhum plugin.

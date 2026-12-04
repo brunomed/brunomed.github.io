@@ -1,0 +1,8 @@
+.h-como .como-item h3 .linha-mascara { padding-bottom: .12em; }
+.h-videos-faixa { display: flex; gap: clamp(14px, 1.6vw, 22px); padding: 6px var(--g) 18px; overflow-x: auto; scrollbar-width: none; cursor: grab; }
+.h-videos-faixa::-webkit-scrollbar { display: none; }
+.h-videos-faixa .video { flex: 0 0 clamp(170px, 17vw, 250px); }
+.h-videos-faixa.arrastando { cursor: grabbing; }
+.h-sobre .linha-do-tempo li { position: relative; }
+.barra-tempo { position: absolute; left: 0; bottom: -1px; height: 2px; width: var(--fim); background: var(--c-acento); transform-origin: 0 50%; }
+.contato-email .letra { display: inline-block; }

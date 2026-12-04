@@ -1,0 +1,31 @@
+html, body { background: var(--c-fundo); }
+body { transition: background-color .4s var(--folha); }
+.prancha { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+#suave { position: relative; z-index: 1; }
+.vista[data-escopo] { background: transparent; isolation: auto; }
+.vista[hidden] { display: none !important; }
+
+.nav2 { position: fixed; top: 0; left: 0; right: 0; z-index: 80; background-color: color-mix(in oklab, var(--c-fundo) 84%, transparent);
+  -webkit-backdrop-filter: saturate(1.2) blur(12px); backdrop-filter: saturate(1.2) blur(12px); border-bottom: 1px solid transparent;
+  transition: translate .5s var(--folha), background-color .3s var(--folha), border-color .3s; }
+.nav2.rolado { border-bottom-color: var(--c-linha); }
+.nav2.escondido { translate: 0 -105%; transition-duration: .32s; }
+.nav2 .pagina { display: flex; align-items: center; gap: 28px; min-height: 68px; }
+@media (max-width: 760px) { .nav2 .pagina { min-height: 58px; gap: 12px; } .nav2 .nav-links { display: none; } .nav2 .botao--cv { display: inline-flex; min-height: 38px; padding: 0 14px; font-size: .86rem; } }
+
+.linha-mascara { padding-bottom: .1em; margin-bottom: -.1em; }
+
+.odo { display: inline-block; height: 1em; overflow: hidden; vertical-align: -0.12em; line-height: 1; }
+.odo-fita { display: flex; flex-direction: column; }
+.odo-fita i { display: block; height: 1em; font-style: normal; line-height: 1; }
+
+.cortina { position: fixed; inset: 0; z-index: 300; pointer-events: none; overflow: hidden; visibility: hidden; }
+.cortina.ativa { visibility: visible; pointer-events: auto; cursor: progress; }
+.cortina-tinta { position: absolute; left: 0; top: 0; border-radius: 50%; transform: scale(0); will-change: transform; }
+.agentes--fixos { position: fixed; inset: 0; z-index: 2; }
+
+.rodape { position: relative; padding-block: 28px 40px; color: var(--c-tinta-2); font-size: .875rem; }
+.rodape .pagina { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
+
+@media (prefers-reduced-motion: reduce) { .nav2 { transition: none; } }
+.odo, .odo-fita i { font-variant-numeric: tabular-nums; }

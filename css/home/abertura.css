@@ -1,0 +1,90 @@
+:root { --intro-t: .12s; }
+html.abre { --intro-t: 2.35s; }
+
+#abertura { display: none; }
+html.abre #abertura {
+  display: block; position: fixed; left: 0; top: 0; width: 100vw; height: 100vh; height: 100lvh;
+  z-index: 9999; pointer-events: none; overflow: hidden;
+  --u: clamp(2.5px, .34vw, 5px);
+
+  --ox: calc(50% - var(--u) * 48.8);
+  --oy: calc(50vh - var(--u) * 7.8);
+  animation: ab-fim 2.8s linear forwards;
+}
+@supports (height: 100dvh) { html.abre #abertura { --oy: calc(50dvh - var(--u) * 7.8); } }
+
+.ab-cor, .ab-tinta { position: absolute; inset: 0; }
+.ab-cor { background: #01010D; animation: ab-cor-sai 2.8s linear both; }
+.ab-cor::after { content: ''; position: absolute; inset: 0; background: #6331FB; animation: ab-cor 2.8s linear both; }
+
+.ab-tinta { background: #01010D; animation: ab-furo 2.8s linear both; }
+
+.ab-marca {
+  position: absolute; left: calc(var(--ox) - var(--u) * 3.7); top: calc(var(--oy) - var(--u) * 9.8); width: 0; height: 0;
+  transform-origin: calc(var(--u) * 3.7) calc(var(--u) * 9.8);
+  animation: ab-marca 2.8s linear both;
+}
+.ab-seta {
+  position: absolute; left: calc(var(--u) * -2.5); top: calc(var(--u) * -1.8);
+  width: calc(var(--u) * 22); height: calc(var(--u) * 24); max-width: none; overflow: visible;
+}
+.ab-seta path {
+  fill: none; stroke: #F4F4F6; stroke-width: 1.1; stroke-linejoin: round;
+  stroke-dasharray: 1; animation: ab-traco .4s cubic-bezier(.33, 1, .68, 1) 0s both;
+}
+.ab-nome {
+  position: absolute; left: calc(var(--u) * 13); top: calc(var(--u) * 17.5);
+  transform-origin: 0 0; animation: ab-pop .34s cubic-bezier(.2, 1.45, .35, 1) .36s both;
+}
+.ab-pilula {
+  display: block; white-space: nowrap;
+  padding: calc(var(--u) * 2.6) calc(var(--u) * 6.5) calc(var(--u) * 3) calc(var(--u) * 5.5);
+  border-radius: calc(var(--u) * 3) calc(var(--u) * 8) calc(var(--u) * 8) calc(var(--u) * 8);
+  background: #88F9C0; color: #01010D;
+  font: 600 calc(var(--u) * 11) / 1.1 "Instrument Sans", system-ui, sans-serif; letter-spacing: .005em;
+
+  clip-path: inset(0 calc(100% - var(--u) * 7) 0 0 round calc(var(--u) * 3) calc(var(--u) * 8) calc(var(--u) * 8) calc(var(--u) * 8));
+  animation: ab-pilula .63s steps(14, jump-start) .42s both;
+}
+.ab-pilula i { font-style: normal; opacity: 0; animation: ab-letra .01s linear both; animation-delay: calc(.42s + var(--i) * .045s); }
+
+@keyframes ab-fim { to { visibility: hidden; } }
+@keyframes ab-traco { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes ab-pop { from { opacity: 0; transform: scale(.6); } }
+@keyframes ab-pilula { to { clip-path: inset(0 0 0 0 round calc(var(--u) * 3) calc(var(--u) * 8) calc(var(--u) * 8) calc(var(--u) * 8)); } }
+@keyframes ab-letra { to { opacity: 1; } }
+
+@keyframes ab-cor {
+  0%, 11% { clip-path: inset(calc(var(--oy) + var(--u) * 10.8) 0 0 0); animation-timing-function: cubic-bezier(.77, 0, .18, 1); }
+  36%, 100% { clip-path: inset(calc(var(--oy) - var(--u) * 10) 0 0 0); }
+}
+@keyframes ab-cor-sai { 0%, 62% { opacity: 1; } 76%, 100% { opacity: 0; } }
+
+@keyframes ab-furo {
+  0%, 54% { clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, calc(var(--ox) + var(--u) * -3.7) calc(var(--oy) + var(--u) * -9.8), calc(var(--ox) + var(--u) * -3.7) calc(var(--oy) + var(--u) * 7.8), calc(var(--ox) + var(--u) * 0.9) calc(var(--oy) + var(--u) * 3.4), calc(var(--ox) + var(--u) * 4.2) calc(var(--oy) + var(--u) * 10.6), calc(var(--ox) + var(--u) * 7.3) calc(var(--oy) + var(--u) * 9.2), calc(var(--ox) + var(--u) * 4.1) calc(var(--oy) + var(--u) * 2.1), calc(var(--ox) + var(--u) * 10.6) calc(var(--oy) + var(--u) * 2.1), calc(var(--ox) + var(--u) * -3.7) calc(var(--oy) + var(--u) * -9.8)); animation-timing-function: cubic-bezier(.65,0,.35,1) }
+  62% { clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, calc(var(--ox) + var(--u) * -3.33) calc(var(--oy) + var(--u) * -8.82), calc(var(--ox) + var(--u) * -3.33) calc(var(--oy) + var(--u) * 7.02), calc(var(--ox) + var(--u) * 0.81) calc(var(--oy) + var(--u) * 3.06), calc(var(--ox) + var(--u) * 3.78) calc(var(--oy) + var(--u) * 9.54), calc(var(--ox) + var(--u) * 6.57) calc(var(--oy) + var(--u) * 8.28), calc(var(--ox) + var(--u) * 3.69) calc(var(--oy) + var(--u) * 1.89), calc(var(--ox) + var(--u) * 9.54) calc(var(--oy) + var(--u) * 1.89), calc(var(--ox) + var(--u) * -3.33) calc(var(--oy) + var(--u) * -8.82)); animation-timing-function: cubic-bezier(.333,0,.667,.314) }
+  69.6% { clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, calc(var(--ox) + var(--u) * -4.94) calc(var(--oy) + var(--u) * -13.09), calc(var(--ox) + var(--u) * -4.94) calc(var(--oy) + var(--u) * 10.42), calc(var(--ox) + var(--u) * 1.2) calc(var(--oy) + var(--u) * 4.54), calc(var(--ox) + var(--u) * 5.61) calc(var(--oy) + var(--u) * 14.16), calc(var(--ox) + var(--u) * 9.75) calc(var(--oy) + var(--u) * 12.29), calc(var(--ox) + var(--u) * 5.48) calc(var(--oy) + var(--u) * 2.81), calc(var(--ox) + var(--u) * 14.16) calc(var(--oy) + var(--u) * 2.81), calc(var(--ox) + var(--u) * -4.94) calc(var(--oy) + var(--u) * -13.09)); animation-timing-function: cubic-bezier(.333,.185,.667,.451) }
+  75.68% { clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, calc(var(--ox) + var(--u) * -9.74) calc(var(--oy) + var(--u) * -25.8), calc(var(--ox) + var(--u) * -9.74) calc(var(--oy) + var(--u) * 20.54), calc(var(--ox) + var(--u) * 2.37) calc(var(--oy) + var(--u) * 8.95), calc(var(--ox) + var(--u) * 11.06) calc(var(--oy) + var(--u) * 27.91), calc(var(--ox) + var(--u) * 19.22) calc(var(--oy) + var(--u) * 24.22), calc(var(--ox) + var(--u) * 10.8) calc(var(--oy) + var(--u) * 5.53), calc(var(--ox) + var(--u) * 27.91) calc(var(--oy) + var(--u) * 5.53), calc(var(--ox) + var(--u) * -9.74) calc(var(--oy) + var(--u) * -25.8)); animation-timing-function: cubic-bezier(.333,.192,.667,.461) }
+  81% { clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, calc(var(--ox) + var(--u) * -21.75) calc(var(--oy) + var(--u) * -57.6), calc(var(--ox) + var(--u) * -21.75) calc(var(--oy) + var(--u) * 45.85), calc(var(--ox) + var(--u) * 5.29) calc(var(--oy) + var(--u) * 19.99), calc(var(--ox) + var(--u) * 24.69) calc(var(--oy) + var(--u) * 62.31), calc(var(--ox) + var(--u) * 42.91) calc(var(--oy) + var(--u) * 54.08), calc(var(--ox) + var(--u) * 24.1) calc(var(--oy) + var(--u) * 12.34), calc(var(--ox) + var(--u) * 62.31) calc(var(--oy) + var(--u) * 12.34), calc(var(--ox) + var(--u) * -21.75) calc(var(--oy) + var(--u) * -57.6)); animation-timing-function: cubic-bezier(.333,.198,.667,.473) }
+  85.56% { clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, calc(var(--ox) + var(--u) * -49.8) calc(var(--oy) + var(--u) * -131.9), calc(var(--ox) + var(--u) * -49.8) calc(var(--oy) + var(--u) * 104.98), calc(var(--ox) + var(--u) * 12.11) calc(var(--oy) + var(--u) * 45.76), calc(var(--ox) + var(--u) * 56.53) calc(var(--oy) + var(--u) * 142.67), calc(var(--ox) + var(--u) * 98.25) calc(var(--oy) + var(--u) * 123.82), calc(var(--ox) + var(--u) * 55.18) calc(var(--oy) + var(--u) * 28.26), calc(var(--ox) + var(--u) * 142.67) calc(var(--oy) + var(--u) * 28.26), calc(var(--ox) + var(--u) * -49.8) calc(var(--oy) + var(--u) * -131.9)); animation-timing-function: cubic-bezier(.333,.208,.667,.494) }
+  89.36% { clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, calc(var(--ox) + var(--u) * -108.95) calc(var(--oy) + var(--u) * -288.58), calc(var(--ox) + var(--u) * -108.95) calc(var(--oy) + var(--u) * 229.69), calc(var(--ox) + var(--u) * 26.5) calc(var(--oy) + var(--u) * 100.12), calc(var(--ox) + var(--u) * 123.68) calc(var(--oy) + var(--u) * 312.14), calc(var(--ox) + var(--u) * 214.96) calc(var(--oy) + var(--u) * 270.91), calc(var(--ox) + var(--u) * 120.73) calc(var(--oy) + var(--u) * 61.84), calc(var(--ox) + var(--u) * 312.14) calc(var(--oy) + var(--u) * 61.84), calc(var(--ox) + var(--u) * -108.95) calc(var(--oy) + var(--u) * -288.58)); animation-timing-function: cubic-bezier(.333,.212,.667,.502) }
+  92.78% { clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, calc(var(--ox) + var(--u) * -236.07) calc(var(--oy) + var(--u) * -625.27), calc(var(--ox) + var(--u) * -236.07) calc(var(--oy) + var(--u) * 497.66), calc(var(--ox) + var(--u) * 57.42) calc(var(--oy) + var(--u) * 216.93), calc(var(--ox) + var(--u) * 267.97) calc(var(--oy) + var(--u) * 676.31), calc(var(--ox) + var(--u) * 465.76) calc(var(--oy) + var(--u) * 586.99), calc(var(--ox) + var(--u) * 261.59) calc(var(--oy) + var(--u) * 133.99), calc(var(--ox) + var(--u) * 676.31) calc(var(--oy) + var(--u) * 133.99), calc(var(--ox) + var(--u) * -236.07) calc(var(--oy) + var(--u) * -625.27)); animation-timing-function: cubic-bezier(.333,.218,.667,.513) }
+  95.82% { clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, calc(var(--ox) + var(--u) * -494.77) calc(var(--oy) + var(--u) * -1310.47), calc(var(--ox) + var(--u) * -494.77) calc(var(--oy) + var(--u) * 1043.02), calc(var(--ox) + var(--u) * 120.35) calc(var(--oy) + var(--u) * 454.65), calc(var(--ox) + var(--u) * 561.63) calc(var(--oy) + var(--u) * 1417.44), calc(var(--ox) + var(--u) * 976.16) calc(var(--oy) + var(--u) * 1230.23), calc(var(--ox) + var(--u) * 548.26) calc(var(--oy) + var(--u) * 280.81), calc(var(--ox) + var(--u) * 1417.44) calc(var(--oy) + var(--u) * 280.81), calc(var(--ox) + var(--u) * -494.77) calc(var(--oy) + var(--u) * -1310.47)); animation-timing-function: cubic-bezier(.333,.239,.667,.549) }
+  98.1% { clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, calc(var(--ox) + var(--u) * -889.52) calc(var(--oy) + var(--u) * -2356.03), calc(var(--ox) + var(--u) * -889.52) calc(var(--oy) + var(--u) * 1875.21), calc(var(--ox) + var(--u) * 216.37) calc(var(--oy) + var(--u) * 817.4), calc(var(--ox) + var(--u) * 1009.73) calc(var(--oy) + var(--u) * 2548.36), calc(var(--ox) + var(--u) * 1755) calc(var(--oy) + var(--u) * 2211.78), calc(var(--ox) + var(--u) * 985.69) calc(var(--oy) + var(--u) * 504.86), calc(var(--ox) + var(--u) * 2548.36) calc(var(--oy) + var(--u) * 504.86), calc(var(--ox) + var(--u) * -889.52) calc(var(--oy) + var(--u) * -2356.03)); animation-timing-function: cubic-bezier(.333,.251,.667,.567) }
+  100% { clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, calc(var(--ox) + var(--u) * -1480) calc(var(--oy) + var(--u) * -3920), calc(var(--ox) + var(--u) * -1480) calc(var(--oy) + var(--u) * 3120), calc(var(--ox) + var(--u) * 360) calc(var(--oy) + var(--u) * 1360), calc(var(--ox) + var(--u) * 1680) calc(var(--oy) + var(--u) * 4240), calc(var(--ox) + var(--u) * 2920) calc(var(--oy) + var(--u) * 3680), calc(var(--ox) + var(--u) * 1640) calc(var(--oy) + var(--u) * 840), calc(var(--ox) + var(--u) * 4240) calc(var(--oy) + var(--u) * 840), calc(var(--ox) + var(--u) * -1480) calc(var(--oy) + var(--u) * -3920)) }
+}
+@keyframes ab-marca {
+  0%, 54% { transform: scale(1); opacity: 1; animation-timing-function: cubic-bezier(.65,0,.35,1) }
+  62% { transform: scale(0.9); opacity: 1; animation-timing-function: cubic-bezier(.333,0,.667,.314) }
+  69.6% { transform: scale(1.336); opacity: 1; animation-timing-function: cubic-bezier(.333,.185,.667,.451) }
+  75.68% { transform: scale(2.633); opacity: .55; animation-timing-function: cubic-bezier(.333,.192,.667,.461) }
+  81% { transform: scale(5.878); opacity: 0; animation-timing-function: cubic-bezier(.333,.198,.667,.473) }
+  85.56% { transform: scale(13.459); opacity: 0; animation-timing-function: cubic-bezier(.333,.208,.667,.494) }
+  89.36% { transform: scale(29.447); opacity: 0; animation-timing-function: cubic-bezier(.333,.212,.667,.502) }
+  100% { transform: scale(29.447); opacity: 0 }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root, html.abre { --intro-t: 0s; }
+  html.abre #abertura { display: none; }
+}
