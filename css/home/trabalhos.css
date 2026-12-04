@@ -82,6 +82,8 @@
   letter-spacing: var(--t-tracking-titulo); text-transform: var(--t-caixa-titulo); font-feature-settings: var(--t-recursos);
   font-size: clamp(24px, 2.1vw, 32px); line-height: 1.02; color: var(--c-tinta);
 }
+
+.passo-nome[data-tipo="stud"] { font-family: var(--t-logo); letter-spacing: 0; font-feature-settings: normal; }
 .passo-linha { display: block; margin: 0; max-width: 40ch; text-wrap: pretty; font-size: 16px; line-height: 1.45; color: var(--c-tinta-2); }
 
 .objeto-celular {

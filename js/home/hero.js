@@ -190,12 +190,12 @@ function inicia(secao, app) {
   const evitaEscuro = () => pinoP > SAINDO;
   const PARADA = () => celular() ? noPino() ? { cor: "sai", tipo: "sai" } : { cor: [{ fx: 0.9, fy: 0, oy: -14 }, "esq"], tipo: [{ fx: 0.06, fy: 0, oy: -38 }, null] } : noPino() ? { cor: [{ fx: 0.66, fy: 0, oy: -34 }, null], tipo: [{ fx: 0.3, fy: 0, oy: -34 }, null], forma: "sai", conteudo: "sai" } : { cor: corAoLado(), tipo: [{ fx: 0.34, fy: 0, oy: -40 }, null], forma: "sai", conteudo: "sai" };
   const corAoLado = () => quadro.getBoundingClientRect().left - (passo?.getBoundingClientRect().right || 0) > 150 ? [{ fx: 0, fy: 0.62, ox: -30 }, "esq"] : [{ fx: 0, fy: 0.6, ox: 10 }, null];
-  function estaciona(dur) {
+  function estaciona(dur, menos = null) {
     const p = PARADA();
     const tl2 = gsap.timeline();
     for (const id of ["cor", "tipo", "forma", "conteudo"]) {
       const a = C[id];
-      if (!p[id] || !a.visivel) continue;
+      if (!p[id] || !a.visivel || id === menos) continue;
       if (p[id] === "sai") {
         tl2.add(() => a.etiqueta(null), 0);
         tl2.add(a.sai({ dur: 0.5 }), id === "cor" || id === "tipo" ? 0 : 0.12);
@@ -234,7 +234,7 @@ function inicia(secao, app) {
     tl2.to({}, { duration: 0.8 });
     return tl2;
   }
-  let vivo = false, pronto = false, visivel = true, mexeu = 0, i = 0, tl = null, prox = null;
+  let vivo = false, pronto = false, visivel = true, mexeu = -1e9, i = 0, tl = null, prox = null, chegada = null;
   const pode = () => vivo && visivel && performance.now() - mexeu > 1400 && !document.hidden && !window.__portfolio?.emCurso && !app.menu?.aberto;
   function ciclo() {
     prox = null;
@@ -291,17 +291,30 @@ function inicia(secao, app) {
     C.tipo.estaciona({ x: r.left + r.width * 0.3, y: -60 });
     C.forma.estaciona({ x: innerWidth + 80, y: r.top });
     C.conteudo.estaciona({ x: innerWidth + 80, y: r.bottom });
-    tl = estaciona(1.1);
-    tl.eventCallback("onComplete", () => {
-      tl = null;
-      if (vivo) prox = gsap.delayedCall(0.9, ciclo);
-    });
+    if (pode()) {
+      chegada = estaciona(0.8, "cor");
+      chegada.eventCallback("onComplete", () => {
+        chegada = null;
+      });
+      ciclo();
+    } else {
+      tl = estaciona(1.1);
+      tl.eventCallback("onComplete", () => {
+        tl = null;
+        if (vivo) prox = gsap.delayedCall(0.3, ciclo);
+      });
+    }
   }
   function desliga() {
     if (!vivo) return;
     vivo = false;
     prox?.kill();
     prox = null;
+    if (chegada) {
+      const t = chegada;
+      chegada = null;
+      t.progress(1);
+    }
     if (tl) {
       const t = tl;
       tl = null;
@@ -329,16 +342,17 @@ function inicia(secao, app) {
       if (visivel) liga();
     };
     if (primeira) app.fimDaAbertura.then(() => app.quandoAssentar(() => {
-      prox = gsap.delayedCall(1.15, comeca);
+      prox = gsap.delayedCall(0.6, comeca);
     }));
     else Promise.resolve().then(() => app.quandoAssentar(() => {
-      prox = gsap.delayedCall(0.5, comeca);
+      prox = gsap.delayedCall(0.45, comeca);
     }));
     desfaz.push(() => {
       vivo = false;
       pronto = false;
       prox?.kill();
       tl?.kill();
+      chegada?.kill();
     });
   }
   if (fino && !reduz) {
@@ -376,26 +390,37 @@ function inicia(secao, app) {
     for (const f of $$("[data-faixa]", faixas)) desfaz.push(faixa(f, { sentido: +f.dataset.sentido || 1, velocidade: 58 }));
     ScrollTrigger.refresh();
     const centro = () => objeto.offsetTop + tela.offsetTop + tela.offsetHeight / 2;
-    const escala = () => Math.min(1, innerWidth * (celular() ? 0.64 : 0.31) / (tela.offsetWidth || 1));
+    const sobra = () => Math.max(0, palco.offsetHeight - innerHeight);
+    const altFaixas = () => [...faixas.children].reduce((a, f) => a + f.offsetHeight, 0);
+    const escala = () => Math.min(
+      1,
+      innerWidth * (celular() ? 0.64 : 0.31) / (tela.offsetWidth || 1),
+      celular() ? Math.max(0.3, (innerHeight - altFaixas() - 64) / (tela.offsetHeight || 1)) : 1
+    );
     const posFaixas = () => {
+      palco.style.setProperty("--sobra", `${sobra()}px`);
+      const topoFinal = innerHeight * 0.52 - tela.offsetHeight * escala() / 2;
+      rot.style.visibility = rot.offsetTop - sobra() + rot.offsetHeight + 8 > topoFinal ? "hidden" : "";
       if (!celular()) {
         Object.assign(faixas.style, { top: "", rowGap: "", transform: "" });
         return;
       }
       const vao = Math.round(tela.offsetHeight * escala() + 40);
       const f1 = faixas.firstElementChild.offsetHeight;
-      Object.assign(faixas.style, { rowGap: `${vao}px`, transform: "none", top: `${Math.round(innerHeight * 0.52 - f1 - vao / 2)}px` });
+      Object.assign(faixas.style, { rowGap: `${vao}px`, transform: "none", top: `${Math.round(sobra() + innerHeight * 0.52 - f1 - vao / 2)}px` });
     };
     posFaixas();
     ScrollTrigger.addEventListener("refreshInit", posFaixas);
     desfaz.push(() => {
       ScrollTrigger.removeEventListener("refreshInit", posFaixas);
       Object.assign(faixas.style, { top: "", rowGap: "", transform: "" });
+      palco.style.removeProperty("--sobra");
+      rot.style.visibility = "";
     });
-    let pinado = false, dentro = false, porCima = false;
+    let pinado = false, dentro = false;
     desfaz.push(() => {
       delete secao.dataset.pinado;
-      delete secao.dataset.porCima;
+      gsap.set(objeto, { clearProps: "zIndex" });
     });
     const origem = () => `50% ${tela.offsetTop + tela.offsetHeight / 2}px`;
     const campo = secao.dataset.campo || "";
@@ -434,6 +459,7 @@ function inicia(secao, app) {
       telas: 1.6,
       folga: 0.6,
       scrub: 0.7,
+      inicio: () => sobra() > 1 ? "bottom bottom" : "top top",
       aoAtualizar: (p) => {
         pinoP = p;
         poeNoite(p > 0.17);
@@ -441,11 +467,6 @@ function inicia(secao, app) {
           pinado = p > 0.22;
           if (pinado) secao.dataset.pinado = "";
           else delete secao.dataset.pinado;
-        }
-        if (p > 0.12 !== porCima) {
-          porCima = p > 0.12;
-          if (porCima) secao.dataset.porCima = "";
-          else delete secao.dataset.porCima;
         }
         if (noPino() !== dentro) {
           dentro = noPino();
@@ -455,7 +476,8 @@ function inicia(secao, app) {
       monta: (t) => {
         t.fromTo([texto, passo, role], { opacity: 1, x: 0, y: 0 }, { opacity: 0, x: 0, y: -36, duration: 0.22, ease: "power1.in" }, 0);
         t.fromTo(noite, { opacity: 0 }, { opacity: 1, duration: 0.42, ease: "none" }, 0.05);
-        t.fromTo(objeto, { y: 0, scale: 1, transformOrigin: origem }, { y: () => innerHeight * 0.52 - centro(), scale: escala, transformOrigin: origem, duration: 1, ease: "power1.inOut" }, 0);
+        t.fromTo(objeto, { y: 0, scale: 1, transformOrigin: origem }, { y: () => sobra() + innerHeight * 0.52 - centro(), scale: escala, transformOrigin: origem, duration: 1, ease: "power1.inOut" }, 0);
+        t.set(objeto, { zIndex: 4 }, 0.1);
         const kObj = (k, el) => el?.dataset.obj === "spryte" ? celular() ? 0.74 : 0.8 : celular() ? 0.8 : 0.88;
         const ALEM = { stud: 7, palco: 9, spryte: 29, sono: 6, interlude: 5 };
         const sobe = (el) => ALEM[el.dataset.obj] || 0;

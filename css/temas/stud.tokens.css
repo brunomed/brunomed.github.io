@@ -7,6 +7,12 @@
        url("../../fontes/urbanist/Urbanist-VariableFont_wght.ttf") format("truetype");
 }
 
+@font-face {
+  font-family: "STUD Logo"; font-style: normal; font-weight: 100 900; font-display: block;
+  src: url("data:font/woff2;base64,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") format("woff2");
+  unicode-range: U+0044, U+0053-0055;
+}
+
 [data-cor="stud"] {
   --c-fundo: #F3F3F6;
   --c-superficie: #FFFFFF;
@@ -33,6 +39,7 @@
 }
 
 [data-tipo="stud"] {
+  --t-logo: "STUD Logo", "Urbanist", system-ui, sans-serif;
   --t-titulo: "Urbanist", system-ui, sans-serif;
   --t-texto: "Urbanist", system-ui, sans-serif;
   --t-peso-titulo: 700;

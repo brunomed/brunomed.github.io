@@ -2,18 +2,20 @@
 
 .hero-palco {
   position: relative; overflow: clip;
-  height: 100vh; height: 100svh; min-height: 660px;
+
+  height: 100vh; height: 100svh; min-height: 540px;
   display: grid; grid-template-rows: minmax(0, 1fr) auto;
   padding: calc(var(--menu-altura) + 2px) var(--margem) clamp(30px, 4.6vh, 52px);
 }
 
 .hero-noite { position: absolute; inset: 0; z-index: -2; background: #01010D; opacity: 0; pointer-events: none; }
 
-.hero-objeto { position: relative; z-index: 1; min-height: 0; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; }
+.hero-objeto { position: relative; z-index: 1; min-height: 0; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center;
+  container-type: size; }
 
-.hero[data-por-cima] .hero-objeto { z-index: 4; }
+.hero .tela { height: 100%; max-height: min(60vh, calc((100vw - 380px) / 1.74), 632px); aspect-ratio: 1.36; max-width: min(100%, 860px); }
 
-.hero .tela { height: 100%; max-height: min(60vh, calc((100vw - 380px) / 1.74)); aspect-ratio: 1.36; max-width: min(100%, 860px); }
+@container (max-height: 280px) { .hero .tela-camada--frente, .hero .tela-camada--atras { display: none; } }
 
 .tela { position: relative; z-index: 0; color: var(--c-tinta); container-type: inline-size; }
 .tela-quadro {
@@ -49,6 +51,9 @@
   font-size: var(--nome-tam, 20cqi); line-height: .84; letter-spacing: -.035em; color: var(--c-acento);
 }
 
+.tela[data-tipo="stud"] .tela-nome { font-family: var(--t-logo); letter-spacing: 0; font-feature-settings: normal; }
+
+.tela[data-projeto="stud"] { --nome-tam: 16.5cqi; }
 .tela[data-projeto="palco"] { --nome-tam: 8.4cqi; }
 .tela[data-projeto="spryte"] { --nome-tam: 11.6cqi; }
 .tela[data-projeto="sono"] { --nome-tam: 15cqi; }
@@ -144,7 +149,8 @@
 }
 
 .hero-texto { position: relative; z-index: 3; text-align: center; padding-top: clamp(8px, 1.4vh, 16px); }
-.hero-titulo { margin-inline: auto; }
+
+.hero-titulo { margin-inline: auto; font-size: min(var(--t-tamanho-hero), 15.5vh); }
 .hero-titulo em { display: block; margin-top: .02em; }
 
 .hero-apoio { margin-top: clamp(22px, 3.3vh, 34px); }
@@ -174,10 +180,11 @@
 
 .hero-role { position: absolute; right: clamp(20px, 1.7vw, 24px); bottom: 24px; z-index: 3; display: flex; gap: 8px; }
 
-.hero .pino-faixas { z-index: 0; pointer-events: none; }
+.hero .pino-faixas { z-index: 0; pointer-events: none; top: calc(50% + var(--sobra, 0px) / 2); }
 .hero .faixa--serifa { color: #88F9C0; }
 .hero .faixa--titulo { color: #F4F4F6; }
-.hero .pino-rotulo { z-index: 2; color: #F4F4F6; }
+
+.hero .pino-rotulo { z-index: 2; color: #F4F4F6; pointer-events: none; margin-top: var(--sobra, 0px); }
 
 .hp-i { animation: hero-palavra 1.15s cubic-bezier(.19, 1, .22, 1) both; animation-delay: calc(var(--intro-t) + .05s + var(--i) * .07s); }
 .hero-apoio .hp-i { animation-delay: calc(var(--intro-t) + .42s + var(--i) * .028s); }
@@ -210,20 +217,24 @@
 }
 
 @media (min-width: 761px) and (max-width: 1023px) {
-  .hero .tela { max-height: min(60vh, calc((100vw - 2 * var(--margem)) / 1.74)); }
+  .hero .tela { max-height: min(60vh, calc((100vw - 2 * var(--margem)) / 1.74), 632px); }
 }
 
 @media (max-width: 760px) {
+
   .hero-palco {
-    height: 100svh; min-height: 600px;
+    height: 100svh; min-height: 540px;
     grid-template-rows: minmax(0, 1fr) auto auto; align-content: stretch;
-    padding: calc(var(--menu-altura) + 18px) var(--margem) 28px;
+    padding: calc(var(--menu-altura) + 18px) var(--margem) clamp(18px, 3.3vh, 28px);
+    padding-bottom: clamp(18px, 3.3svh, 28px);
   }
 
   .hero .tela { height: 100%; width: 100%; max-height: calc((100vw - 2 * var(--margem)) * .975); max-width: none; aspect-ratio: auto; align-self: end; }
+
+  .hero .tela { width: min(100%, 165cqh); }
   .tela-rotulo { left: 7%; top: 6.5%; max-width: 56%; font-size: 11px; }
   .tela-nome { left: 6%; bottom: 7%; }
-  .tela[data-projeto="stud"] { --nome-tam: 16cqi; }
+  .tela[data-projeto="stud"] { --nome-tam: 15cqi; }
   .tela[data-projeto="sono"] { --nome-tam: 13.5cqi; }
   .tela[data-projeto="palco"] { --nome-tam: 9.4cqi; }
   .obj-jaya { right: 1%; top: -7%; height: 88%; }
@@ -244,29 +255,18 @@
   .tela[data-projeto="interlude"] .tela-rotulo { max-width: 42%; }
   .obj-vidro { width: 48%; right: 6%; }
   .hero .obj-vidro { width: 39%; right: 3%; }
-  .hero-titulo { font-size: clamp(52px, 14.6vw, 72px); }
+  .hero-titulo { font-size: clamp(44px, min(14.6vw, 8.6vh), 72px); font-size: clamp(44px, min(14.6vw, 8.6svh), 72px); }
   .tela-camada--frente { display: none; }
 
   .tela-camada--atras { display: none; }
   .hero-texto { padding-top: 10px; }
-  .hero-apoio { max-width: 24ch; margin: 16px auto 0; font-size: 20px; }
+
+  .hero-apoio { max-width: 36ch; margin: clamp(10px, 1.8vh, 16px) auto 0; font-size: clamp(17px, 2.85vh, 20px); }
+  .hero-apoio { margin-top: clamp(10px, 1.8svh, 16px); font-size: clamp(17px, 2.85svh, 20px); }
+  .hero-passo { margin-top: clamp(12px, 2.1vh, 18px); margin-top: clamp(12px, 2.1svh, 18px); }
 
   .hero-role { display: none; }
 
-}
-
-@media (max-width: 760px) and (max-height: 740px) {
-
-  .hero-palco { padding-bottom: 22px; }
-  .hero-apoio { max-width: 36ch; margin-top: 12px; font-size: 19px; }
-  .hero-passo { margin-top: 14px; }
-}
-
-@media (max-width: 760px) and (max-height: 600px) {
-  .hero-palco { min-height: 500px; padding-bottom: 18px; }
-  .hero-titulo { font-size: clamp(44px, 12.6vw, 60px); }
-  .hero-apoio { margin-top: 10px; font-size: 17px; }
-  .hero-passo { margin-top: 12px; height: 42px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
