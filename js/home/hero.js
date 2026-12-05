@@ -36,6 +36,7 @@ function inicia(secao, app) {
   const role = $(".hero-role", secao);
   const noite = $(".hero-noite", secao);
   const h1 = $("[data-hero-titulo]", secao);
+  const menuAlt = () => document.getElementById("menu")?.offsetHeight || 68;
   let pinoMontado = false;
   const alturaNaMontagem = tela.offsetHeight;
   document.fonts?.ready.then(() => {
@@ -188,7 +189,8 @@ function inicia(secao, app) {
   let pinoP = 0;
   const noPino = () => pinoP > NO_PINO;
   const evitaEscuro = () => pinoP > SAINDO;
-  const PARADA = () => celular() ? noPino() ? { cor: "sai", tipo: "sai" } : { cor: [{ fx: 0.9, fy: 0, oy: -14 }, "esq"], tipo: [{ fx: 0.06, fy: 0, oy: -38 }, null] } : noPino() ? { cor: [{ fx: 0.66, fy: 0, oy: -34 }, null], tipo: [{ fx: 0.3, fy: 0, oy: -34 }, null], forma: "sai", conteudo: "sai" } : { cor: corAoLado(), tipo: [{ fx: 0.34, fy: 0, oy: -40 }, null], forma: "sai", conteudo: "sai" };
+  const PARADA = () => celular() ? noPino() ? { cor: "sai", tipo: "sai" } : { cor: [{ fx: 0.9, fy: 0, oy: -14 }, "esq"], tipo: [{ fx: 0.06, fy: 0, oy: -acimaNoCelular() }, null] } : noPino() ? { cor: [{ fx: 0.66, fy: 0, oy: -34 }, null], tipo: [{ fx: 0.3, fy: 0, oy: -34 }, null], forma: "sai", conteudo: "sai" } : { cor: corAoLado(), tipo: [{ fx: 0.34, fy: 0, oy: -40 }, null], forma: "sai", conteudo: "sai" };
+  const acimaNoCelular = () => Math.min(38, Math.max(14, quadro.getBoundingClientRect().top - menuAlt() + 10));
   const corAoLado = () => quadro.getBoundingClientRect().left - (passo?.getBoundingClientRect().right || 0) > 150 ? [{ fx: 0, fy: 0.62, ox: -30 }, "esq"] : [{ fx: 0, fy: 0.6, ox: 10 }, null];
   function estaciona(dur, menos = null) {
     const p = PARADA();
@@ -392,22 +394,28 @@ function inicia(secao, app) {
     const centro = () => objeto.offsetTop + tela.offsetTop + tela.offsetHeight / 2;
     const sobra = () => Math.max(0, palco.offsetHeight - innerHeight);
     const altFaixas = () => [...faixas.children].reduce((a, f) => a + f.offsetHeight, 0);
+    const TOPO_FAIXAS = 6, PE_FAIXAS = 12;
     const escala = () => Math.min(
       1,
       innerWidth * (celular() ? 0.64 : 0.31) / (tela.offsetWidth || 1),
-      celular() ? Math.max(0.3, (innerHeight - altFaixas() - 64) / (tela.offsetHeight || 1)) : 1
+      celular() ? Math.max(0.3, (innerHeight - menuAlt() - TOPO_FAIXAS - PE_FAIXAS - altFaixas() - 40) / (tela.offsetHeight || 1)) : 1
     );
+    const meio = () => {
+      const c = innerHeight * 0.52;
+      if (!celular()) return c;
+      return Math.max(c, menuAlt() + TOPO_FAIXAS + faixas.firstElementChild.offsetHeight + (tela.offsetHeight * escala() + 40) / 2);
+    };
     const posFaixas = () => {
       palco.style.setProperty("--sobra", `${sobra()}px`);
-      const topoFinal = innerHeight * 0.52 - tela.offsetHeight * escala() / 2;
+      const vao = Math.round(tela.offsetHeight * escala() + 40);
+      const f1 = faixas.firstElementChild.offsetHeight;
+      const topoFinal = celular() ? meio() - vao / 2 - f1 : meio() - tela.offsetHeight * escala() / 2;
       rot.style.visibility = rot.offsetTop - sobra() + rot.offsetHeight + 8 > topoFinal ? "hidden" : "";
       if (!celular()) {
         Object.assign(faixas.style, { top: "", rowGap: "", transform: "" });
         return;
       }
-      const vao = Math.round(tela.offsetHeight * escala() + 40);
-      const f1 = faixas.firstElementChild.offsetHeight;
-      Object.assign(faixas.style, { rowGap: `${vao}px`, transform: "none", top: `${Math.round(sobra() + innerHeight * 0.52 - f1 - vao / 2)}px` });
+      Object.assign(faixas.style, { rowGap: `${vao}px`, transform: "none", top: `${Math.round(sobra() + meio() - f1 - vao / 2)}px` });
     };
     posFaixas();
     ScrollTrigger.addEventListener("refreshInit", posFaixas);
@@ -476,7 +484,7 @@ function inicia(secao, app) {
       monta: (t) => {
         t.fromTo([texto, passo, role], { opacity: 1, x: 0, y: 0 }, { opacity: 0, x: 0, y: -36, duration: 0.22, ease: "power1.in" }, 0);
         t.fromTo(noite, { opacity: 0 }, { opacity: 1, duration: 0.42, ease: "none" }, 0.05);
-        t.fromTo(objeto, { y: 0, scale: 1, transformOrigin: origem }, { y: () => sobra() + innerHeight * 0.52 - centro(), scale: escala, transformOrigin: origem, duration: 1, ease: "power1.inOut" }, 0);
+        t.fromTo(objeto, { y: 0, scale: 1, transformOrigin: origem }, { y: () => sobra() + meio() - centro(), scale: escala, transformOrigin: origem, duration: 1, ease: "power1.inOut" }, 0);
         t.set(objeto, { zIndex: 4 }, 0.1);
         const kObj = (k, el) => el?.dataset.obj === "spryte" ? celular() ? 0.74 : 0.8 : celular() ? 0.8 : 0.88;
         const ALEM = { stud: 7, palco: 9, spryte: 29, sono: 6, interlude: 5 };

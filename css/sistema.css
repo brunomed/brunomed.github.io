@@ -400,6 +400,15 @@ ol, ul { padding: 0; list-style: none; }
   body { font-size: 16px; }
 }
 
+@media (max-width: 350px) {
+  .menu { padding-inline: 14px; gap: 8px; }
+  .menu-acoes { gap: 8px; }
+  .menu-marca { font-size: 17px; }
+  .menu .botao { padding: 0 12px; }
+  .menu .botao .seta { display: none; }
+  .menu-fecha { right: 14px; }
+}
+
 @media (pointer: coarse) {
   :root, [data-forma] { --f-botao-altura: 44px; }
   .botao:not(.botao--g) { --botao-altura: max(44px, var(--f-botao-altura)); }

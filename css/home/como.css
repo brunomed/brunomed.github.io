@@ -120,3 +120,8 @@
   .demo-botoes { gap: 8px; }
   .demo-botao { padding: 0 12px; }
 }
+
+@media (max-width: 340px) {
+  .demo-botoes { gap: 6px; }
+  .demo-botao { padding: 0 10px; }
+}

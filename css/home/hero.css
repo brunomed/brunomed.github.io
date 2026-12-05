@@ -265,6 +265,9 @@
   .hero-apoio { margin-top: clamp(10px, 1.8svh, 16px); font-size: clamp(17px, 2.85svh, 20px); }
   .hero-passo { margin-top: clamp(12px, 2.1vh, 18px); margin-top: clamp(12px, 2.1svh, 18px); }
 
+  .hero .faixa--serifa { font-size: min(66px, 13vh); font-size: min(66px, 13svh); }
+  .hero .faixa--titulo { font-size: min(60px, 11.8vh); font-size: min(60px, 11.8svh); }
+
   .hero-role { display: none; }
 
 }

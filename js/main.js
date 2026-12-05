@@ -495,12 +495,30 @@ async function inicia() {
     }
   }
   const marcos = SECOES.map((n) => $(`[data-secao="${n}"]`, vHome)).filter(Boolean).map((el) => ScrollTrigger.create({ trigger: el, start: "top top", end: "bottom top", refreshPriority: -100 }));
+  const COMECO = 0.03;
+  const pinoDe = (m) => ScrollTrigger.getAll().find((s) => s.pin === m.trigger);
+  const tetoTopo = (pino) => pino.start + COMECO * (pino.end - pino.start);
+  const restoDe = (i, pino) => [pino.end, Math.max(pino.end + 1, marcos[i + 1]?.start ?? marcos[i].end)];
   let marcaRedim = null, tRedim = 0;
   const marcaAgora = () => {
     if (atual !== "bruno") return null;
     const y = M.rolagem.y();
-    const st = marcos.find((m) => y >= m.start && y < m.end);
-    return st ? { st, p: (y - st.start) / Math.max(1, st.end - st.start) } : null;
+    for (let i = 0; i < marcos.length; i++) {
+      const m = marcos[i], pino = pinoDe(m);
+      if (!pino) {
+        if (y >= m.start && y < m.end) return { i, tipo: "marco", p: (y - m.start) / Math.max(1, m.end - m.start) };
+        continue;
+      }
+      if (y < pino.start) {
+        if (i === 0) return { i, tipo: "topo", y };
+        continue;
+      }
+      if (i === 0 && y < tetoTopo(pino)) return { i, tipo: "topo", y };
+      if (y < pino.end) return { i, tipo: "pino", p: (y - pino.start) / Math.max(1, pino.end - pino.start) };
+      const [a, b] = restoDe(i, pino);
+      if (y < b) return { i, tipo: "resto", p: (y - a) / Math.max(1, b - a) };
+    }
+    return null;
   };
   addEventListener("resize", () => {
     if (!marcaRedim) marcaRedim = marcaAgora();
@@ -511,8 +529,16 @@ async function inicia() {
   });
   ScrollTrigger.addEventListener("refresh", () => {
     if (!marcaRedim || atual !== "bruno" || transicao.emCurso) return;
-    const { st, p } = marcaRedim;
-    rolaPara(st.start + p * (st.end - st.start));
+    const { i, tipo, p, y } = marcaRedim;
+    const m = marcos[i], pino = pinoDe(m);
+    let alvo;
+    if (tipo === "topo") alvo = pino ? Math.min(y, tetoTopo(pino)) : y;
+    else if (tipo === "pino" && pino) alvo = pino.start + p * (pino.end - pino.start);
+    else if (tipo === "resto" && pino) {
+      const [a, b] = restoDe(i, pino);
+      alvo = a + p * (b - a);
+    } else alvo = m.start + p * (m.end - m.start);
+    rolaPara(Math.max(0, Math.round(alvo)));
     ScrollTrigger.update();
   });
   if (!reduz) document.addEventListener("focusin", (e) => {
