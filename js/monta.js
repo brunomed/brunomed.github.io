@@ -101,7 +101,8 @@ function prova(p, g, d, i) {
   let midia = "";
   if (tipo === "tela" && p.midia?.src) {
     const r = retrato(p.midia);
-    midia = `<figure class="${r ? "prova-midia cap-tela cap-tela--retrato" : "prova-tela cap-tela"}">${img(p.midia)}</figure>`;
+    const w = !r && +p.midia.largura ? ` style="--cap-img-w: ${+p.midia.largura}px"` : "";
+    midia = `<figure class="${r ? "prova-midia cap-tela cap-tela--retrato" : "prova-tela cap-tela"}"${w}>${img(p.midia)}</figure>`;
   } else if (tipo === "video") {
     const v = VIDEOS.get(p.midia?.id) || {};
     const src = p.midia?.src || v.src;
@@ -134,7 +135,8 @@ function prova(p, g, d, i) {
 function resultado(d) {
   const r = (d.resultado || []).filter((x) => x?.valor);
   if (!r.length) return "";
-  return `<dl class="resultado">${r.map((x) => `<div><dt>${esc(x.valor)}</dt><dd>${esc(x.rotulo)}${x.fonte ? ` ${info(x.fonte, `De onde vem: ${x.valor}`)}` : ""}</dd></div>`).join("")}</dl>`;
+  const curto = r.every((x) => String(x.valor).trim().length <= 4);
+  return `<dl class="resultado${curto ? " resultado--curto" : ""}">${r.map((x) => `<div><dt>${esc(x.valor)}</dt><dd><span class="resultado-legenda">${esc(x.rotulo)}${x.fonte ? ` ${info(x.fonte, `De onde vem: ${x.valor}`)}` : ""}</span></dd></div>`).join("")}</dl>`;
 }
 function processo(d) {
   const p = (d.processo || []).filter((x) => x?.titulo);

@@ -44,6 +44,33 @@ function criaMenu({ smoother = null, rolagem }) {
       menu.style.removeProperty("--c-tinta");
     }
   };
+  let tela = null;
+  const cores = /* @__PURE__ */ new Map();
+  const rgba = (s) => {
+    if (s.startsWith("rgb")) {
+      const m = s.match(/[\d.]+/g);
+      return m ? m.map(Number) : null;
+    }
+    if (cores.has(s)) return cores.get(s);
+    let v = null;
+    try {
+      if (!tela) {
+        const c = document.createElement("canvas");
+        c.width = c.height = 1;
+        tela = c.getContext("2d", { willReadFrequently: true });
+      }
+      tela.clearRect(0, 0, 1, 1);
+      tela.fillStyle = "rgba(0, 0, 0, 0)";
+      tela.fillStyle = s;
+      tela.fillRect(0, 0, 1, 1);
+      const d = tela.getImageData(0, 0, 1, 1).data;
+      v = [d[0], d[1], d[2], d[3] / 255];
+    } catch {
+      v = null;
+    }
+    cores.set(s, v);
+    return v;
+  };
   const tomPeloFundo = () => {
     const r = menu.getBoundingClientRect();
     const y = Math.max(2, (escondido ? 0 : r.top) + r.height / 2);
@@ -52,7 +79,7 @@ function criaMenu({ smoother = null, rolagem }) {
       if (menu.contains(el) || el.closest("#cursores, #cortina, #menu-painel, .fundo-slot")) continue;
       for (let no = el; no && no.nodeType === 1; no = no.parentElement) {
         const cs = getComputedStyle(no);
-        const m = cs.backgroundColor.match(/[\d.]+/g);
+        const m = rgba(cs.backgroundColor);
         if (!m || m.length > 3 && +m[3] < 0.6) continue;
         if (no !== document.body && no !== document.documentElement && no.getBoundingClientRect().width < largo) continue;
         const [R, G, B] = m.slice(0, 3).map((v) => {

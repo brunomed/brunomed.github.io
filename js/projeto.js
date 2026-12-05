@@ -173,8 +173,22 @@ function regua(el) {
   const tw = gsap.to(o, { a: 1, ease: "none", onUpdate: () => pinta(false), scrollTrigger: { trigger: el, start: "top 96%", end: "top 54%", scrub: 0.35 } });
   const ro = typeof ResizeObserver === "function" ? new ResizeObserver(() => arma()) : null;
   ro?.observe(fio);
+  const midia = el.parentElement?.querySelector(":scope > .cap-midia");
+  let hMidia = -1, tMed = 0;
+  const roM = midia && typeof ResizeObserver === "function" ? new ResizeObserver(() => {
+    const h = midia.offsetHeight;
+    if (Math.abs(h - hMidia) < 2) return;
+    const primeira = hMidia < 0;
+    hMidia = h;
+    if (primeira) return;
+    clearTimeout(tMed);
+    tMed = setTimeout(() => tw.scrollTrigger?.refresh(), 120);
+  }) : null;
+  roM?.observe(midia);
   limpa(() => {
     ro?.disconnect();
+    roM?.disconnect();
+    clearTimeout(tMed);
     tw.scrollTrigger?.kill();
     tw.kill();
     tracos.forEach((t) => t.el.remove());
@@ -202,7 +216,7 @@ function abreMidia(quadro, tl = null, pos = 0) {
   }
   quadro.classList.add("cap-abrindo");
   const sub = gsap.timeline({ onComplete: aberta });
-  sub.fromTo(cortina, { scaleX: 1 }, { scaleX: 0, duration: 1.05, ease: EASE.cortina }, 0);
+  sub.fromTo(cortina, { scaleX: 1 }, { scaleX: 0, duration: 0.85, ease: EASE.reveal }, 0);
   if (zoom) sub.fromTo(zoom, { scale: 1.1, transformOrigin: "50% 50%" }, { scale: 1, duration: 1.5, ease: EASE.reveal, clearProps: "transform" }, 0.08);
   tl.add(sub, pos);
   limpa(() => {
@@ -230,26 +244,41 @@ function continuo(art) {
   const numero = $(".cap-objeto .prova-numero", art);
   const largo = art.classList.contains("cap--largo");
   const cruza = (scrub = 0.5) => ({ trigger: art, start: "top bottom", end: "bottom top", scrub, invalidateOnRefresh: true });
+  const corpoNum = numero ? $(":scope > .cap-corpo", art) : null;
   const mm = gsap.matchMedia();
   mm.add({ lado: LARGO, pilha: EMPILHA }, (c) => {
     const lado = c.conditions.lado;
+    const desfaz = [];
     if (lado && midia) {
-      const d = () => Math.round(innerHeight * (largo ? 0.04 : 0.11));
-      gsap.fromTo(midia, { y: () => -0.45 * d() }, { y: () => d(), ease: "none", scrollTrigger: cruza() });
+      const [a, b] = largo ? [-0.018, 0.04] : [-0.06, 0.04];
+      gsap.fromTo(midia, { y: () => Math.round(innerHeight * a) }, { y: () => Math.round(innerHeight * b), ease: "none", scrollTrigger: cruza() });
     }
-    if (lado && numero) gsap.fromTo(numero, { y: 0 }, { y: -72, ease: "none", scrollTrigger: cruza(0.6) });
+    if (lado && numero) {
+      gsap.fromTo(numero, { y: 0 }, { y: -72, ease: "none", scrollTrigger: cruza(0.6) });
+      if (corpoNum) {
+        const o = { y: 0 };
+        const tw = gsap.to(o, { y: -72, ease: "none", onUpdate: () => {
+          corpoNum.style.translate = `0 ${o.y.toFixed(1)}px`;
+        }, scrollTrigger: cruza(0.6) });
+        desfaz.push(() => {
+          tw.scrollTrigger?.kill();
+          tw.kill();
+          corpoNum.style.translate = "";
+        });
+      }
+    }
     if (img) {
       const o = { s: 1.06 };
       const tw = gsap.to(o, { s: 1, ease: "none", onUpdate: () => {
         img.style.scale = o.s.toFixed(4);
       }, scrollTrigger: cruza(0.6) });
-      return () => {
+      desfaz.push(() => {
         tw.scrollTrigger?.kill();
         tw.kill();
         img.style.scale = "";
-      };
+      });
     }
-    return void 0;
+    return () => desfaz.forEach((f) => f());
   });
   if (gira) {
     mm.add({ lado: LARGO, pilha: EMPILHA }, (c) => {
@@ -272,6 +301,7 @@ function capitulo(art) {
   const quadro = midia && $(".cap-quadro", midia);
   const pal = midia && $(".paleta", midia);
   const gatilho = $(".cap-tit", art) || objeto || art;
+  if (objeto && corpo) numeroAoLado(art, objeto, corpo);
   if (reduz || naTela(gatilho)) {
     abreMidia(quadro, null);
     return;
@@ -284,8 +314,15 @@ function capitulo(art) {
   if (corpo && (objeto || !empilhado())) chega(corpo, { timeline: tl, posicao: objeto ? 0.35 : 0.25, y: 22 });
   else if (corpo) chega(corpo, { gatilho: corpo, inicio: "top 92%", y: 22 });
   if (infoT) chega(infoT, { timeline: tl, posicao: 0.4, y: 8 });
-  if (quadro) abreMidia(quadro, tl, 0.45);
-  if (pal && !naTela(pal)) pintaPaleta(pal, art, tl, 0.45);
+  const midiaPropria = !!midia;
+  const tlM = midiaPropria ? gsap.timeline({ paused: true }) : tl;
+  const posM = midiaPropria ? 0.05 : 0.45;
+  if (quadro) abreMidia(quadro, tlM, posM);
+  if (pal && !naTela(pal)) pintaPaleta(pal, art, tlM, posM);
+  const stM = midiaPropria ? ScrollTrigger.create({ trigger: midia, start: "top 75%", once: true, onEnter: (s) => {
+    const v = Math.abs(s.getVelocity?.() || 0);
+    tlM.timeScale(Math.min(2, Math.max(1, v / 500))).play();
+  } }) : null;
   const atraso = art.parentElement?.matches(".cap-dupla") && art.previousElementSibling ? 0.16 : 0;
   let espera = null;
   const st = ScrollTrigger.create({ trigger: gatilho, start: "top 90%", once: true, onEnter: () => {
@@ -293,17 +330,50 @@ function capitulo(art) {
     else tl.play();
   } });
   const corpoNaTl = corpo && (objeto || !empilhado());
+  const comecou = (t) => t.progress() > 0 || t.isActive();
   const arma = ScrollTrigger.create({ trigger: art, start: "top bottom", once: true, onEnter: () => {
-    if (tl.progress() > 0 || tl.isActive()) return;
-    const cortina = quadro && !("aberta" in quadro.dataset) ? $(".cap-cortina", quadro) : null;
+    const cortina = quadro && !comecou(tlM) && !("aberta" in quadro.dataset) ? $(".cap-cortina", quadro) : null;
     if (cortina && gsap.getProperty(cortina, "scaleX") < 0.999) gsap.set(cortina, { scaleX: 1 });
-    if (corpoNaTl && +getComputedStyle(corpo).opacity > 0.99) gsap.set(corpo, { opacity: 0, y: 22 });
+    if (corpoNaTl && !comecou(tl) && +getComputedStyle(corpo).opacity > 0.99) gsap.set(corpo, { opacity: 0, y: 22 });
   } });
   limpa(() => {
     st.kill();
+    stM?.kill();
     arma.kill();
     espera?.kill();
     tl.progress(1).kill();
+    if (midiaPropria) tlM.progress(1).kill();
+  });
+}
+function numeroAoLado(art, objeto, corpo) {
+  if (art.parentElement?.matches(".cap-dupla")) return;
+  const h = $(".prova-numero", objeto);
+  if (!h) return;
+  const mede = () => {
+    const lado = !empilhado();
+    let cabe = false;
+    if (lado) {
+      const cols = getComputedStyle(art).gridTemplateColumns.split(" ").map(parseFloat);
+      const gap = parseFloat(getComputedStyle(art).columnGap) || 0;
+      if (cols.length === 4 && cols.every((n) => n >= 0)) {
+        const x4 = cols[0] + cols[1] + cols[2] + 3 * gap;
+        const w0 = h.style.width;
+        h.style.width = "max-content";
+        const largura = h.getBoundingClientRect().width;
+        h.style.width = w0;
+        cabe = largura > 0 && largura + Math.max(40, gap * 2) <= x4;
+      }
+    }
+    art.classList.toggle("cap--numero-lado", cabe);
+  };
+  mede();
+  document.fonts?.ready?.then(() => {
+    if (art.isConnected) mede();
+  });
+  ScrollTrigger.addEventListener("refreshInit", mede);
+  limpa(() => {
+    ScrollTrigger.removeEventListener("refreshInit", mede);
+    art.classList.remove("cap--numero-lado");
   });
 }
 function recua(sec, { espera = 0, aoEsperar = null } = {}) {
@@ -721,6 +791,52 @@ function armaProjeto(vista, d, { entrada = true, cursores = null } = {}) {
   const avancaFicha = ficha(vista, cursores);
   const prox = $(".p-proximo", vista);
   if (prox) recua(secFicha, avancaFicha ? { espera: 1.3, aoEsperar: avancaFicha } : { espera: 0.35 });
+  const presas = reduz ? [] : [$(".p-provas > .pagina", vista), $(".p-ficha > .pagina", vista)].filter(Boolean);
+  if (presas.length && typeof ResizeObserver === "function") {
+    const alturas = /* @__PURE__ */ new Map();
+    let tRe = 0;
+    const pede = () => {
+      clearTimeout(tRe);
+      tRe = setTimeout(() => {
+        if (window.__portfolio?.emCurso || document.documentElement.classList.contains("menu-aberto")) {
+          pede();
+          return;
+        }
+        ScrollTrigger.refresh();
+      }, 150);
+    };
+    const ro = new ResizeObserver((es) => {
+      let mudou = false;
+      for (const e of es) {
+        const h = e.target.offsetHeight, a = alturas.get(e.target);
+        alturas.set(e.target, h);
+        if (a !== void 0 && Math.abs(h - a) >= 2) mudou = true;
+      }
+      if (mudou) pede();
+    });
+    presas.forEach((p) => ro.observe(p));
+    limpa(() => {
+      ro.disconnect();
+      clearTimeout(tRe);
+    });
+  }
+  const nomeProx = prox && $(".p-proximo-nome", prox);
+  if (nomeProx) {
+    const cabeNome = () => {
+      nomeProx.style.fontSize = "";
+      const cw = nomeProx.clientWidth, sw = nomeProx.scrollWidth;
+      if (cw > 0 && sw > cw + 1) nomeProx.style.fontSize = `${Math.floor(parseFloat(getComputedStyle(nomeProx).fontSize) * (cw / sw) * 0.98)}px`;
+    };
+    cabeNome();
+    document.fonts?.ready?.then(() => {
+      if (nomeProx.isConnected) cabeNome();
+    });
+    ScrollTrigger.addEventListener("refreshInit", cabeNome);
+    limpa(() => {
+      ScrollTrigger.removeEventListener("refreshInit", cabeNome);
+      nomeProx.style.fontSize = "";
+    });
+  }
   if (prox && !reduz) {
     const imgs = $$(".p-proximo-img", prox);
     if (imgs.length) {
@@ -757,7 +873,10 @@ function ligaPecas(vista, d) {
   Promise.resolve(vista.__palcoPronto).then(() => {
     if (vivo && moldura?.isConnected) chama(d.hero?.midia?.liga, moldura, "hero");
   });
-  for (const el of $$(".prova-vivo[data-liga]", vista)) chama(d.provas?.[+el.dataset.liga]?.liga, el, `prova ${el.dataset.liga}`);
+  for (const el of $$(".prova-vivo[data-liga]", vista)) {
+    chama(d.provas?.[+el.dataset.liga]?.liga, el, `prova ${el.dataset.liga}`);
+    if (el.closest(".cap-quadro")?.dataset.aberta !== void 0) el.dispatchEvent(new CustomEvent("cap:aberta"));
+  }
   return () => {
     vivo = false;
     desfaz.forEach((f) => {

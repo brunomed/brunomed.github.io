@@ -1,3 +1,11 @@
+const CORES = [
+  { nome: "Pinho", hex: "#2F5D50", papel: "ação — acento de todo botão, estado ativo e chip do dia", curto: "ação" },
+  { nome: "Pinho fundo", hex: "#1F4A3F", papel: "botão pressionado e sombra do botão", curto: "botão pressionado" },
+  { nome: "Mar", hex: "#2D5D5B", papel: "atmosfera — gradiente, água e mapa, nunca ação", curto: "atmosfera" },
+  { nome: "Off-white", hex: "#F2F1ED", papel: "fundo, uns 60% da tela", curto: "fundo" },
+  { nome: "Âmbar", hex: "#D9A441", papel: "valor — preço e nota, nunca texto corrido", curto: "valor" },
+  { nome: "Tinta", hex: "#16201C", papel: "texto, um verde quase preto", curto: "texto" }
+];
 var stdin_default = {
   id: "interlude",
   nome: "Interlude",
@@ -22,16 +30,23 @@ var stdin_default = {
       liga: (raiz, ctx) => ligaTrilha(raiz, ctx)
     }
   },
-  // Grade: a tela do círculo, alta, ao lado de sistema e número empilhados; embaixo, a prova viva ao lado da
-  // tela das 20 telas, com o print do outro lado (as mídias alternam o lado, como a trilha).
+  // Capítulos (casca v4, 04/12): a ordem conta a história. A direção de cor (o problema do roxo e a decisão do pinho),
+  // duas decisões de interface (o círculo dividido e as etapas reais), o problema da busca resolvido (~300 km) e,
+  // por fim, como as 20 telas foram feitas (o resultado: 20 de 21 aprovadas). As duas telas de celular ficam longe
+  // uma da outra (02 e 05), e a paleta fica longe da folha do sistema, que mostra as mesmas cores.
   provas: [
+    {
+      tipo: "sistema",
+      titulo: "Do roxo com cara de IA ao pinho",
+      texto: "A primeira direção, escura e roxa, tinha cara de IA e saiu. Depois vieram um estilo Apple, quatro paletas em paralelo, o coral, o azul tinta e o sage, até o pinho. Cada decisão de cor, borda e raio tem uma pesquisa de IHC por trás.",
+      // (o ponto final separa a fonte dos "Papéis: …" que a casca junta no mesmo balão)
+      fonte: "Histórico de iterações e pesquisas de cor, borda e raio do TCC, lidos em 03/12/2026."
+    },
     {
       tipo: "tela",
       titulo: "A regra do modelo virou um círculo",
       texto: "No dia da troca de cidade há check-out numa e check-in na outra. Decidi mostrar esse dia no calendário como um círculo dividido nas cores dos dois destinos: a regra do modelo vira forma.",
       fonte: "Registro do redesign, jul/2026, lido em 03/12/2026",
-      largura: 6,
-      altura: 2,
       midia: {
         tipo: "imagem",
         src: "midia/interlude/conceito-datas.webp",
@@ -41,35 +56,25 @@ var stdin_default = {
       }
     },
     {
-      tipo: "sistema",
-      titulo: "Do roxo com cara de IA ao pinho",
-      texto: "A primeira direção, escura e roxa, tinha cara de IA e saiu. Passei por um estilo Apple, quatro paletas em paralelo e as paletas coral, azul tinta e sage até chegar no pinho. Cada decisão de cor, borda e raio tem uma pesquisa de IHC por trás. Pinho é ação, mar é atmosfera, âmbar é valor.",
-      fonte: "Histórico de iterações e pesquisas de cor, borda e raio do TCC, lidos em 03/12/2026",
-      largura: 6
-    },
-    {
-      tipo: "numero",
-      titulo: "~300 km",
-      texto: "separam Punta Arenas de Torres del Paine, e a busca por raio nunca achava o parque. Escrevi uma passada de busca por texto com viés de região e depois ancorei a busca na primeira hospedagem do trecho, o mesmo ponto de onde o solver parte.",
-      fonte: "Meus dois commits no app, 10 e 16/06/2026, lidos em 03/12/2026",
-      largura: 6
-    },
-    {
       tipo: "vivo",
       titulo: "No lugar do spinner, as etapas reais",
       texto: "Troquei o spinner da tela de geração pelas etapas que o solver cumpre de verdade: quem espera vê o que está sendo resolvido.",
       fonte: "Registro do redesign, jul/2026 (tela Gerando), lido em 03/12/2026",
       alt: "Exemplo lado a lado: a mesma espera com um spinner e com as três etapas do solver, que vão ganhando check enquanto o anel enche.",
-      largura: 6,
       html: () => pecaGera(),
       liga: (raiz, ctx) => ligaGera(raiz, ctx)
+    },
+    {
+      tipo: "numero",
+      titulo: "~300 km",
+      texto: "separam Punta Arenas de Torres del Paine, e a busca por raio nunca achava o parque. A solução foi uma passada de busca por texto com viés de região, ancorada na primeira hospedagem do trecho, o mesmo ponto de onde o solver parte.",
+      fonte: "Histórico do app, 10 e 16/06/2026, lido em 03/12/2026"
     },
     {
       tipo: "tela",
       titulo: "20 telas com IA, com a minha régua",
       texto: "O Claude escrevia o prompt a partir do manual de marca e da tela real do código; eu gerava, reprovava, corrigia ponto a ponto e ajustava no Figma. 20 de 21 telas saíram aprovadas.",
       fonte: "Registro do redesign, jul/2026, lido em 03/12/2026",
-      largura: 6,
       midia: {
         tipo: "imagem",
         src: "midia/interlude/conceito-resultado.webp",
@@ -83,18 +88,11 @@ var stdin_default = {
     { titulo: "Maio", texto: "Comparei 14 apps de viagem numa tabela de copiar, evitar e superar." },
     { titulo: "Maio e junho", texto: "Descartei o roxo escuro e o estilo Apple, testei paletas em paralelo e fechei no pinho." },
     { titulo: "Julho", texto: "Dirigi o redesign de 20 telas com IA e ajustei no Figma." },
-    { titulo: "Setembro", texto: "Testei 6 apps no emulador com o mesmo roteiro, Paris em 3 dias. Um marcou um museu no dia em que ele fecha." },
+    { titulo: "Setembro", texto: "Testei 6 apps no emulador com Paris em 3 dias. Um marcou um museu no dia em que ele fecha." },
     { titulo: "Outubro", texto: "Defendemos o TCC2 em dupla e fomos aprovados em 20/10/2026." }
   ],
   sistema: {
-    cores: [
-      { nome: "Pinho", hex: "#2F5D50", papel: "acento: todo botão, estado ativo, chip do dia" },
-      { nome: "Pinho fundo", hex: "#1F4A3F", papel: "botão pressionado e sombra do botão" },
-      { nome: "Mar", hex: "#2D5D5B", papel: "atmosfera: gradiente, água e mapa, nunca ação" },
-      { nome: "Off-white", hex: "#F2F1ED", papel: "fundo, uns 60% da tela" },
-      { nome: "Âmbar", hex: "#D9A441", papel: "valor: preço e nota, nunca texto corrido" },
-      { nome: "Tinta", hex: "#16201C", papel: "texto, um verde quase preto" }
-    ],
+    cores: CORES,
     tipo: {
       familia: "Urbanist e Inter",
       pesos: "Urbanist 700 nos títulos e números, Inter 400 no texto e 600 no botão",
@@ -311,7 +309,9 @@ var stdin_default = {
    em tela baixa fica nos 880 px da casca, que é o que cabe na altura. O JS lê --pi-passo, --pi-alt, --pi-cx, --pi-r,
    --pi-rv e --pi-chip e redesenha a trilha. */
 @media (min-height: 860px) and (min-width: 1000px) { .peca-interlude { --peca-largura: 1100px; } }
-@container pi (min-width: 840px) {
+/* (04/12, tarde) a versão grande só com a peça de 1100 px (tela alta): com 880 px em 1280 × 800 ela pedia ~640 px de
+   altura num palco de 576 e cortava o aviso e o cartão do dia da troca. */
+@container pi (min-width: 960px) {
   .peca-interlude .pi-topo, .peca-interlude .pi-corpo { justify-self: center; width: min(100%, 1060px); }
   .peca-interlude .pi-corpo { --pi-passo: 86; --pi-alt: 56; --pi-cx: 78; --pi-r: 16; --pi-rv: 9; --pi-chip: 84;
     grid-template-columns: minmax(0, 1fr) 320px; gap: 32px; }
@@ -369,19 +369,19 @@ var stdin_default = {
 }
 
 /* ── Prova viva: a espera com um spinner e com as etapas reais ─────────────────────────────── */
-/* a prova viva empilha (título, texto, peça) e divide a linha com a tela das 20 telas */
-.prova:has(> .prova-vivo .peca-interlude-gera) > .prova-vivo { min-height: 0; }
-.prova:has(> .prova-vivo .peca-interlude-gera) > h3, .prova:has(> .prova-midia img[src*="midia/interlude/"]) > h3 { text-wrap: balance; }
-.peca-interlude-gera { container: pg / inline-size; display: grid; grid-template-rows: 1fr auto; gap: 12px; height: 100%; padding: 16px;
-  background: #E9E8E2; color: #16201C; font: 400 14px/1.4 "Inter", system-ui, sans-serif; text-align: left; }
+/* (casca v4) no capítulo a peça não tem caixa própria: os dois cartões brancos sólidos ficam direto no off-white,
+   como o manual pede ("no off-white liso, card branco sólido"), na altura do conteúdo (a linha da grade não estica). */
+.prova-vivo:has(> .peca-interlude-gera) { --cap-vivo-altura: 0px; --cap-vivo-altura-largo: 0px; }
+.peca-interlude-gera { container: pg / inline-size; display: grid; grid-template-rows: 1fr auto; gap: 18px; height: 100%; padding: 0 0 18px;
+  background: transparent; color: #16201C; font: 400 14px/1.4 "Inter", system-ui, sans-serif; text-align: left; }
 .peca-interlude-gera .pg-par { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 .peca-interlude-gera .pg-tela { display: grid; grid-template-rows: auto 1fr; gap: 6px; margin: 0; min-width: 0; }
-.peca-interlude-gera figcaption { display: flex; align-items: center; min-height: 22px; font: 600 12px/1.2 "Inter", system-ui, sans-serif; color: #5C6A64; }
+.peca-interlude-gera figcaption { display: flex; align-items: center; min-height: 22px; padding: 0 8px; font: 600 12px/1.2 "Inter", system-ui, sans-serif; color: #5C6A64; }
 .peca-interlude-gera figcaption .info { position: relative; width: 22px; height: 22px; margin: -4px 0 -4px 2px; color: #5C6A64; }
 .peca-interlude-gera figcaption .info::before { content: ""; position: absolute; inset: -11px; }
 .peca-interlude-gera figcaption .info:focus-visible { outline: 2px solid #2F5D50; outline-offset: 1px; }
-.peca-interlude-gera .pg-cena { display: grid; justify-items: center; align-content: center; gap: 10px; padding: 16px 12px;
-  border: 1px solid #E3E2DC; border-radius: 22px; background: #F2F1ED; }
+.peca-interlude-gera .pg-cena { display: grid; justify-items: center; align-content: center; gap: 12px; padding: 32px 18px 22px;
+  border: 0; border-radius: 22px; background: #FFFFFF; }
 .peca-interlude-gera .pg-desenho { display: grid; place-items: center; width: 92px; height: 92px; }
 .peca-interlude-gera svg { overflow: visible; }
 .peca-interlude-gera .pg-roda { width: 72px; height: 72px; }
@@ -405,8 +405,8 @@ var stdin_default = {
 .peca-interlude-gera .pg-t { display: grid; margin: 0; overflow: hidden; font: 700 17px/1.2 "Urbanist", system-ui, sans-serif; letter-spacing: -0.01em; text-align: center; }
 .peca-interlude-gera .pg-t > * { grid-area: 1 / 1; }
 .peca-interlude-gera .pg-s { margin: 0; font-size: 12px; line-height: 1.35; color: #5C6A64; text-align: center; }
-.peca-interlude-gera .pg-etapas { display: grid; gap: 7px; width: 100%; margin: 0; padding: 9px 10px; list-style: none;
-  border: 1px solid #E3E2DC; border-radius: 16px; background: #FFFFFF; box-shadow: 0 2px 7px rgba(22, 32, 28, 0.05); }
+.peca-interlude-gera .pg-etapas { display: grid; gap: 8px; width: 100%; margin: 4px 0 0; padding: 14px 2px 0; list-style: none;
+  border: 0; border-top: 1px solid #EDECE7; border-radius: 0; background: transparent; box-shadow: none; }
 .peca-interlude-gera .pg-etapas li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 8px; align-items: center;
   font-size: 12px; line-height: 1.28; color: #5C6A64; transition: color .25s cubic-bezier(0.32, 0.72, 0, 1); }
 .peca-interlude-gera .pg-ck { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid #E3E2DC;
@@ -428,6 +428,8 @@ var stdin_default = {
 .peca-interlude-gera .pg-gerar:focus-visible { outline: 2px solid #2F5D50; outline-offset: 3px; }
 .peca-interlude-gera .pg-exemplo { font: 600 12px/1 "Inter", system-ui, sans-serif; color: #5C6A64; }
 .peca-interlude-gera.pg-armada .pg-anel-cheio, .peca-interlude-gera.pg-armada .pg-trilha-m { stroke-dashoffset: 1; }
+.peca-interlude-gera.pg-armada .pg-roda-ok { stroke-dashoffset: 1; }
+.peca-interlude-gera.pg-armada .pg-roda-arco { opacity: 1; transition: none; }
 @keyframes pg-gira { to { rotate: 1turn; } }
 @container pg (max-width: 520px) {
   .peca-interlude-gera .pg-par { grid-template-columns: minmax(0, 1fr); gap: 12px; }
@@ -445,12 +447,38 @@ var stdin_default = {
   .peca-interlude *, .peca-interlude-gera * { transition: none !important; animation: none !important; }
 }
 
-/* ── Composição do case: a tela das 20 telas com o print à direita (o da tela do círculo fica à esquerda) ── */
-@media (min-width: 621px) {
-  .prova--lado:has(> .prova-midia img[src$="conceito-resultado.webp"]) { grid-template-columns: minmax(0, 1fr) minmax(200px, 320px); }
-  .prova--lado:has(> .prova-midia img[src$="conceito-resultado.webp"]) > .prova-midia { grid-column: 2; }
-  .prova--lado:has(> .prova-midia img[src$="conceito-resultado.webp"]) > :not(.prova-midia) { grid-column: 1; }
+/* ── Capítulos (casca v4): as variáveis da casca com os valores do app ─────────────────────────── */
+/* O numeral do capítulo em pinho, como o número da parada na trilha (01, 02, 03); a régua é a própria trilha do app
+   (pinho a 35%, traço de ponta redonda com 2,5 de espessura); a mídia descansa no surfaceDeep do app; a folha do
+   sistema é a folha branca do app, com 28 px no topo, subindo sobre o off-white. */
+html[data-tema="interlude"] #vista-projeto {
+  --cap-numeral-cor: #2F5D50;
+  --cap-numero-cor: #2F5D50;
+  --cap-corpo-cor: #5C6A64;
+  --cap-regua-cor: rgba(47, 93, 80, 0.35);
+  --cap-regua-tinta: #5C6A64;
+  --cap-regua-destaque: #2F5D50;
+  --cap-midia-raio: 22px;
+  --cap-midia-superficie: #E9E8E2;
+  --cap-folha-raio: 28px;
+  --cap-folha-fundo: #FFFFFF;
 }
+/* o "~300 km" com a altura e a largura das colunas do odômetro (1,12em, algarismos tabulares): quando o texto puro
+   volta, o número não encolhe 45 px nem anda 12 px, e a frase de baixo não pula */
+html[data-tema="interlude"] #vista-projeto .cap--numero .prova-numero { line-height: 1.12; font-variant-numeric: tabular-nums; }
+html[data-tema="interlude"] #vista-projeto .cap-regua-traco { width: 8px; height: 2.5px; margin-top: -1.25px; border-radius: 2px; }
+html[data-tema="interlude"] #vista-projeto .cap-regua-linha { height: 2.5px; margin-top: -1.25px;
+  background-image: repeating-linear-gradient(90deg, var(--cap-regua-cor) 0 8px, transparent 8px 17px); }
+/* capítulo 01 (sistema): a decisão, não a amostra. Cada nome ganha embaixo a palavra do papel ("Pinho / ação",
+   "Mar / atmosfera", "Âmbar / valor"), e as pílulas ocupam três quintos da coluna (eram 5/11). O papel inteiro já
+   está no small.so-leitor da casca e no (i); o texto do ::after fica fora do leitor de tela (o "/ ''"), pra não ler
+   duas vezes. Ele anda junto com o nome, que a casca faz entrar depois de cada amostra se pintar. */
+@media (min-width: 621px) {
+  html[data-tema="interlude"] #vista-projeto .cap--normal .paleta li { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+}
+html[data-tema="interlude"] #vista-projeto .paleta b::after { display: block; margin-top: 3px; font-weight: 400; font-size: 14px;
+  line-height: 1.3; letter-spacing: 0; color: var(--c-tinta-2, #5C6A64); }
+${CORES.map((c, i) => `html[data-tema="interlude"] #vista-projeto .paleta li:nth-child(${i + 1}) b::after { content: "${c.curto}"; content: "${c.curto}" / ""; }`).join("\n")}
 
 /* ── Acabamento: a trilha onde há caminho ou sequência de verdade, e o botão do app ─────────── */
 /* os ~300 km são um caminho real (Punta Arenas até Torres del Paine): a trilha do app ligando dois nós, na linha do
@@ -1181,19 +1209,35 @@ function ligaGera(raiz, ctx) {
   };
   mt.on(botao, "click", roda);
   let olho = null;
+  const quadro = raiz.closest(".cap-quadro");
+  const comeca = () => {
+    if (quadro && !("aberta" in quadro.dataset)) {
+      mt.on(raiz, "cap:aberta", () => mt.depois(120, roda), { once: true });
+      return;
+    }
+    roda();
+  };
   if (!red) {
+    const poe = (cont, txt) => {
+      const s = document.createElement("span");
+      s.textContent = txt;
+      cont?.replaceChildren(s);
+    };
     p.classList.add("pg-armada");
-    rola(tDepois, "Otimizando 2 cidades");
+    antes.classList.remove("pg-pronta");
+    poe(tAntes, "Gerando roteiro…");
+    if (sAntes) sAntes.textContent = "Aguarde um instante.";
+    poe(tDepois, "Otimizando 2 cidades");
     etapas.forEach((li) => li.classList.remove("pg-feita"));
     const r = p.getBoundingClientRect();
     const vista0 = r.height > 0 && Math.min(r.bottom, innerHeight) - Math.max(r.top, 0) >= r.height * 0.4;
-    if (vista0 || typeof IntersectionObserver !== "function") roda();
+    if (vista0 || typeof IntersectionObserver !== "function") comeca();
     else {
       olho = new IntersectionObserver((vs) => {
         if (!vs.some((v) => v.isIntersecting)) return;
         olho.disconnect();
         olho = null;
-        roda();
+        comeca();
       }, { threshold: 0.4 });
       olho.observe(p);
     }

@@ -22,54 +22,58 @@ var stdin_default = {
       liga: (raiz, ctx) => ligaHero(raiz, ctx)
     }
   },
+  // Ordem dos capítulos (v4, crítica 2, 05/12): a decisão de direção (régua), a tela que saiu dela, o degrau de 5 px
+  // (regra da mesma tela de app), a marca (Jaya) e, por último, o 1,2 s do lançamento, logo antes dos links das lojas.
+  // Os dois números ficam separados de propósito: cada um vira capítulo de número sozinho (um título por tela) e a
+  // página não repete a composição do resultado (dois números lado a lado).
   provas: [
     {
       tipo: "vivo",
       titulo: "A questão é branca, a trilha é festa",
-      texto: "O time estava dividido sobre quanto enfeite um app de estudo aguenta. Escrevi uma régua de intensidade de 0 a 4: a questão fica no nível 0, branca e sem decoração, e a trilha no 4. No piloto, concurseiras de fora pediram a área de respostas limpa e branca.",
+      texto: "O time se dividia sobre o enfeite. Escrevi uma régua de 0 a 4: a questão fica no 0, branca; a trilha, no 4. No piloto, concurseiras de fora pediram a área de respostas limpa.",
       fonte: "Parecer de design e notas do piloto de 27/07/2026, lidos em 03/12/2026",
       alt: "Régua de intensidade do STUD: cinco degraus de 0 a 4 e uma tela de exemplo que vai da questão branca, passando pela lista, pela dica da Jaya e pela conquista, até a trilha com a Jaya.",
-      largura: 12,
+      largura: 7,
       html: () => pecaRegua(),
       liga: (raiz, ctx) => ligaRegua(raiz, ctx)
     },
     {
       tipo: "tela",
       titulo: "Um índice de 0 a 100",
-      texto: "Redesenhei e programei a tela de desempenho: o índice num medidor, projeção por matéria, pulso de 14 dias e conquistas em quatro metais, de bronze a diamante. Entrou no app num pull request de 82 arquivos.",
+      texto: "Redesenhei e programei a tela de desempenho: o índice, a projeção por matéria e as conquistas em quatro metais. Entrou num pull request de 82 arquivos.",
       fonte: "PR #1 do app, 25/08/2026, lido em 03/12/2026",
       largura: 7,
       midia: {
         tipo: "imagem",
         src: "midia/stud/desempenho.webp",
         largura: 874,
-        altura: 1600,
+        altura: 1093,
         alt: "Tela de desempenho do STUD: índice 73 com três anéis (acerto, consistência, evolução), projeção por matéria e a grade de conquistas em 3D (perfil de vitrine, fictício)."
       }
     },
     {
       tipo: "numero",
       titulo: "5 px",
-      texto: "de degrau embaixo do botão Responder, medido na tela do app; no resto, de 4 a 7 px conforme o tamanho. No toque, a face desce o degrau e cobre a base, sem encolher, e o que só se lê fica chapado. Programei as estrelas em arco sobre o nó da trilha nessa regra.",
+      texto: "de degrau no botão Responder; no resto, de 4 a 7 px. No toque, a face desce e cobre a base, sem encolher. Programei assim as estrelas da trilha.",
       fonte: "Medido no print da vitrine (Responder, 5,3 dp); padrão visual do app; PR #3 do app, 19/09/2026, lidos em 03/12/2026",
-      largura: 5
-    },
-    {
-      tipo: "numero",
-      titulo: "1,2 s",
-      texto: "do clique ao telão na live de lançamento, em 27/09/2026. Escrevi o deck de 59 slides, o painel de direção, a tela do apresentador no celular e os atalhos do Stream Deck, sincronizados por uma edge function. Dirigi a transmissão.",
-      fonte: "Notas do projeto da live, set/2026 (medido entre 1,1 e 1,3 s), lidas em 03/12/2026",
       largura: 5
     },
     {
       tipo: "vivo",
       titulo: "A Jaya tem regras, não poses soltas",
-      texto: "Escrevi as regras travadas da mascote: coruja preta fosca, silhueta oval, olho branco sem pupila, e a expressão sai do formato do olho. Com elas, gero poses novas por IA em fundo verde e recorto com script. Os 9 ícones de conquista ganharam 4 metais por script.",
+      texto: "Escrevi as regras travadas da mascote: coruja preta, olho branco sem pupila, a expressão no formato do olho. Com elas, gero poses novas por IA e recorto com script.",
       fonte: "Manual de marca do STUD, §3 a §6, lido em 03/12/2026",
       alt: "A regra do olho da Jaya: quatro formas brancas, sem pupila (oval é neutra, meia-lua é feliz, amêndoa estreita é focada, círculo é surpresa), e duas poses oficiais da coruja, a focada e a feliz, que só mudam o olho.",
       largura: 7,
       html: () => pecaJaya(),
       liga: (raiz, ctx) => ligaJaya(raiz, ctx)
+    },
+    {
+      tipo: "numero",
+      titulo: "1,2 s",
+      texto: "do clique ao telão na live de lançamento, em 27/09/2026. Escrevi o deck de 59 slides e o painel de direção, sincronizados por uma edge function, e dirigi a transmissão.",
+      fonte: "Notas do projeto da live, set/2026 (medido entre 1,1 e 1,3 s), lidas em 03/12/2026",
+      largura: 5
     }
   ],
   resultado: [
@@ -308,20 +312,45 @@ var stdin_default = {
 }
 .peca-stud.ps-reduz *, .peca-stud.ps-reduz { transition: none !important; }
 @media (prefers-reduced-motion: reduce) { .peca-stud *, .peca-stud { transition: none !important; } }
+/* Crítica 1 (04/12): com o Escuro ligado, a moldura do palco escurece junto com a peça (antes o miolo escuro ficava
+   como um retângulo de cantos retos dentro da moldura clara). A moldura veste a cor da peça por estilo inline (o
+   projeto.js copia o fundo uma vez), por isso o !important no fundo. Borda e degrau nas cores do escuro do app. */
+.p-midia .moldura:has(> .peca-stud) { transition: background-color .36s cubic-bezier(0.32, 0.72, 0, 1), border-color .36s cubic-bezier(0.32, 0.72, 0, 1), box-shadow .36s cubic-bezier(0.32, 0.72, 0, 1); }
+.p-midia .moldura:has(> .peca-stud[data-app="escuro"]) { background-color: #141024 !important; border-color: #383060; box-shadow: 0 var(--f-degrau) 0 0 #0C0818; }
+@media (prefers-reduced-motion: reduce) { .p-midia .moldura:has(> .peca-stud) { transition: none; } }
+/* Crítica 1: o chão lilás do topo se dissolve nos últimos 200 px até sumir (antes parava numa linha reta em cima do
+   cinza). Transparente embaixo, as linhas de caneta do fundo (que moram atrás da vista inteira) aparecem aos poucos em
+   vez de começar cortadas na base do topo. */
+html[data-tema="stud"] #vista-projeto .p-hero { background-color: transparent; background-image: linear-gradient(to bottom, #F4EFFC calc(100% - 200px), rgba(244, 239, 252, 0)); }
+
+/* ── Casca v4 (capítulos): o sistema do app nas variáveis da casca ──────────────────────────
+   O texto fica direto no chão (#F3F3F6), sem cartão. Só a mídia tem superfície, e ela é chapada: o chão lilás das
+   telas de escolha do app (canvasLilac #F4EFFC), sem borda nem sombra, porque o que só se lê não tem degrau. A folha
+   do sistema sobe como o cartão branco do app sobre o chão, e o que recua debaixo dela escurece em violeta, não em
+   preto (a sombra do STUD é sempre #1C0063). */
+html[data-tema="stud"] #vista-projeto {
+  --cap-numeral-cor: #0F162E;
+  --cap-numero-cor: #3C14A0;
+  --cap-regua-destaque: #3C14A0;
+  --cap-regua-cor: color-mix(in oklab, #626779 62%, transparent);
+  --cap-midia-raio: 24px;
+  --cap-midia-superficie: #F4EFFC;
+  --cap-cortina-cor: #F3F3F6;
+  --cap-folha-fundo: #FFFFFF;
+  --cap-sombra-cor: rgba(28, 0, 99, .30);
+}
+@media (min-width: 861px) {
+  html[data-tema="stud"] #vista-projeto { --cap-vivo-altura: clamp(400px, 54svh, 520px); }
+}
+/* Crítica 1: empilhado (tablet e celular), a superfície das duas peças tem a altura delas (a régua e a Jaya não mudam
+   de altura com o estado), com um respiro próprio, em vez dos 620 px da casca com o conteúdo solto no meio */
+@media (max-width: 860px) {
+  html[data-tema="stud"] #vista-projeto .prova-vivo:is(:has(> .peca-stud-regua), :has(> .peca-stud-jaya)) { --cap-vivo-altura: 0px; }
+}
 
 /* ── Prova viva: a régua de intensidade de 0 a 4 (tudo debaixo de .peca-stud-regua) ───── */
-.prova:has(.peca-stud-regua) { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: auto auto 1fr;
-  column-gap: clamp(24px, 4vw, 64px); row-gap: 12px; align-items: start; }
-.prova:has(.peca-stud-regua) > .prova-vivo { grid-column: 2; grid-row: 1 / -1; align-self: stretch; min-height: 0; }
-.prova:has(.peca-stud-regua) > :not(.prova-vivo) { grid-column: 1; }
-.prova:has(.peca-stud-regua) > .fonte { align-self: end; }
-.prova:has(.peca-stud-regua) > h3 { max-width: 15ch; font-size: clamp(1.6rem, 2.7vw, 2.5rem); line-height: 1.04; }
-@media (max-width: 860px) {
-  .prova:has(.peca-stud-regua) { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
-  .prova:has(.peca-stud-regua) > .prova-vivo, .prova:has(.peca-stud-regua) > :not(.prova-vivo) { grid-column: 1; grid-row: auto; }
-}
 .peca-stud-regua { --p-mola: var(--mola, cubic-bezier(0.32, 0.72, 0, 1)); --p-volta: var(--mola-t, .5s); --p-fade: cubic-bezier(0.32, 0.72, 0, 1);
-  position: relative; container-type: inline-size; height: 100%; background: #F3F3F6; color: #0F162E; font-family: "Urbanist", system-ui, sans-serif; font-weight: 500; }
+  position: relative; container-type: inline-size; height: 100%; background: #F4EFFC; color: #0F162E; font-family: "Urbanist", system-ui, sans-serif; font-weight: 500; }
 .peca-stud-regua *, .peca-stud-regua *::before, .peca-stud-regua *::after { box-sizing: border-box; }
 .peca-stud-regua .pr-dentro { display: grid; grid-template-columns: 184px minmax(0, 1fr); gap: clamp(24px, 3vw, 44px); align-items: center; height: 100%; padding: 22px 28px; }
 .peca-stud-regua button { font-family: inherit; -webkit-tap-highlight-color: transparent; }
@@ -450,6 +479,9 @@ var stdin_default = {
 .peca-stud-regua .pr-degrau.apertado { translate: 0 5px; box-shadow: 0 0 0 0 var(--base); transition-duration: .055s, .055s, .25s, .25s, .25s; transition-timing-function: linear; }
 .peca-stud-regua .pr-pontas { display: flex; justify-content: space-between; gap: 16px; color: #626779; font-size: 13.5px; font-weight: 600; line-height: 1.3; }
 .peca-stud-regua .pr-pontas span:last-child { text-align: right; }
+/* empilhado com a peça larga (tablet): a superfície tem a altura da peça (acima), então o respiro vem daqui; o
+   celular (até 480 px de peça, abaixo) tem o dele */
+@media (max-width: 860px) { .peca-stud-regua .pr-dentro { padding-block: 40px; } }
 @container (max-width: 480px) {
   .peca-stud-regua .pr-dentro { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 22px; padding: 42px 16px 22px; }
   .peca-stud-regua .pr-controle { width: 100%; }
@@ -462,8 +494,8 @@ var stdin_default = {
 .peca-stud-jaya { position: relative; container-type: inline-size; height: 100%; min-height: 240px; background: #F4EFFC; color: #0F162E;
   font-family: "Urbanist", system-ui, sans-serif; font-weight: 500; }
 .peca-stud-jaya *, .peca-stud-jaya *::before { box-sizing: border-box; }
-.peca-stud-jaya .pj-dentro { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.35fr); gap: clamp(16px, 3vw, 36px); align-items: end;
-  height: 100%; padding: 18px 24px 0; }
+.peca-stud-jaya .pj-dentro { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.35fr); gap: clamp(16px, 3vw, 36px); align-items: center;
+  align-content: center; height: 100%; padding: 24px 28px 6px; }
 .peca-stud-jaya .pj-regra { align-self: center; display: grid; gap: 10px; padding-bottom: 18px; }
 .peca-stud-jaya .pj-rot { color: #626779; font-size: 12.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
 .peca-stud-jaya .pj-olhos { display: grid; gap: 7px; margin: 0; padding: 0; list-style: none; }
@@ -474,13 +506,32 @@ var stdin_default = {
 .peca-stud-jaya .pj-olho.aceso { border-color: #3C14A0; background: #F1ECFF; color: #3C14A0; }
 .peca-stud-jaya .pj-cara { display: grid; place-items: center; flex: none; width: 46px; height: 30px; border-radius: 12px; background: #0B0B10; }
 .peca-stud-jaya .pj-cara svg { width: 32px; height: 19px; fill: #FFFFFF; }
-.peca-stud-jaya .pj-poses { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: end; height: 100%; }
+.peca-stud-jaya .pj-poses { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: end; }
 .peca-stud-jaya .pj-pose { position: relative; display: grid; justify-items: center; align-content: end; margin: 0; padding-bottom: 18px; cursor: pointer; }
 .peca-stud-jaya .pj-flutua { position: relative; z-index: 1; display: block; }
 .peca-stud-jaya .pj-pose img { display: block; width: auto; height: 186px; max-width: 100%; object-fit: contain; }
 .peca-stud-jaya .pj-pose[data-pose="meia-lua"] img { height: 198px; }
 .peca-stud-jaya .pj-chao { position: absolute; left: 50%; bottom: 40px; width: 62%; height: 18px; margin-left: -31%; border-radius: 50%; background: #E6DDF8; }
 .peca-stud-jaya .pj-pose figcaption { margin-top: 8px; padding: 3px 11px; border-radius: 12px; background: #FFFFFF; color: #0F162E; font-size: 13.5px; font-weight: 700; }
+/* crítica 2: o rótulo numa linha só (em 1280 ele quebrava e deixava "CARA" sozinho embaixo) */
+.peca-stud-jaya .pj-rot { white-space: nowrap; }
+/* v4 + crítica 2: duas colunas (container de 521 px pra cima: 578 a 648 px no capítulo, 745 no tablet). As poses
+   crescem pra ocupar a superfície, mas pela largura da coluna de cada pose (--pj-col, a partir do container): a Feliz
+   (312×420, mais larga) é a que encosta na coluna; a Focada segue a Feliz na mesma proporção (214/228), então as duas
+   encolhem juntas e o corpo fica do mesmo tamanho. Antes a altura era fixa e o max-width encolhia só a Feliz por dentro
+   da caixa (em 1280: 184 px de imagem visível contra 214 da Focada). Coluna: (container − 2 × 20 de respiro − 32 de vão)
+   × 1,35/2,3, menos o vão de 6 px entre as poses, dividida por 2. */
+@container (min-width: 521px) {
+  .peca-stud-jaya .pj-dentro { gap: 32px; padding-inline: 20px; }
+  .peca-stud-jaya .pj-poses { gap: 6px; }
+  .peca-stud-jaya .pj-pose { --pj-col: calc((100cqi - 72px) * 0.29348 - 3px); }
+  .peca-stud-jaya .pj-pose img { max-width: none; height: min(214px, calc(var(--pj-col) * 1.2636)); }
+  .peca-stud-jaya .pj-pose[data-pose="meia-lua"] img { height: min(228px, calc(var(--pj-col) * 1.3462)); }
+}
+/* coluna da regra mais estreita (1280: ~210 px): a letra do rótulo aperta um pouco pra caber na linha */
+@container (max-width: 640px) { .peca-stud-jaya .pj-rot { letter-spacing: .04em; } }
+/* empilhado (tablet): a superfície tem a altura da peça; respiro de ~40 px em cima e embaixo (a pose já tem 18) */
+@media (max-width: 860px) { .peca-stud-jaya .pj-dentro { padding-block: 40px 22px; } }
 @container (max-width: 520px) {
   .peca-stud-jaya .pj-dentro { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 18px 14px 0; }
   .peca-stud-jaya .pj-regra { padding-bottom: 0; }
@@ -495,24 +546,27 @@ var stdin_default = {
 @media (prefers-reduced-motion: reduce) { .peca-stud-jaya *, .peca-stud-jaya { transition: none !important; } }
 
 /* ── O print de desempenho é de um perfil de vitrine (fictício): o selo "exemplo" fica na tela, não só no alt ── */
-[data-slot="caso"][data-de="stud"] :is(.prova-midia, .prova-tela):has(> img[src$="stud/desempenho.webp"])::before {
+/* Crítica 1: no capítulo ele sai de cima do print (cobria o "Velocidade") e vira legenda embaixo da mídia, no molde
+   do selo de IA da casca: mono, pequena, num espaço que o quadro reserva. A cortina cobre o quadro inteiro, então a
+   legenda aparece junto com o print. Fora do capítulo (sem .cap-quadro), o selo de antes. */
+[data-slot="caso"][data-de="stud"] .cap-quadro:has(> .prova-midia > img[src$="stud/desempenho.webp"]) { padding-bottom: 34px; }
+/* o print tem 874×1093 (pouco mais alto que largo): no celular a coluna (350 px) limita a largura antes da altura da
+   casca (66svh) e o "contain" deixava 60 px de faixa lilás em cima e embaixo. A largura sai da altura da casca na
+   proporção do print (874/1093), com o teto da coluna, e a altura acompanha (a proporção vem dos atributos da img, então
+   vale antes de a imagem preguiçosa chegar): 547×684 em 1440×900, como antes; 350×438 no celular. */
+[data-slot="caso"][data-de="stud"] .cap-tela--retrato > img[src$="stud/desempenho.webp"] { width: calc(var(--cap-retrato-altura) * 0.7996); max-width: 100%; height: auto; }
+[data-slot="caso"][data-de="stud"] .cap-quadro:has(> .prova-midia > img[src$="stud/desempenho.webp"])::after {
+  content: "Exemplo · perfil de vitrine"; position: absolute; left: 50%; bottom: 0; translate: -50% 0; white-space: nowrap;
+  font: 500 11px/1.2 var(--t-mono, ui-monospace, monospace); letter-spacing: .08em; text-transform: uppercase; color: #626779; }
+[data-slot="caso"][data-de="stud"] :not(.cap-quadro) > :is(.prova-midia, .prova-tela):has(> img[src$="stud/desempenho.webp"])::before {
   content: "exemplo"; position: absolute; z-index: 2; right: 12px; bottom: 12px; padding: 4px 10px; border-radius: 14px;
   background: #FFFFFF; box-shadow: 0 0 0 1.5px #E4E5EA; color: #626779; font: 600 12.5px/1.2 "Urbanist", system-ui, sans-serif; }
-
-/* ── Os números do case: o número grande em cima, a frase embaixo (cartaz, não faixa de estatística) ── */
-[data-slot="caso"][data-de="stud"] .prova[data-tipo-prova="numero"] .prova-numero { font-size: clamp(4rem, 8.4vw, 8rem); line-height: .9; }
-[data-slot="caso"][data-de="stud"] .prova[data-tipo-prova="numero"] > .prova-numero + p { margin-top: auto; padding-top: 18px; }
-[data-slot="caso"][data-de="stud"] .prova[data-tipo-prova="numero"] > .fonte { margin-top: 0; }
 
 /* ── Acabamento: o degrau do app na página inteira (entra no fim da troca) ─────────────── */
 /* o que se toca afunda os px do degrau, sem subir no hover e sem encolher */
 html[data-tema="stud"] .botao:hover { translate: 0 0; }
 html[data-tema="stud"] .botao:active { translate: 0 var(--f-degrau); box-shadow: 0 0 0 0 var(--degrau-cor), var(--f-sombra); transition-duration: .055s; }
 html[data-tema="stud"] .botao--linha:active { box-shadow: 0 0 0 0 var(--c-linha), var(--f-sombra); }
-html[data-tema="stud"] .ficha-botao { border-color: var(--c-linha); background: var(--c-superficie); box-shadow: 0 4px 0 0 var(--c-linha); translate: 0 0;
-  transition: translate .3s cubic-bezier(0.32, 0.72, 0, 1), box-shadow .3s cubic-bezier(0.32, 0.72, 0, 1), color .3s; }
-html[data-tema="stud"] .ficha-botao:hover { border-color: var(--c-linha); }
-html[data-tema="stud"] .ficha-botao:active { translate: 0 4px; box-shadow: 0 0 0 0 var(--c-linha); transition-duration: .055s; }
 /* o número com degrau das artes de marco: face violeta sobre a base violeta forte */
 html[data-tema="stud"] .prova-numero, html[data-tema="stud"] .resultado dt { text-shadow: 0 .065em 0 var(--degrau-cor); transition: text-shadow .5s cubic-bezier(0.32, 0.72, 0, 1); }
 `
@@ -637,31 +691,53 @@ function ligaJaya(raiz, ctx) {
   const r = j.getBoundingClientRect();
   const abaixo = r.top > innerHeight;
   let entrou = !abaixo;
+  const rot = j.querySelector(".pj-rot");
+  const legendas = poses.map((p) => p.querySelector("figcaption"));
   if (abaixo) {
-    gsap.set(lis, { opacity: 0, x: -14 });
+    gsap.set([rot, ...lis], { opacity: 0, x: -14 });
     gsap.set(poses.map((p) => p.querySelector(".pj-flutua")), { opacity: 0, y: 46 });
     gsap.set(poses.map((p) => p.querySelector(".pj-chao")), { scaleX: 0.3, opacity: 0 });
+    gsap.set(legendas, { opacity: 0, y: 8 });
   }
   const entra = () => {
+    if (entrou) return;
     entrou = true;
     const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
-    tl.to(lis, { opacity: 1, x: 0, duration: 0.5, stagger: 0.07 }, 0);
+    tl.to([rot, ...lis], { opacity: 1, x: 0, duration: 0.5, stagger: 0.07 }, 0);
     poses.forEach((p, i) => {
       const t = 0.35 + i * 0.2;
       tl.to(p.querySelector(".pj-chao"), { scaleX: 1, opacity: 1, duration: 0.5 }, t);
       tl.to(p.querySelector(".pj-flutua"), { opacity: 1, y: 0, duration: 0.75, ease: "back.out(1.7)" }, t);
+      tl.to(p.querySelector("figcaption"), { opacity: 1, y: 0, duration: 0.4 }, t + 0.3);
       tl.add(() => li(p.dataset.pose)?.classList.add("aceso"), t + 0.45);
     });
     tl.add(() => lis.forEach((x) => x.classList.remove("aceso")), "+=1.4");
     tl.add(() => respiros.forEach((x, i) => desf.push(/* @__PURE__ */ ((d) => () => d.kill())(gsap.delayedCall(i * 0.8, () => x.play())))), "<");
     desf.push(() => tl.kill());
   };
+  const quadro = raiz.closest(".cap-quadro");
+  const aberta = () => !quadro || "aberta" in quadro.dataset || quadro.classList.contains("cap-abrindo");
+  let mo = null;
+  if (!entrou && quadro && !aberta()) {
+    on(raiz, "cap:aberta", entra);
+    if (typeof MutationObserver === "function") {
+      mo = new MutationObserver(() => {
+        if (!quadro.classList.contains("cap-abrindo")) return;
+        mo.disconnect();
+        mo = null;
+        const dc = gsap.delayedCall(0.38, entra);
+        desf.push(() => dc.kill());
+      });
+      mo.observe(quadro, { attributes: true, attributeFilter: ["class"] });
+    }
+  }
   const io = new IntersectionObserver((ents) => {
     const e = ents[ents.length - 1];
     if (!e) return;
     if (e.isIntersecting && e.intersectionRatio >= 0.35) {
-      if (!entrou) entra();
-      else respiros.forEach((x) => x.play());
+      if (!entrou) {
+        if (aberta() && !mo) entra();
+      } else respiros.forEach((x) => x.play());
     } else if (!e.isIntersecting && entrou) respiros.forEach((x) => x.pause());
   }, { threshold: [0, 0.35] });
   io.observe(j);
@@ -672,6 +748,7 @@ function ligaJaya(raiz, ctx) {
   });
   return () => {
     io.disconnect();
+    mo?.disconnect();
     respiros.forEach((x) => x.kill());
     desf.splice(0).forEach((f) => f());
   };
@@ -874,7 +951,60 @@ function ligaRegua(raiz, ctx) {
   };
   for (const d of degraus) on(d, "click", () => escolhe(d));
   setas(r.querySelector(".pr-degraus"), on, escolhe);
-  return desfaz;
+  const timers = [];
+  let demo = false, mexeu = false, tocou = false;
+  const depois = (ms, fn) => timers.push(setTimeout(fn, ms));
+  const paraDemo = () => {
+    mexeu = true;
+    if (!demo) return;
+    demo = false;
+    timers.splice(0).forEach(clearTimeout);
+    r.querySelectorAll(".apertado").forEach((b) => b.classList.remove("apertado"));
+    agora.setAttribute("aria-live", "polite");
+    escolhe(degraus[0]);
+  };
+  on(r, "pointerdown", paraDemo, true);
+  on(r, "keydown", paraDemo, true);
+  const tocaDemo = () => {
+    if (tocou || mexeu || demo || ctx?.reduzido || r.dataset.nivel !== "0") return;
+    tocou = true;
+    demo = true;
+    agora.setAttribute("aria-live", "off");
+    [1, 2, 3, 4].forEach((n, i) => {
+      const t = 250 + i * 900;
+      depois(t, () => degraus[n].classList.add("apertado"));
+      depois(t + 140, () => {
+        degraus[n].classList.remove("apertado");
+        escolhe(degraus[n]);
+      });
+    });
+    depois(250 + 3 * 900 + 140 + 1700, () => {
+      demo = false;
+      escolhe(degraus[0]);
+      agora.setAttribute("aria-live", "polite");
+    });
+  };
+  const quadro = raiz.closest(".cap-quadro");
+  let io = null;
+  if (!ctx?.reduzido) {
+    if (quadro && "aberta" in quadro.dataset) depois(300, tocaDemo);
+    else if (quadro) on(raiz, "cap:aberta", () => depois(200, tocaDemo), { once: true });
+    else if (typeof IntersectionObserver === "function") {
+      io = new IntersectionObserver((ents) => {
+        const e = ents[ents.length - 1];
+        if (!e?.isIntersecting || e.intersectionRatio < 0.6) return;
+        io.disconnect();
+        io = null;
+        depois(300, tocaDemo);
+      }, { threshold: [0, 0.6] });
+      io.observe(r);
+    }
+  }
+  return () => {
+    io?.disconnect();
+    timers.splice(0).forEach(clearTimeout);
+    desfaz();
+  };
 }
 export {
   stdin_default as default

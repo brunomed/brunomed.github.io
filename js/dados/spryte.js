@@ -52,8 +52,8 @@ var stdin_default = {
     {
       tipo: "tela",
       titulo: "Benefits: um anel de sete partes",
-      texto: "O fundador queria os sete benefícios da agência na ordem dele. Desenhei um anel de sete segmentos em volta da palavra “You” (ou do primeiro nome de quem recebeu o convite), que enche conforme a pessoa lê, e recriei o app em cada benefício com gente inventada.",
-      fonte: "sprytelabs.com/agency/benefits (print de 03/12/2026) e GitHub, lidos em 03/12/2026",
+      texto: "O fundador queria os sete benefícios na ordem dele. Desenhei um anel de sete segmentos em volta da palavra “You”, que enche conforme a pessoa lê, e recriei o app em cada benefício com gente inventada.",
+      fonte: "No lugar de “You” pode entrar o primeiro nome de quem recebeu o convite. Fonte: sprytelabs.com/agency/benefits (print de 03/12/2026) e GitHub, lidos em 03/12/2026",
       largura: 6,
       midia: {
         tipo: "imagem",
@@ -65,7 +65,7 @@ var stdin_default = {
     },
     {
       tipo: "tela",
-      titulo: "Free Trial: 60 dias numa régua",
+      titulo: "Free Trial: 60 dias numa régua",
       texto: "O teste grátis vira cobrança depois de 60 dias. Desenhei os 60 dias como uma régua com três datas: hoje, o e-mail de aviso e a primeira cobrança, com o cancelamento num botão.",
       fonte: "sprytelabs.com/agency/trial (print de 03/12/2026), lido em 03/12/2026",
       largura: 6,
@@ -79,7 +79,7 @@ var stdin_default = {
     },
     {
       tipo: "vivo",
-      titulo: "Números na frente, explicação no (i)",
+      titulo: "A regra do (i)",
       texto: "Na demo NETWORKING, a explicação ficava na tela, junto dos números. Na versão mais limpa, números e listas vêm na frente e cada frase foi pra trás de um (i). Virou regra do console: nenhuma frase explica a interface.",
       fonte: 'Commit "NETWORKING, cleaner" e princípios do console, lidos em 03/12/2026',
       largura: 7,
@@ -91,9 +91,9 @@ var stdin_default = {
     },
     {
       tipo: "sistema",
-      titulo: "Os princípios do console, por escrito",
-      texto: "Revisei o calendário (os popups abriam de supetão, sobrava texto sem hierarquia) e transformei a revisão nos princípios do console, escritos com o Claude Code: cinco papéis de texto, grade de 4 px, uma tarefa e um ponto focal por tela, e o tempo de entrada e de saída de cada superfície.",
-      fonte: "Princípios de design do console (linha de abertura), 13/10/2026, lidos em 03/12/2026",
+      titulo: "Os princípios do console",
+      texto: "Revisei o calendário e fiz da revisão os princípios do console, escritos com o Claude Code: cinco papéis de texto, grade de 4 px, uma tarefa e um ponto focal por tela, o tempo de entrada e saída de cada superfície.",
+      fonte: "Na revisão do calendário, os popups abriam de supetão e sobrava texto sem hierarquia. Fonte: princípios de design do console (linha de abertura), 13/10/2026, lidos em 03/12/2026.",
       largura: 5
     },
     {
@@ -183,10 +183,85 @@ var stdin_default = {
 html[data-tema="spryte"] .fato dt { letter-spacing: .14em; font-weight: 700; }
 /* o numeral do processo em tinta: no console o violeta é só ação e selecionado, nunca enfeite */
 html[data-tema="spryte"] .processo-n { color: var(--c-tinta); }
-/* os prints das páginas da Agency vão direto no frame, só com a linha quente do console em volta (uma caixa, nunca caixa
-   dentro de caixa). Recortes a 3x (1467 px): nítidos numa tela 2x até 720 px. Vale desde a troca, sem pulo */
-.prova-tela:has(> img[src^="midia/spryte/"]) { display: grid; justify-items: center; background: transparent; }
-.prova-tela > img[src^="midia/spryte/"] { max-width: 720px; border-radius: inherit; outline: 1px solid var(--c-linha); outline-offset: -1px; }
+/* ── Capítulos (casca v4, 04/12): o que o tema ajusta no esqueleto da casca ───────────────── */
+/* a letra é mono (larga): numeral, título e número menores que o padrão; o título com 20 caracteres por linha rende
+   o mesmo que os 16ch de uma sans. A régua no cinza quente do console; o número-objeto em tinta (no console o violeta
+   é só ação e selecionado). A folha do sistema é a superfície branca do console, separada por borda, não por sombra */
+/* (crítica 1, 04/12) hierarquia: o título com ~2/3 do numeral (era 37%: o numeral mandava e o título parecia legenda)
+   e o texto na tinta a 80% (o cinza #6B6B6B a 15,8 px virava um bloco apagado de 7 linhas). O capítulo baixo (o
+   sistema e o "8 PRs") com 84svh: com 70svh o título do 04 entrava inteiro com o do 03 ainda na tela */
+html[data-tema="spryte"] #vista-projeto {
+  --cap-numeral-tamanho: clamp(44px, 4.8vw, 76px);
+  --cap-titulo-tamanho: clamp(24px, 2.4vw, 36px);
+  --cap-corpo-tamanho: clamp(15px, 1.1vw, 16px);
+  --cap-corpo-cor: color-mix(in srgb, var(--c-tinta) 80%, var(--c-fundo));
+  --cap-altura-baixa: clamp(560px, 84svh, 880px);
+  --cap-regua-cor: #A39F96;
+  --cap-midia-superficie: var(--c-fundo);
+  --cap-midia-raio: var(--f-raio-g);
+  --cap-numero-tamanho: clamp(80px, 11vw, 176px);
+  --cap-numero-cor: var(--c-tinta);
+  --cap-folha-fundo: var(--c-superficie);
+}
+/* o sistema (capítulo 04) com a altura de um capítulo com mídia: com 84svh o título do 03 (no alto do capítulo dele) e o
+   do 04 ainda cabiam juntos numa tela de 900 (866 px do topo de um à base do outro, medido) */
+html[data-tema="spryte"] #vista-projeto .cap--sistema { --cap-altura-baixa: var(--cap-altura); }
+html[data-tema="spryte"] #vista-projeto .prova > .cap-tit { max-width: 20ch; }
+html[data-tema="spryte"] .p-ficha { box-shadow: 0 0 0 1px var(--c-linha); }
+/* número em mono: o espaço antes da unidade ("49 PRs") tem a largura de um algarismo e abria um buraco; e "2 páginas",
+   no tamanho da casca, passava da tela em 1440 */
+html[data-tema="spryte"] #vista-projeto :is(.resultado dt, .prova-numero) { word-spacing: -.34em; }
+html[data-tema="spryte"] #vista-projeto .resultado dt { font-size: clamp(52px, 7.4vw, 128px); }
+/* (crítica 2) os números do resultado em tinta, como o "8 PRs" e o numeral do processo: no console o violeta é só ação
+   e selecionado (a casca pinta o dt com o acento) */
+html[data-tema="spryte"] #vista-projeto .resultado dt { color: var(--c-tinta); }
+/* (crítica 1) no tablet as duas colunas têm ~353 px: 14,4vw batia no teto de 88 px e "2 páginas" passava da tela em
+   810. Ali 7,4vw (~60 px); o 14,4vw só no celular, onde a coluna é uma só */
+@media (max-width: 860px) {
+  html[data-tema="spryte"] #vista-projeto .resultado dt { font-size: clamp(48px, 7.4vw, 88px); }
+}
+@media (max-width: 620px) {
+  html[data-tema="spryte"] #vista-projeto .resultado dt { font-size: clamp(48px, 14.4vw, 88px); }
+}
+/* (crítica 1) a paleta do capítulo 04: as faixas na largura da coluna, com o nome dentro, à esquerda, na cor que
+   contrasta, e o hex em cinza à direita (o hex é o dos dados, sistema.cores). Antes eram faixas de 285 px com o nome
+   do lado e ~280 px vazios. A ordem das cores é a de sistema.cores: Papel, Tinta, Violeta, Linha, Lilás, Cinza */
+html[data-tema="spryte"] #vista-projeto .cap--normal .paleta li { position: relative; grid-template-columns: minmax(0, 1fr); }
+html[data-tema="spryte"] #vista-projeto .cap--normal .paleta li > * { grid-area: 1 / 1; }
+html[data-tema="spryte"] #vista-projeto .cap--normal .paleta i { height: clamp(48px, 6.6svh, 64px); border-radius: var(--f-raio); }
+html[data-tema="spryte"] #vista-projeto .paleta b { font-weight: 500; font-size: 15px; }
+html[data-tema="spryte"] #vista-projeto .cap--normal .paleta b { position: relative; z-index: 1; padding-left: 18px; font-weight: 700; font-size: 14px; letter-spacing: 0; pointer-events: none; }
+html[data-tema="spryte"] #vista-projeto .cap--normal .paleta li::after { position: relative; z-index: 1; grid-area: 1 / 1; justify-self: end; padding-right: 18px;
+  font: 400 12px/1 var(--t-texto); letter-spacing: .04em; color: color-mix(in srgb, var(--c-tinta) 80%, var(--c-fundo)); pointer-events: none;
+  opacity: 1; transition: opacity .2s var(--sy-folha, cubic-bezier(0.32, 0.72, 0, 1)); }
+/* (crítica 2) o hex fica fora da pintura da casca (pintaPaleta anima o i e o b): enquanto a faixa daquele li ainda
+   tem o transform da pintura escrito pelo GSAP (do estado de partida até o clearProps do fim), o hex espera; quando a
+   faixa termina, ele entra em 0,2 s. Sem JS e com reduzir movimento a faixa não tem transform: o hex aparece pronto */
+html[data-tema="spryte"] #vista-projeto .cap--normal .paleta li:has(> i[style*="transform"])::after { opacity: 0; transition: none; }
+html[data-tema="spryte"] #vista-projeto .cap--normal .paleta li:nth-child(1)::after { content: "#F4F4F0"; }
+html[data-tema="spryte"] #vista-projeto .cap--normal .paleta li:nth-child(2)::after { content: "#0D0D0D"; }
+html[data-tema="spryte"] #vista-projeto .cap--normal .paleta li:nth-child(3)::after { content: "#6449FF"; }
+html[data-tema="spryte"] #vista-projeto .cap--normal .paleta li:nth-child(4)::after { content: "#D8D5CE"; }
+html[data-tema="spryte"] #vista-projeto .cap--normal .paleta li:nth-child(5)::after { content: "#EFECFF"; }
+html[data-tema="spryte"] #vista-projeto .cap--normal .paleta li:nth-child(6)::after { content: "#6B6B6B"; }
+/* nas faixas escuras (Tinta, Violeta, Cinza) o nome vai no papel e o hex no branco (5,33:1 no violeta e no cinza); nas
+   claras, o hex na tinta a 80% (o cinza do console dava 3,6:1 na Linha) */
+html[data-tema="spryte"] #vista-projeto .cap--normal .paleta li:is(:nth-child(2), :nth-child(3), :nth-child(6)) b { color: var(--c-fundo); }
+html[data-tema="spryte"] #vista-projeto .cap--normal .paleta li:is(:nth-child(2), :nth-child(3), :nth-child(6))::after { color: #FFFFFF; }
+/* os prints das páginas da Agency: o branco da página deles vira o papel do console (multiply sobre o fundo da
+   figura, que é o fundo da página), então o anel e o cartão escuro ficam soltos na página, sem caixa. Recortes a 3x
+   (1467 px), nítidos numa tela 2x; a altura não passa de 76% da tela */
+html[data-tema="spryte"] #vista-projeto .cap-tela:has(> img[src^="midia/spryte/"]) { background: var(--c-fundo); }
+html[data-tema="spryte"] #vista-projeto .cap-tela > img[src^="midia/spryte/"] { max-width: min(100%, calc(76svh * 489 / 512)); margin-inline: auto; mix-blend-mode: multiply; }
+/* a sombra do cartão escuro (que veio no print) era cortada reto na borda da imagem: some aos poucos antes dela */
+html[data-tema="spryte"] #vista-projeto .cap-tela > img[src$="trial-cartao-3x.webp"] {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 3.6% 96.4%, transparent), linear-gradient(transparent, #000 4% 92%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(90deg, transparent, #000 3.6% 96.4%, transparent), linear-gradient(transparent, #000 4% 92%, transparent);
+  mask-composite: intersect;
+}
+/* a peça viva do capítulo: o painel branco do console, com a linha quente de 1 px por cima da borda */
+html[data-tema="spryte"] #vista-projeto .prova-vivo:has(> .peca-spryte) { background: var(--c-superficie); outline: 1px solid var(--c-linha); outline-offset: -1px; }
 
 /* ── As duas peças: a paleta do console e a letra ──────────────────────────────────────── */
 .moldura:has(> .peca-spryte) { aspect-ratio: auto; }
@@ -409,16 +484,25 @@ html[data-tema="spryte"] .processo-n { color: var(--c-tinta); }
 /* com JS (ligaInfo), só aparecem linhas inteiras: a que não cabe some com um fade e entra quando o lugar abre */
 .peca-spryte .pi-gente li { transition: opacity .2s var(--sy-folha), visibility 0s; }
 .peca-spryte .pi-gente li.pi-fora { opacity: 0; visibility: hidden; transition: opacity .12s cubic-bezier(0.4, 0, 1, 1), visibility 0s .12s; }
-/* no frame da grade (de 861 px pra cima) a lista enche o que sobra da altura e não empurra a linha */
+/* a lista enche o que sobra da altura do painel e não empurra nada (em toda largura, desde a casca v4: o painel tem
+   altura fixa no capítulo, a do "depois" com as cinco pessoas; no "antes" as frases comem o lugar e a lista mostra
+   menos gente). Assim a passagem pro "depois", que a peça faz sozinha uma vez, não mexe na página em volta */
+.peca-spryte .pi-gente { flex: 1; min-height: 0; }
+.peca-spryte .pi-gente-lista { position: relative; flex: 1; min-height: 0; }
+.peca-spryte .pi-gente-lista > ul { position: absolute; inset: 0; overflow: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent); }
+.peca-spryte.pi-inteiras .pi-gente-lista > ul { -webkit-mask-image: none; mask-image: none; }
 @media (min-width: 861px) {
-  .peca-spryte .pi-gente { flex: 1; min-height: 132px; }
-  .peca-spryte .pi-gente-lista { position: relative; flex: 1; min-height: 0; }
-  .peca-spryte .pi-gente-lista > ul { position: absolute; inset: 0; overflow: hidden;
-    -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent); }
-  .peca-spryte.pi-inteiras .pi-gente-lista > ul { -webkit-mask-image: none; mask-image: none; }
-  /* 7 px a menos em cima da lista: em 1440 × 900 a terceira pessoa cabe inteira no "antes" (eram 133 px pra 138) */
   .peca-spryte .pi-numeros { padding-bottom: 2px; }
   .peca-spryte .pi-gente-cab { padding: 10px 16px 3px; }
+}
+html[data-tema="spryte"] #vista-projeto .prova-vivo:has(> .sy-info) { --cap-vivo-altura: 432px; }
+/* no celular os números vão em 2 × 2 e as frases do "antes" pedem mais altura (512 px medidos em 390) */
+@media (max-width: 600px) {
+  html[data-tema="spryte"] #vista-projeto .prova-vivo:has(> .sy-info) { --cap-vivo-altura: 520px; }
+  /* (crítica 1) o ANTES/DEPOIS fica com o desenho de 32 px; a área de toque cresce 6 px pra cima e pra baixo (44 px) */
+  .peca-spryte .pi-troca label { position: relative; }
+  .peca-spryte .pi-troca label::before { content: ""; position: absolute; inset: -7px 0; }
 }
 @container (max-width: 560px) {
   .peca-spryte .pi-gente li:nth-child(n+4) { display: none; }
@@ -936,7 +1020,7 @@ function pecaInfo() {
   </div>
 </div>`;
 }
-function ligaInfo(raiz) {
+function ligaInfo(raiz, ctx) {
   const papel = raiz.getAttribute("role"), rotulo = raiz.getAttribute("aria-label");
   raiz.removeAttribute("role");
   raiz.removeAttribute("aria-label");
@@ -957,7 +1041,40 @@ function ligaInfo(raiz) {
     olho.observe(caixa);
     conta();
   }
+  const depois = peca?.querySelector(".pi-depois");
+  let vista = null, relogio = 0, mexeu = false;
+  const tocou = () => {
+    mexeu = true;
+    clearTimeout(relogio);
+  };
+  const vira = () => {
+    if (!mexeu && depois && raiz.isConnected) depois.checked = true;
+  };
+  const vigia = () => {
+    if (mexeu || !depois || !("IntersectionObserver" in window)) return;
+    vista = new IntersectionObserver((v) => {
+      if (!v.some((x) => x.isIntersecting && x.intersectionRatio >= 0.5)) return;
+      vista.disconnect();
+      vista = null;
+      relogio = setTimeout(vira, 1100);
+    }, { threshold: 0.5 });
+    vista.observe(peca);
+  };
+  if (peca && depois && !ctx?.reduzido) {
+    peca.addEventListener("pointerdown", tocou, { once: true });
+    peca.addEventListener("keydown", tocou, { once: true });
+    if (raiz.closest(".cap-quadro")?.dataset.aberta !== void 0) vigia();
+    else raiz.addEventListener("cap:aberta", vigia, { once: true });
+  }
   return () => {
+    clearTimeout(relogio);
+    if (vista) {
+      vista.disconnect();
+      vista = null;
+    }
+    raiz.removeEventListener("cap:aberta", vigia);
+    peca?.removeEventListener("pointerdown", tocou);
+    peca?.removeEventListener("keydown", tocou);
     if (olho) {
       olho.disconnect();
       olho = null;

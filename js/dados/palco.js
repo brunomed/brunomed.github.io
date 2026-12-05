@@ -90,6 +90,11 @@ function vai(p, i) {
   mostraLeitura(p, i);
 }
 const PASSO = 400;
+function bemVisto(b) {
+  const v = Math.max(0, Math.min(b.bottom, innerHeight) - Math.max(b.top, 0));
+  if (b.height && v >= 0.5 * b.height) return true;
+  return b.top >= 0 && v >= Math.min(0.5 * b.height, 0.22 * innerHeight);
+}
 const T = (i) => i * PASSO;
 function agendaSubida(p, em) {
   REELS.forEach((r, k) => em(T(r.leitura - 1) + r.f * PASSO, () => {
@@ -101,9 +106,7 @@ let subida = null;
 function sobe(ctx) {
   const p = document.querySelector('[data-slot="hero-midia"] .placar');
   if (!p || p.hasAttribute("data-subiu")) return null;
-  const r = p.getBoundingClientRect();
-  const visto = Math.max(0, Math.min(r.bottom, innerHeight) - Math.max(r.top, 0)) / (r.height || 1);
-  if (visto < 0.5) return null;
+  if (!bemVisto(p.getBoundingClientRect())) return null;
   p.setAttribute("data-subiu", "");
   vai(p, 0);
   const tl = ctx.gsap.timeline();
@@ -166,8 +169,8 @@ function ligaPlacar(raiz, ctx) {
     pendente = true;
     escolhe(0);
     olho = new IntersectionObserver((es) => {
-      if (es.some((e) => e.isIntersecting && e.intersectionRatio >= 0.5)) apresenta();
-    }, { threshold: [0.5] });
+      if (es.some((e) => e.isIntersecting && bemVisto(e.boundingClientRect))) apresenta();
+    }, { threshold: [0, 0.1, 0.2, 0.3, 0.4, 0.5] });
     olho.observe(p);
   } else {
     pendente = true;
@@ -392,11 +395,15 @@ var stdin_default = {
   resultado: [
     { valor: "249.576", rotulo: "reproduções do maior Reels, em 01/12/2026", fonte: "Contagem pública do Reels (Apify), lida em 01/12/2026" }
   ],
+  // Ordem dos capítulos (v4, 04/12): a marca primeiro (o marco nos quatro formatos, a regra do ouro), depois a
+  // produção (o rodízio de estilos) e por fim o resultado (o vídeo do PRF e as reproduções). O processo vem logo depois
+  // e continua do vídeo ("Escolho um Reels que já provou atenção"). Só largura 10 a 12 vale na casca (capítulo largo).
+  // (crítica 1) Só o 01 é largo: o 02 (sistema) virou capítulo normal, com a paleta numa coluna de faixas à direita.
   provas: [
     {
       tipo: "tela",
-      titulo: "O número com degrau, em quatro formatos",
-      texto: "Peça de marco tem de chegar igual no feed, no story e na prévia de link. Desenhei o marco como uma página HTML que sai nos quatro formatos de uma vez: palco violeta com raios, número dourado com a lateral em bloco e a Jaya grande em cena.",
+      titulo: "O marco em quatro formatos",
+      texto: "Peça de marco tem de chegar igual no feed, no story e na prévia de link. Desenhei o marco como uma página HTML que sai nos quatro formatos de uma vez.",
       midia: {
         src: "midia/palco/marco-2mil-quatro-formatos.webp",
         alt: "A mesma peça de marco do STUD em quatro formatos lado a lado: quadrado, retrato, story e link.",
@@ -406,16 +413,9 @@ var stdin_default = {
       largura: 12
     },
     {
-      tipo: "video",
-      titulo: "Desmontei o que fez um vídeo prender",
-      texto: "Escolhi um Reels que já tinha provado atenção, e ele foi refeito plano a plano no assunto do STUD, com o pico no primeiro quadro. 111.525 reproduções.",
-      midia: {
-        id: "prf-3-motivos",
-        capa: "midia/palco/capa-prf-3-motivos.webp",
-        alt: 'Reels "3 motivos pra você NÃO querer ser PRF": uma viatura em 3D de blocos numa rodovia.'
-      },
-      fonte: "Animação 3D de um pack licenciado, montada por agentes, e voz de IA. Reproduções: contagem pública (Apify), lida em 01/12/2026.",
-      largura: 7
+      tipo: "sistema",
+      titulo: "O dourado é só pra recompensa",
+      texto: "No palco violeta, o ouro fica só no número de marco e no troféu. Escrevi a regra no manual e numa skill, e os marcos saem dela."
     },
     {
       tipo: "vivo",
@@ -423,22 +423,26 @@ var stdin_default = {
       texto: "O time pediu um perfil sem cara de template. Virou regra na produção: cada peça escolhe um estilo de uma lista e não repete o das duas últimas.",
       alt: "Rodízio de estilos do perfil, exemplo",
       html: () => rodizio(),
-      liga: (raiz, ctx) => ligaRodizio(raiz, ctx),
-      largura: 5
+      liga: (raiz, ctx) => ligaRodizio(raiz, ctx)
     },
     {
-      tipo: "sistema",
-      titulo: "O dourado é só pra recompensa",
-      texto: "No palco violeta, o ouro aparece só no número de marco e no troféu. Palavra em destaque ganha a tarja violeta com texto branco. Escrevi essas regras no manual de marca e numa skill, e as peças de marco saem delas.",
-      largura: 12
+      tipo: "video",
+      titulo: "Desmontei o que fez um vídeo prender",
+      texto: "Um Reels que já tinha provado atenção, refeito plano a plano no assunto do STUD, com o pico no primeiro quadro. 111.525 reproduções.",
+      midia: {
+        id: "prf-3-motivos",
+        capa: "midia/palco/capa-prf-3-motivos.webp",
+        alt: 'Reels "3 motivos pra você NÃO querer ser PRF": uma viatura em 3D de blocos numa rodovia.'
+      },
+      fonte: "Animação 3D de um pack licenciado, montada por agentes, e voz de IA. Reproduções: contagem pública (Apify), lida em 01/12/2026."
     }
   ],
   processo: [
-    { titulo: "Referência", texto: "Escolho um Reels que já provou atenção, e os agentes listam os planos: tempo, fundo, pose, texto e corte." },
-    { titulo: "Roteiro", texto: "O Claude escreve o roteiro. Lei citada leva a fonte conferida, com página ou artigo anotados na peça." },
-    { titulo: "Montagem", texto: "A narração sai no ElevenLabs e um agente monta o vídeo em código a partir de uma peça irmã, às vezes em lote, numa noite." },
-    { titulo: "Revisão", texto: "Um agente que nunca viu a peça caça defeito na folha de quadros. Depois, uma rodada de conserto." },
-    { titulo: "Portão", texto: "A peça entra no calendário em revisão e só vai ao ar com o ok de uma pessoa, peça a peça." }
+    { titulo: "Referência", texto: "Escolho um Reels que já provou atenção, e os agentes listam os planos." },
+    { titulo: "Roteiro", texto: "O Claude escreve. Lei citada leva a fonte conferida, com página ou artigo." },
+    { titulo: "Montagem", texto: "Voz no ElevenLabs; um agente monta o vídeo em código, às vezes em lote." },
+    { titulo: "Revisão", texto: "Um agente que nunca viu a peça caça defeito na folha de quadros." },
+    { titulo: "Portão", texto: "Só vai ao ar com o ok de uma pessoa, peça a peça." }
   ],
   links: [
     { rotulo: "O perfil no Instagram", href: "https://www.instagram.com/studappoficial/" },
@@ -562,6 +566,27 @@ var stdin_default = {
 .placar-degrau:last-child[data-marca] .placar-bloco { background-color: #FFB238; box-shadow: inset 0 0 0 1.5px #FFB238, 0 0 0 #9A5800; }
 .placar-degrau:last-child[data-marca] .placar-valor { color: #FFB238; }
 .placar-degrau:focus-visible .placar-bloco { outline: 2px solid #0D99FF; outline-offset: 4px; }
+/* Placar estreito e alto (o palco do celular, ~350×520): a legenda descia numa coluna de 7 linhas ao lado das capas.
+   Ela vai pra baixo das capas, na largura toda, e as seis capas dividem a largura (ficam maiores). */
+@container placar (max-width: 440px) and (min-height: 341px) {
+  .placar-meio { grid-template-columns: minmax(0, 1fr); row-gap: 10px; }
+  .placar-capas { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .placar-capa { width: auto; }
+  .placar-legenda { max-width: none; min-height: 2.64em; margin: 0; text-align: left; }
+  .placar-escada { gap: 2.4cqw; }
+}
+/* Placar largo (o hero do desktop, ~1320×650 em 1440): em coluna única, a escada (o que se aponta) ficava no pé do
+   cartão, abaixo da dobra, e a metade direita do palco ficava vazia. A escada sobe pro lado do número, na mesma faixa,
+   e as capas descem pro pé, maiores. */
+@container placar (min-width: 900px) and (min-height: 420px) {
+  .placar-in { grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr);
+    grid-template-areas: "topo escada" "meio meio"; column-gap: 7cqw; }
+  .placar-topo { grid-area: topo; }
+  .placar-escada { grid-area: escada; justify-self: end; width: min(100%, 680px); padding-top: 26px; }
+  .placar-meio { grid-area: meio; align-self: end; }
+  .placar-capa { width: calc(min(40cqh, 19cqw) * .5625); }
+  .placar-legenda { margin-bottom: 26px; }
+}
 @container placar (max-height: 340px) {
   .placar-in { row-gap: 2.6cqh; padding: 5cqh 4.6cqw 4cqh; --num: min(20cqh, 17cqw); }
   .placar-legenda, .placar-valor, .placar-capa span, .placar-selo > span { display: none; }
@@ -661,10 +686,34 @@ html[data-tema="palco"] [data-papel="palco"]::before {
 html[data-tema="palco"] .resultado dt {
   text-shadow: 0 .012em 0 #7C5BE8, 0 .024em 0 #7C5BE8, 0 .036em 0 #7C5BE8, 0 .048em 0 #7C5BE8, 0 .06em 0 #7C5BE8, 0 .1em .14em rgba(14,2,60,.55);
 }
-/* A amostra num chip claro: as duas violetas do palco são a cor do próprio frame e sumiam no fundo. */
-html[data-tema="palco"] .paleta i { border-color: transparent; box-shadow: 0 0 0 3px #F1ECFF, 0 0 0 4.5px rgba(255,255,255,.28); }
-/* Eco do palco no cabeçalho do case: o brilho lilás atrás do número de resultado. */
-html[data-tema="palco"] .caso-cab { background-image: radial-gradient(38% 70% at 12% 100%, rgba(128,96,255,.3), rgba(128,96,255,0) 72%); }
+/* ── Casca v4 (capítulos, 04/12): as variáveis da casca com os valores do sistema do palco ──
+   Superfície da mídia = o pico do palco (cartões e quadros); régua no lilás-destaque; o numeral de cada capítulo é o
+   número com degrau (face branca, lateral em bloco #7C5BE8), a peça-assinatura dos marcos. O brilho lilás que ficava
+   atrás da .caso-cab saiu: com a frase em tela cheia ele virava um retângulo mais claro (borda visível). */
+html[data-tema="palco"] #vista-projeto {
+  --cap-midia-superficie: #3114AB;
+  --cap-regua-cor: rgba(201,191,242,.62);
+  --cap-regua-tinta: #C9BFF2;
+  --cap-regua-destaque: #FFFFFF;
+  --cap-numeral-cor: #FFFFFF;
+  --cap-corpo-cor: #C9BFF2;
+}
+html[data-tema="palco"] #vista-projeto .cap-num {
+  text-shadow: 0 .012em 0 #7C5BE8, 0 .024em 0 #7C5BE8, 0 .036em 0 #7C5BE8, 0 .048em 0 #7C5BE8, 0 .06em 0 #7C5BE8;
+}
+/* (crítica 1) A paleta é uma coluna de faixas baixas (capítulo normal), sem cara de cartão: as violetas e o branco
+   ficam chapados, com o contorno fino da casca; só o ouro tem o degrau de 5 px (o volume é da recompensa, como o
+   último degrau do placar). O "Palco" é a cor do fundo da página: contorno a 45% e os raios do palco por dentro
+   (o mesmo repeating-conic do hero, a 6%), pra a amostra mostrar o palco e não um buraco. O mesmo brilho vale na
+   amostra "Palco" da coluna Cor da ficha. O !important vence o "background:" do atributo style. */
+html[data-tema="palco"] .paleta i[style*="#FFB238" i] { box-shadow: inset 0 0 0 1.5px #FFB238, 0 5px 0 #9A5800; }
+html[data-tema="palco"] .paleta i[style*="#250B92" i], html[data-tema="palco"] .ficha-tinta[style*="#250B92" i] {
+  background-image: repeating-conic-gradient(from -2deg at 50% -40%, rgba(255,255,255,.06) 0deg 2.4deg, transparent 2.4deg 10deg) !important; }
+html[data-tema="palco"] .paleta i[style*="#250B92" i] { box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.45); }
+/* A superfície do rodízio: o cartão no palco das peças (branco a 7%, contorno de 14%), na altura da peça. */
+html[data-tema="palco"] .prova-vivo:has(> .rodizio) { --cap-vivo-altura: 0px; --cap-vivo-altura-largo: 0px;
+  background: rgba(255,255,255,.07); box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.14); }
+html[data-tema="palco"] .prova-vivo > .peca-palco.rodizio { padding: clamp(18px, 2.2vw, 30px); gap: 14px; }
 html[data-tema="palco"] .botao--linha {
   background-color: rgba(255,255,255,.1); border-color: transparent; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.22), 0 5px 0 rgba(255,255,255,.22);
   -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);

@@ -21,44 +21,42 @@ var stdin_default = {
       liga: (raiz, ctx) => ligaFluxo(raiz, ctx)
     }
   },
+  // A ordem dos capítulos segue o título do topo ("A equipe monta, o paciente atravessa"): o lado da equipe (a cor do
+  // fluxo), o lado do paciente (o vidro), o fluxo que muda de ambiente e, por último, o tamanho do trabalho (108 PRs).
+  // Todos no capítulo normal (texto à esquerda, peça à direita): nenhuma peça precisa da largura inteira.
   provas: [
     {
       tipo: "vivo",
+      titulo: "Cada fluxo com a sua cor",
+      texto: "Na lista de pacientes, toda pílula de fluxo era cinza. Levei pro código o design validado: cada fluxo tem um seletor de cor, que pinta o ponto e a pílula dele. Sem escolha, vale um cinza azulado.",
+      fonte: "PR #477, GitHub, lido em 03/12/2026. O ponto colorido aparece onde quer que o fluxo apareça, e a pílula fica tingida como as de status.",
+      alt: "Exemplo recriado da lista de pacientes do admin, com pessoas inventadas: a pílula de cada fluxo tingida na cor dele, e o fluxo sem cor escolhida no cinza azulado padrão.",
+      html: () => pecaPilulas(),
+      liga: (raiz, ctx) => ligaPilulas(raiz, ctx)
+    },
+    {
+      tipo: "vivo",
       titulo: "Vidro fosco no lado do paciente",
-      texto: "Os botões do paciente eram vinho. Troquei todos por vidro fosco branco, refiz os ícones no formato dos ícones do iOS, e o negrito, que era lima, passou a branco. Foram 63 arquivos e mais quatro PRs só de contraste.",
-      fonte: "PRs #330, #344, #348, #352 e #353, GitHub, lidos em 03/12/2026",
-      largura: 7,
-      altura: 2,
+      texto: "Os botões do paciente eram vinho. Troquei todos por vidro fosco branco e refiz os ícones no formato dos ícones do iOS. Foram 63 arquivos e mais quatro PRs só de contraste.",
+      fonte: "PRs #330, #344, #348, #352 e #353, GitHub, lidos em 03/12/2026. Nesses PRs, o negrito, que era lima, também passou a branco.",
       alt: "Exemplo recriado do passo de escolha do paciente, com um divisor que compara os botões vinho de antes, em cima, com os botões de vidro fosco e os ícones novos de depois, embaixo.",
       html: () => pecaVidro(),
       liga: (raiz, ctx) => ligaVidro(raiz, ctx)
-    },
-    {
-      tipo: "numero",
-      titulo: "108 PRs",
-      texto: "mesclados no mesmo produto, de dez/2025 a ago/2026: fluxos, admin, chat com a equipe, documentos, consentimento e login. Sou o segundo em commits no repositório.",
-      fonte: "GitHub, lido em 03/12/2026",
-      largura: 5
     },
     {
       tipo: "vivo",
       titulo: "Um fluxo que muda de ambiente",
       texto: "Fiz o exportar e importar de um fluxo inteiro em JSON: ele passa de um ambiente pro outro sem ser remontado passo a passo, e as imagens são tratadas no caminho.",
       fonte: "PR #422, GitHub, lido em 03/12/2026",
-      largura: 5,
       alt: "Exemplo recriado de um fluxo exportado em JSON e importado em outro ambiente: o arquivo, os dois ambientes e o que chega junto.",
       html: () => pecaJson(),
       liga: (raiz, ctx) => ligaJson(raiz, ctx)
     },
     {
-      tipo: "vivo",
-      titulo: "Cada fluxo com a sua cor",
-      texto: "Na lista de pacientes por fluxo, toda pílula era cinza. Levei pro código o design validado: um seletor de cor em cada fluxo, um ponto colorido onde quer que ele apareça e a pílula tingida como as de status. Sem escolha, vale um cinza azulado.",
-      fonte: "PR #477, GitHub, lido em 03/12/2026",
-      largura: 12,
-      alt: "Exemplo recriado da lista de pacientes do admin, com pessoas inventadas: a pílula de cada fluxo tingida na cor dele, e o fluxo sem cor escolhida no cinza azulado padrão.",
-      html: () => pecaPilulas(),
-      liga: (raiz, ctx) => ligaPilulas(raiz, ctx)
+      tipo: "numero",
+      titulo: "108 PRs",
+      texto: "mesclados no mesmo produto, de dez/2025 a ago/2026: fluxos, admin, chat com a equipe, documentos, consentimento e login. Sou o segundo em commits no repositório.",
+      fonte: "GitHub, lido em 03/12/2026"
     }
   ],
   sistema: {
@@ -120,6 +118,22 @@ html[data-tema="sono"] .botao { border-radius: var(--f-raio-p); font-weight: 500
 /* a amostra de botão da ficha (coluna Forma) também é pílula, como a nota dela diz */
 html[data-tema="sono"] .ficha-formas i:first-child { border-radius: var(--f-raio-p); }
 html[data-tema="sono"] :is(b, strong, .pular, .sobre-fatos h3, .sobre-miudos h3, .ficha h3, .insp-nome) { font-weight: 500; }
+
+/* ── Capítulos (casca v4): o texto direto na areia; só a peça tem superfície ─────────────────────────
+   O numeral no azul do amanhecer (o título fica no petróleo, e os dois se separam); a régua no amanhecer, que escurece
+   pro petróleo quando alinha. A mídia tem o raio do cartão de vidro (16 px). As peças do admin ficam no petróleo, como
+   o admin do palco lá em cima; a do paciente traz o próprio amanhecer. O texto do capítulo fica num petróleo claro
+   (#2E5262, 6,4:1 na areia; era o amanhecer, 4,8:1, apagado com a Poppins 300): o título continua mais escuro e
+   maior, o numeral e a régua no amanhecer. */
+html[data-tema="sono"] #vista-projeto {
+  --cap-corpo-cor: #2E5262;
+  --cap-numeral-cor: #3F6675;
+  --cap-regua-cor: rgba(63, 102, 117, .6);
+  --cap-regua-tinta: #3F6675;
+  --cap-regua-destaque: #223F51;
+  --cap-midia-superficie: #F7F6F0;
+  --cap-numero-cor: #3F6675;
+}
 
 /* ── Peça do hero: o admin e o celular ─────────────────────────────────────────────────────────── */
 .moldura:has(> .peca-sono) { aspect-ratio: auto; }
@@ -353,9 +367,14 @@ html[data-tema="sono"] :is(b, strong, .pular, .sobre-fatos h3, .sobre-miudos h3,
 .peca-sono-vidro.pv-reduz, .peca-sono-vidro.pv-reduz * { transition: none !important; }
 
 /* ── Prova: o fluxo que muda de ambiente (PR #422) ──────────────────────────────────────────────── */
-.prova-vivo:has(> .peca-sono-json) { min-height: 0; background: #F9FAFB; }
-.peca-sono-json { padding: clamp(10px, 2.4cqi, 16px); background: #F9FAFB; }
-.peca-sono-json .pj-quadro { overflow: hidden; background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 8px; box-shadow: 0 1px 2px rgba(17,24,39,.05); }
+/* no capítulo: o quadro do admin direto na areia, sem caixa em volta (crítica 1: a lista já fica no petróleo, e duas
+   caixas escuras com um cartão branco no meio pareciam cartão dentro de cartão). A peça tem a altura do quadro (a
+   linha da grade não estica) e só o respiro da sombra, que o overflow da casca cortaria. O quadro enche a coluna. */
+.prova-vivo:has(> .peca-sono-json) { --cap-vivo-altura: 0px; background: transparent; }
+.peca-sono-json { display: grid; align-content: center; justify-items: center; padding: 16px 14px 44px; background: transparent; }
+/* a sombra vai até ~12 px pros lados e ~36 px pra baixo: cabe no respiro, sem borda cortada */
+.peca-sono-json .pj-quadro { width: 100%; max-width: 580px; overflow: hidden; background: #FFFFFF; border: 1px solid rgba(34, 63, 81, .12); border-radius: 8px;
+  box-shadow: 0 1px 2px rgba(34, 63, 81, .08), 0 24px 40px -28px rgba(34, 63, 81, .55); }
 .peca-sono-json .pj-barra { display: flex; align-items: center; gap: 8px; padding: 9px 12px; border-bottom: 1px solid #E5E7EB; }
 .peca-sono-json .pj-barra b { font-weight: 500; font-size: 12.5px; color: #111827; }
 .peca-sono-json .pf-ponto { flex: none; width: 9px; height: 9px; border-radius: 50%; background: #6C96A4; box-shadow: 0 0 0 2.5px rgba(108,150,164,.22); }
@@ -382,14 +401,45 @@ html[data-tema="sono"] :is(b, strong, .pular, .sobre-fatos h3, .sobre-miudos h3,
 .peca-sono-json.pj-feito .pj-chk svg { opacity: 1; scale: 1; }
 @container (max-width: 420px) { .peca-sono-json .pj-corpo { grid-template-columns: minmax(0, 1fr); gap: 9px; } .peca-sono-json .pj-amb { justify-self: start; }
   .peca-sono-json .pj-itens { grid-template-columns: minmax(0, 1fr); gap: 4px; } .peca-sono-json .pj-itens li { padding: 5px 8px; } }
+/* coluna larga (capítulo no desktop): o quadro e a letra crescem, e o que chega junto vira uma lista em pé */
+@container (min-width: 440px) {
+  .peca-sono-json .pj-barra { padding: 12px 16px; } .peca-sono-json .pj-barra b { font-size: 14px; }
+  .peca-sono-json .pj-corpo { padding: 16px; gap: 14px 16px; }
+  .peca-sono-json .pj-arq b { font-size: 13.5px; } .peca-sono-json .pj-arq small { font-size: 12px; }
+  .peca-sono-json .pj-doc { width: 36px; height: 40px; font-size: 12px; }
+  .peca-sono-json .pj-amb button { min-height: 32px; padding: 0 12px; font-size: 12.5px; }
+  .peca-sono-json .pj-itens { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .peca-sono-json .pj-itens li { padding: 10px 12px; font-size: 12.5px; }
+}
+/* coluna do capítulo no desktop (a peça mede 648 px em 1440 e 578 em 1280; o contêiner é ela menos 28 px de respiro):
+   o quadro inteiro sobe um degrau, pra pesar como o texto ao lado (crítica 2: 580×259 contra um texto de ~240 px era o
+   capítulo mais leve). A largura e a altura crescem juntas com a letra e os respiros: nada de branco novo dentro. */
+@container (min-width: 540px) {
+  .peca-sono-json .pj-quadro { max-width: 620px; border-radius: 10px; }
+  .peca-sono-json .pj-barra { gap: 10px; padding: 15px 20px; } .peca-sono-json .pj-barra b { font-size: 15px; }
+  .peca-sono-json .pf-ponto { width: 10px; height: 10px; }
+  .peca-sono-json .pj-exemplo { padding: 2px 9px; font-size: 12px; }
+  .peca-sono-json .pj-corpo { padding: 20px; gap: 18px 20px; }
+  .peca-sono-json .pj-arq { gap: 12px; }
+  .peca-sono-json .pj-doc { width: 42px; height: 48px; border-radius: 6px; font-size: 13px; }
+  .peca-sono-json .pj-arq b { font-size: 15px; } .peca-sono-json .pj-arq small { font-size: 13px; }
+  .peca-sono-json .pj-amb { padding: 3px; border-radius: 9px; }
+  .peca-sono-json .pj-amb button { min-height: 36px; padding: 0 14px; font-size: 13.5px; }
+  .peca-sono-json .pj-itens { gap: 8px; }
+  .peca-sono-json .pj-itens li { gap: 10px; padding: 13px 14px; font-size: 13.5px; border-radius: 8px; }
+  .peca-sono-json .pj-chk { width: 18px; height: 18px; } .peca-sono-json .pj-chk svg { inset: 1.5px; width: 12px; height: 12px; }
+}
 .peca-sono-json.pj-reduz *, .peca-sono-json.pj-reduz *::before { transition: none !important; }
 @media (pointer: coarse) { .peca-sono-json .pj-amb button { position: relative; }
   .peca-sono-json .pj-amb button::after { content: ""; position: absolute; inset: calc(50% - 22px) 0; } }
 
 /* ── Prova: a lista de pacientes com a pílula tingida (PR #477) ─────────────────────────────────── */
-.prova-vivo:has(> .peca-sono-lista) { min-height: 0; background: #F9FAFB; }
-.peca-sono-lista { padding: clamp(12px, 2.4cqi, 20px); background: #F9FAFB; }
-.peca-sono-lista .pl-quadro { overflow: hidden; background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 8px; box-shadow: 0 1px 2px rgba(17,24,39,.05); }
+/* no capítulo: o admin no petróleo, como o do palco. O petróleo abraça a tabela com um respiro fixo (crítica 1: esticado
+   até a linha da grade, sobravam ~110 px vazios em cima e embaixo em 1440 e ~190 px em 810) */
+.prova-vivo:has(> .peca-sono-lista) { --cap-vivo-altura: 0px; background: #223F51; }
+.peca-sono-lista { display: grid; align-content: center; padding: clamp(16px, 6%, 44px); background: transparent; }
+.peca-sono-lista .pl-quadro { overflow: hidden; background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 8px;
+  box-shadow: 0 1px 2px rgba(17,24,39,.05), 0 24px 48px -20px rgba(4, 14, 20, .55); }
 .peca-sono-lista .pl-barra { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; padding: 11px 14px; border-bottom: 1px solid #E5E7EB; }
 .peca-sono-lista .pl-barra b { font-weight: 500; font-size: 13px; color: #111827; margin-right: 6px; }
 .peca-sono-lista .pl-filtros { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -414,7 +464,11 @@ html[data-tema="sono"] :is(b, strong, .pular, .sobre-fatos h3, .sobre-miudos h3,
 @container (max-width: 560px) { .peca-sono-lista .pl-col-hora { display: none; } .peca-sono-lista td, .peca-sono-lista th { padding-inline: 10px; } .peca-sono-lista .pl-exemplo { margin-left: 0; } }
 @container (max-width: 380px) { .peca-sono-lista .pl-col-status { display: none; } }
 .peca-sono-lista.pl-reduz *, .peca-sono-lista.pl-reduz *::before { transition: none !important; }
-@media (pointer: coarse) { .peca-sono-lista button.pc-pilula { position: relative; }
+/* toque: 44 px de alvo por um ::after transparente (11,5 px pra cima e pra baixo). Em 390 os filtros quebram em duas
+   linhas: com o vão de 6 px a área da linha de baixo cobria a metade de baixo dos filtros de cima (crítica 2: tocar
+   no pé de "Sleep check" acendia "Sleep log"). Com 12 px entre as linhas nenhuma área entra no desenho do vizinho;
+   o vão fica com a linha de baixo (que vem depois no DOM). */
+@media (pointer: coarse) { .peca-sono-lista .pl-filtros { row-gap: 12px; } .peca-sono-lista button.pc-pilula { position: relative; }
   .peca-sono-lista button.pc-pilula::after { content: ""; position: absolute; inset: calc(50% - 22px) -3px; border-radius: 999px; } }
 `
 };
@@ -594,6 +648,17 @@ function preparaRaiz(raiz, rotulo) {
     desf.push(() => el.removeEventListener(ev, fn, o));
   };
   return { on, desf };
+}
+function quandoAberta(raiz, fn) {
+  const q = raiz.closest(".cap-quadro");
+  if (!q || "aberta" in q.dataset) {
+    fn();
+    return () => {
+    };
+  }
+  const vai = () => fn();
+  raiz.addEventListener("cap:aberta", vai, { once: true });
+  return () => raiz.removeEventListener("cap:aberta", vai);
 }
 function setas(grupo, on, seletor, escolhe) {
   on(grupo, "keydown", (e) => {
@@ -1016,9 +1081,12 @@ function ligaVidro(raiz, ctx) {
   poe(REPOUSO);
   let timers = [];
   let olho = null;
+  let espera = null;
   const encerra = () => {
     olho?.disconnect();
     olho = null;
+    espera?.();
+    espera = null;
     timers.forEach(clearTimeout);
     timers = [];
   };
@@ -1028,11 +1096,15 @@ function ligaVidro(raiz, ctx) {
       if (!es.some((e) => e.isIntersecting && e.intersectionRatio >= 0.6)) return;
       olho.disconnect();
       olho = null;
-      timers.push(setTimeout(() => {
-        mede();
-        poe(REPOUSO, true);
-        timers = [];
-      }, 260));
+      timers.push(0);
+      espera = quandoAberta(raiz, () => {
+        espera = null;
+        timers.push(setTimeout(() => {
+          mede();
+          poe(REPOUSO, true);
+          timers = [];
+        }, 260));
+      });
     }, { threshold: [0, 0.6, 1] });
     olho.observe(v);
   }
@@ -1120,9 +1192,12 @@ function ligaJson(raiz, ctx) {
   };
   let olho = null;
   let timer = 0;
+  let espera = null;
   const encerra = () => {
     olho?.disconnect();
     olho = null;
+    espera?.();
+    espera = null;
     clearTimeout(timer);
     timer = 0;
   };
@@ -1132,10 +1207,13 @@ function ligaJson(raiz, ctx) {
       if (!es.some((e) => e.isIntersecting && e.intersectionRatio >= 0.6)) return;
       olho.disconnect();
       olho = null;
-      timer = setTimeout(() => {
-        escolhe("Production");
-        timer = 0;
-      }, 300);
+      espera = quandoAberta(raiz, () => {
+        espera = null;
+        timer = setTimeout(() => {
+          escolhe("Production");
+          timer = 0;
+        }, 300);
+      });
     }, { threshold: [0, 0.6, 1] });
     olho.observe(j);
   }
@@ -1164,6 +1242,7 @@ function ligaPilulas(raiz, ctx) {
   if (reduz) l.classList.add("pl-reduz");
   let olho = null;
   let timer = 0;
+  let espera = null;
   const pinta = () => l.classList.remove("pl-cinza");
   if (reduz || typeof IntersectionObserver !== "function") pinta();
   else {
@@ -1171,14 +1250,22 @@ function ligaPilulas(raiz, ctx) {
       if (!es.some((e) => e.isIntersecting && e.intersectionRatio >= 0.6)) return;
       olho.disconnect();
       olho = null;
-      timer = setTimeout(pinta, 250);
+      espera = quandoAberta(raiz, () => {
+        espera = null;
+        timer = setTimeout(() => {
+          timer = 0;
+          pinta();
+        }, 250);
+      });
     }, { threshold: [0, 0.6, 1] });
     olho.observe(l);
   }
   const encerra = () => {
-    if (olho || timer) {
+    if (olho || timer || espera) {
       olho?.disconnect();
       olho = null;
+      espera?.();
+      espera = null;
       clearTimeout(timer);
       timer = 0;
       pinta();
@@ -1194,6 +1281,7 @@ function ligaPilulas(raiz, ctx) {
   });
   return () => {
     olho?.disconnect();
+    espera?.();
     clearTimeout(timer);
     for (const f of desf.splice(0)) f();
   };

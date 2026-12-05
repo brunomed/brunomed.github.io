@@ -22,28 +22,41 @@ var stdin_default = {
       liga: (raiz, ctx) => ligaAlinha(raiz, ctx)
     }
   },
+  // Ordem dos capítulos (v4, 04/12): do problema pra decisão pro resultado. O brief e a regra do motion, a forma que
+  // sai dela (o cartão), o 3D, o número que mede o 3D ("a seção 3D travava" logo depois dos objetos) e a entrega.
+  // Todas em capítulo normal (texto à esquerda, mídia à direita): nenhuma peça precisa da largura inteira.
   provas: [
+    // crítica 1 (04/12): era 'sistema' (a paleta, repetida na ficha do fim); agora mostra a regra que o texto diz
     {
-      tipo: "tela",
-      titulo: "Quatro objetos 3D que giram com o scroll",
-      texto: "Os quatro passos do serviço (scan, plano, tratamento e suporte) viraram objetos modelados por script no Blender. Cada um tem 25 quadros numa folha 5×5, e um componente de código desenha o quadro certo conforme a página rola.",
-      fonte: "Scripts do Blender e componente TurnFrames, lidos em 03/12/2026",
-      largura: 7,
-      altura: 2,
-      midia: {
-        tipo: "imagem",
-        src: "midia/virtualigned/objetos-3d.webp",
-        largura: 1600,
-        altura: 1202,
-        alt: "Os quatro objetos 3D em fundo escuro: scanner intraoral com luz azul, arcada com alvos azuis transparentes, alinhador de vidro sobre os dentes e uma série de alinhadores."
-      }
-    },
-    {
-      tipo: "sistema",
+      tipo: "vivo",
       titulo: "Um fio só: virtual vira aligned",
       texto: "O cliente queria cara de empresa de tecnologia de saúde, não de consultório. Fiz do nome a regra do motion: letras do logo, réguas, faixas e palavras chegam fora de linha e entram em linha, como dentes num alinhador.",
       fonte: "Brief do cliente e notas de motion do projeto (10/11/2026), lidos em 03/12/2026",
-      largura: 5
+      alt: "Exemplo da regra do motion: as palavras VIRTUAL e ALIGNED começam com as letras fora de linha e entram em linha conforme a página rola; no fim, uma linha azul corre embaixo de ALIGNED.",
+      largura: 5,
+      html: () => pecaFio(),
+      liga: (raiz, ctx) => ligaFio(raiz, ctx)
+    },
+    {
+      tipo: "vivo",
+      titulo: "O cartão com recorte no canto",
+      texto: "O site não usa sombra: a profundidade vem do contorno. Partindo de uma referência, redesenhei um cartão com um degrau curvo no canto, onde o número assenta.",
+      fonte: "Componente CardMotion e notas de motion (10/11/2026), lidos em 03/12/2026",
+      alt: "Um cartão de exemplo com o recorte no canto de baixo: o contorno se desenha e fecha no recorte, onde pousa o número; o cartão inclina e o contorno acende de azul perto do ponteiro.",
+      largura: 7,
+      html: () => pecaCartoes(),
+      liga: (raiz, ctx) => ligaCartoes(raiz, ctx)
+    },
+    // crítica 1 (04/12): era a imagem parada 2×2; agora são as folhas de quadros do projeto, girando com a rolagem
+    {
+      tipo: "vivo",
+      titulo: "Quatro objetos 3D que giram com o scroll",
+      texto: "Os quatro passos do serviço (scan, plano, tratamento e suporte) viraram objetos modelados por script no Blender. Cada um tem 25 quadros numa folha 5×5, e um componente de código desenha o quadro certo conforme a página rola.",
+      fonte: "Scripts do Blender e componente TurnFrames, lidos em 03/12/2026; as folhas de quadros são as renderizadas para o site",
+      alt: "Os quatro objetos 3D em fundo escuro, girando conforme a página rola: scanner intraoral com luz azul, arcada com alvos azuis transparentes, alinhador de vidro sobre os dentes e uma série de alinhadores.",
+      largura: 7,
+      html: () => peca3d(),
+      liga: (raiz, ctx) => liga3d(raiz, ctx)
     },
     {
       tipo: "numero",
@@ -53,21 +66,11 @@ var stdin_default = {
       largura: 5
     },
     {
-      tipo: "vivo",
-      titulo: "O cartão com recorte no canto",
-      texto: "O site não usa sombra: a profundidade vem do contorno. Partindo de uma referência, redesenhei um cartão com um degrau curvo no canto, onde o número assenta.",
-      fonte: "Componente CardMotion e notas de motion (10/11/2026), lidos em 03/12/2026",
-      alt: "Um cartão de exemplo com o recorte no canto de baixo: o contorno se desenha e fecha no recorte, onde pousa o número; o cartão inclina e o contorno acende de azul perto do ponteiro.",
-      largura: 12,
-      html: () => pecaCartoes(),
-      liga: (raiz, ctx) => ligaCartoes(raiz, ctx)
-    },
-    {
       tipo: "tela",
       titulo: "Onze páginas e nenhum formulário clínico",
-      texto: "Toda página interna abre igual: rótulo entre parênteses, título em duas cores e o texto à direita. Liguei quatro links do Stripe a um guia de envio. Tirei o formulário de casos de propósito: o Framer não assina o contrato que a HIPAA exige, e os casos vão pelo portal da Align.",
+      texto: "Toda página interna abre igual: rótulo entre parênteses, título em duas cores e o texto à direita. Tirei o formulário de casos de propósito: o Framer não assina o contrato que a HIPAA exige, e os casos vão pelo portal da Align.",
       fonte: "Guia de entrega do site (§2 e §4), lido em 03/12/2026",
-      largura: 12,
+      largura: 7,
       midia: {
         tipo: "imagem",
         src: "midia/virtualigned/enviar-caso.webp",
@@ -82,10 +85,11 @@ var stdin_default = {
     { valor: "4", rotulo: "links de pagamento do Stripe, testados nos checkouts ao vivo", fonte: "Guia de entrega do site (§4) e revisão de go-live de 30/11, lidos em 03/12/2026" }
   ],
   processo: [
-    { titulo: "O brief", texto: "Base branca e carvão, uma cor de destaque, celular em primeiro lugar e 15 segundos pra dizer quem são." },
-    { titulo: "Dezesseis versões da home", texto: "Cada rodada foi ao cliente. Reprovei duas vezes a do hero em WebGL: tinha pouco motion e fugia da referência." },
-    { titulo: "Um passe de motion no site inteiro", texto: "Uma ideia por seção, todas no mesmo fio: o que está fora de linha entra em linha." },
-    { titulo: "A entrega", texto: "Domínio e DNS no ar em 30/11, projeto transferido pra conta do cliente e um guia de uso pra ele." }
+    // crítica 2 (05/12): textos encurtados pra o processo caber em ~60 palavras (antes e depois em temas/virtualigned.md)
+    { titulo: "O brief", texto: "Base branca e carvão, uma cor de destaque, celular primeiro." },
+    { titulo: "Dezesseis versões da home", texto: "Cada rodada foi ao cliente; reprovei duas vezes o hero em WebGL." },
+    { titulo: "Um passe de motion", texto: "Uma ideia por seção: o que está fora de linha entra em linha." },
+    { titulo: "A entrega", texto: "No ar em 30/11, projeto na conta do cliente, com guia de uso." }
   ],
   links: [
     { rotulo: "virtualigned.com", href: "https://virtualigned.com" }
@@ -119,9 +123,10 @@ var stdin_default = {
     forma: "contorno de 1 px, cantos de 6 e 8 px, sem sombra",
     conteudo: "o fio virtual-aligned, o 3D e as 11 páginas"
   },
-  // O gesto do projeto vira um passo da troca: o texto do hero, os frames da fila, os fatos e as provas na tela
-  // chegam tortos e entram em linha, com a guia da ferramenta.
-  roteiro: (padrao) => [...padrao, { passo: "alinha", em: 0.95, alvos: ".hero-linha, .hero-acoes, .fila .frame, .caso-frase, .fato, .prova" }],
+  // O gesto do projeto vira um passo da troca: os fatos e, em cada capítulo, o numeral e o título chegam tortos e
+  // entram em linha. v4: não o capítulo inteiro, nem a frase que a casca prende, nem o topo (não há mais .hero-linha);
+  // e nada que a casca anime com transform no próprio elemento (o GSAP dobraria o translate no transform dele).
+  roteiro: (padrao) => [...padrao, { passo: "alinha", em: 0.95, alvos: ".fato, .cap-num, .cap-tit" }],
   miniatura: () => `<div class="mini mini-va">
   <div class="mini-nav"><i></i><i></i><i></i></div>
   <span class="mini-titulo">Fora de linha, <em>em linha.</em></span>
@@ -200,41 +205,82 @@ var stdin_default = {
 }
 
 /* ── Prova viva: o cartão com recorte (tudo debaixo de .peca-va-cartoes) ─────────────────────── */
-@media (min-width: 861px) {
-  .prova:has(.peca-va-cartoes) { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); grid-template-rows: auto auto 1fr;
-    column-gap: clamp(24px, 4vw, 64px); row-gap: 12px; align-items: start; }
-  .prova:has(.peca-va-cartoes) > .prova-vivo { grid-column: 2; grid-row: 1 / -1; align-self: stretch; min-height: 0; }
-  .prova:has(.peca-va-cartoes) > :not(.prova-vivo) { grid-column: 1; }
-  .prova:has(.peca-va-cartoes) > .fonte { align-self: end; }
-}
+/* v4: capítulo normal (a coluna da mídia: 648 px em 1440, 578 em 1280, 350 em 390). A superfície é uma faixa de tinta,
+   como as faixas escuras do site e as outras duas mídias do case (o 3D e o Send a case): o cartão de contorno pousa nela. */
 /* um cartão só, grande: o contorno é o protagonista (a forma do site em escala, recorte e cantos sem esticar) */
 .peca-va-cartoes { --vc-folha: cubic-bezier(0.32, 0.72, 0, 1); position: relative; container-type: inline-size; height: 100%; display: grid; place-items: center;
-  padding: clamp(40px, 7cqw, 52px) clamp(16px, 5cqw, 44px) clamp(20px, 5cqw, 40px); background: #F4F4F1; color: #1D1D1B; font-family: "Manrope", system-ui, sans-serif; overflow: hidden; }
+  padding: clamp(40px, 7cqw, 52px) clamp(16px, 5cqw, 44px) clamp(20px, 5cqw, 40px); background: #1D1D1B; color: #F4F4F1; font-family: "Manrope", system-ui, sans-serif; overflow: hidden; }
 .peca-va-cartoes *, .peca-va-cartoes *::before { box-sizing: border-box; }
-.peca-va-cartoes .vc-fundo { position: absolute; inset: -10px; background: url("midia/virtualigned/contornos-claro.svg") center / cover no-repeat; opacity: .42; pointer-events: none; }
-.peca-va-cartoes .vc-exemplo { position: absolute; left: clamp(16px, 5cqw, 44px); top: clamp(14px, 2.6cqw, 20px); color: #5C5D58; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+.peca-va-cartoes .vc-fundo { position: absolute; inset: -10px; background: url("midia/virtualigned/contornos-escuro.svg") center / cover no-repeat; opacity: .6; pointer-events: none; }
+.peca-va-cartoes .vc-exemplo { position: absolute; left: clamp(16px, 5cqw, 44px); top: clamp(14px, 2.6cqw, 20px); color: #A6A6A0; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
 .peca-va-cartoes .vc-cartao { --ent: 1; position: relative; display: flex; flex-direction: column; gap: calc(8px * var(--ent)); width: min(100%, 540px); aspect-ratio: 357 / 260; min-width: 0;
   padding: calc(20px * var(--ent)) calc(22px * var(--ent)) calc(26px * var(--ent) + 12px); transform-origin: 50% 50%; will-change: transform; -webkit-tap-highlight-color: transparent; }
 .peca-va-cartoes .vc-contorno { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
 .peca-va-cartoes .vc-contorno path { fill: none; vector-effect: non-scaling-stroke; }
-.peca-va-cartoes .vc-base { stroke: rgba(29, 29, 27, .36); stroke-width: 1.25; }
+.peca-va-cartoes .vc-base { stroke: rgba(244, 244, 241, .46); stroke-width: 1.25; }
 .peca-va-cartoes .vc-luz { stroke: #22A8E0; stroke-width: 1.75; stroke-linecap: round; opacity: 0; transition: opacity .35s var(--vc-folha); }
 .peca-va-cartoes .vc-cartao[data-luz] .vc-luz { opacity: 1; transition-duration: .2s; }
-.peca-va-cartoes .vc-lupa { position: relative; width: clamp(18px, 4cqw, 26px); height: clamp(18px, 4cqw, 26px); fill: none; stroke: #1D1D1B; stroke-width: 1.5; stroke-linecap: round; margin-bottom: calc(6px * var(--ent)); }
+.peca-va-cartoes .vc-lupa { position: relative; width: clamp(18px, 4cqw, 26px); height: clamp(18px, 4cqw, 26px); fill: none; stroke: #F4F4F1; stroke-width: 1.5; stroke-linecap: round; margin-bottom: calc(6px * var(--ent)); }
 .peca-va-cartoes .vc-cartao b { position: relative; margin-top: auto; font-size: clamp(18px, 4.4cqw, 30px); font-weight: 600; line-height: 1.12; letter-spacing: -.01em; }
-.peca-va-cartoes .vc-cartao span { position: relative; color: #5C5D58; font-size: clamp(14px, 2.4cqw, 18px); line-height: 1.45; max-width: 24ch; text-wrap: pretty; }
-.peca-va-cartoes .vc-n { position: absolute; right: calc(14px * var(--ent)); bottom: calc(7.5px * var(--ent)); font-style: normal; color: #1D1D1B;
+.peca-va-cartoes .vc-cartao span { position: relative; color: #A6A6A0; font-size: clamp(14px, 2.4cqw, 18px); line-height: 1.45; max-width: 24ch; text-wrap: pretty; }
+.peca-va-cartoes .vc-n { position: absolute; right: calc(14px * var(--ent)); bottom: calc(7.5px * var(--ent)); font-style: normal; color: #F4F4F1;
   font-size: max(12px, calc(10.5px * var(--ent))); font-weight: 700; letter-spacing: .06em; font-variant-numeric: tabular-nums; line-height: 1; }
 @media (prefers-reduced-motion: reduce) { .peca-va-cartoes .vc-luz, .peca-va .va-pega, .peca-va .va-dica { transition: none; } }
 
-/* ── A faixa larga do "Send a case": abre como as páginas internas do site (título à esquerda, texto à direita) ── */
-/* (as duas colunas só valem acima de 860 px: no celular a prova fica no fluxo normal do motor, print em cima) */
-@media (min-width: 861px) {
-  [data-slot="caso"][data-de="virtualigned"] .prova:has(img[src*="enviar-caso"]) { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    column-gap: clamp(24px, 4vw, 64px); row-gap: 12px; align-items: start; }
-  [data-slot="caso"][data-de="virtualigned"] .prova:has(img[src*="enviar-caso"]) > .prova-tela { grid-column: 1 / -1; margin-bottom: 10px; }
-  [data-slot="caso"][data-de="virtualigned"] .prova:has(img[src*="enviar-caso"]) > h3 { grid-column: 1; grid-row: 2 / span 2; max-width: 20ch; }
-  [data-slot="caso"][data-de="virtualigned"] .prova:has(img[src*="enviar-caso"]) > :is(p, .fonte) { grid-column: 2; }
+/* ── Prova viva 01: VIRTUAL / ALIGNED (a regra do motion). Crítica 2 (05/12): a faixa clara do site, não mais a de
+   tinta (as mídias do case alternam claro e escuro, como as faixas do site: 01 claro, 02 e 03 escuros). A forma do
+   sistema: Mist, contorno de 1 px em tinta a 30%, cantos de 6 px, sem sombra e sem os contornos topográficos. O título
+   em duas cores do claro: VIRTUAL em Ink (15,32:1), ALIGNED no azul profundo (5,09:1). Letras: transform e opacidade. ── */
+.peca-va-fio { position: relative; container-type: inline-size; height: 100%; display: grid; place-items: center; overflow: hidden;
+  padding: clamp(44px, 8cqw, 60px) clamp(18px, 6cqw, 48px); background: #F4F4F1; color: #1D1D1B; font-family: "Manrope", system-ui, sans-serif;
+  border-radius: 6px; box-shadow: inset 0 0 0 1px rgba(29, 29, 27, .3); }
+.peca-va-fio .vf-exemplo { position: absolute; left: clamp(16px, 5cqw, 44px); top: clamp(14px, 2.6cqw, 20px); color: #5C5D58; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+.peca-va-fio .vf-bloco { position: relative; display: inline-grid; justify-items: start; }
+.peca-va-fio .vf-palavra { display: flex; margin: 0; white-space: nowrap;
+  font: 800 clamp(42px, 17cqw, 124px)/.9 "Archivo", "Arial Narrow", system-ui, sans-serif; letter-spacing: -.015em; text-transform: uppercase; }
+.peca-va-fio .vf-palavra--2 { color: #166E9C; }
+.peca-va-fio .vf-l { display: inline-block; transform-origin: 50% 62%; }
+.peca-va-fio .vf-caneta { display: block; justify-self: stretch; height: 3px; margin-top: clamp(10px, 2.4cqw, 18px); border-radius: 2px; background: #166E9C; transform-origin: 0 50%; }
+
+/* ── Prova viva 03: os objetos 3D. Quatro janelas 4:3 numa faixa de tinta; a folha de quadros anda dentro (o js). ── */
+.peca-va-3d { position: relative; container-type: inline-size; height: 100%; display: grid; place-items: center; padding: clamp(10px, 3.4cqw, 26px); background: #1D1D1B; }
+.peca-va-3d .v3-grade { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(2px, 1cqw, 8px); width: 100%; }
+.peca-va-3d .v3-cel { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: #1D1D1B; }
+.peca-va-3d .v3-folha { position: absolute; left: 0; top: 0; width: 500%; height: 500%; max-width: none; display: block; }
+.peca-va-3d .v3-rot { position: absolute; left: clamp(8px, 2cqw, 14px); bottom: clamp(6px, 1.6cqw, 12px); color: #A6A6A0; font: 600 11px/1 "Manrope", system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; }
+
+/* ── Os capítulos (casca v4): o tema só dá as variáveis da casca e a régua azul ───────────────────────────
+   Texto direto no Mist; a mídia é a única superfície: uma faixa de tinta no cartão, no 3D e no Send a case, e a faixa
+   clara com contorno no 01 (crítica 2), alternando como as faixas do site. A régua faz o gesto do projeto: os traços chegam tortos e apagados
+   (Cinza) e, quando a régua alinha, o tracejado inteiro acende no azul profundo, como as réguas do How it works. */
+html[data-tema="virtualigned"] #vista-projeto {
+  --cap-midia-superficie: #1D1D1B;            /* Ink: o fundo das mídias enquanto carregam (as três são escuras) */
+  --cap-midia-raio: 6px;                      /* o cartão do site: cantos de 6 px */
+  --cap-numeral-cor: #1D1D1B;                 /* numeral em Archivo 800, na tinta do título */
+  --cap-regua-cor: #5C5D58;                   /* traço fora de linha: o Cinza do texto secundário */
+  --cap-regua-tinta: #5C5D58;
+  --cap-regua-destaque: #166E9C;              /* alinhou: o azul profundo (letra pequena no claro, 5,09:1) */
+  --cap-numero-cor: #166E9C;
+}
+/* o tracejado pronto vira o azul e fica por cima dos traços: some enquanto a régua anda e acende quando ela alinha
+   (uma camada só, opacidade) */
+html[data-tema="virtualigned"] #vista-projeto .cap-regua[data-tracos] .cap-regua-linha {
+  z-index: 1; background-image: repeating-linear-gradient(90deg, #166E9C 0 10px, transparent 10px 17px);
+  transition: opacity .55s cubic-bezier(0.19, 1, 0.22, 1); }
+html[data-tema="virtualigned"] #vista-projeto .cap-regua[data-tracos][data-alinhada] .cap-regua-linha { opacity: 1; }
+/* o print escuro ganha uma margem da própria faixa de tinta: o logo não encosta na borda (o fundo, medido no arquivo:
+   #1C1D18). O 3D virou peça viva (crítica 1) e tem a margem dele. */
+html[data-tema="virtualigned"] #vista-projeto .cap-tela:has(> img[src$="virtualigned/enviar-caso.webp"]) { padding: clamp(8px, 1.4vw, 20px) clamp(8px, 1.4vw, 20px) clamp(4px, .7vw, 10px); background: #1C1D18; }
+/* crítica 2 (05/12): no celular o print inteiro (1440 × 680) cabia em ~334 × 158 e só o título se lia. Abaixo de 601 px
+   mostra a parte da esquerda: as primeiras 940 colunas do arquivo, que fecham logo depois do passo 02 (x 930) e antes do
+   03 (x 955): logo, rótulo, título e os passos 01 e 02 inteiros, o título ~1,45× maior. A proporção vem do css, então a
+   altura continua reservada antes de a imagem carregar. */
+@media (max-width: 600px) {
+  html[data-tema="virtualigned"] #vista-projeto .cap-tela > img[src$="virtualigned/enviar-caso.webp"] { aspect-ratio: 940 / 680; height: auto; object-fit: cover; object-position: left center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-tema="virtualigned"] #vista-projeto .cap-regua-linha { background-image: repeating-linear-gradient(90deg, #166E9C 0 10px, transparent 10px 17px); transition: none; }
+  html[data-tema="virtualigned"] #vista-projeto .cap-regua-tipo { color: #166E9C; }
 }
 
 /* ── Acabamento: as linhas de contorno no hero, a placa solta sobre elas e os rótulos entre parênteses ── */
@@ -244,6 +290,19 @@ html[data-tema="virtualigned"] .moldura:has(> .peca-va) { background-color: tran
 html[data-tema="virtualigned"] .fato dt { text-transform: uppercase; letter-spacing: .06em; font-size: .78rem; }
 html[data-tema="virtualigned"] .fato dt::before { content: "("; }
 html[data-tema="virtualigned"] .fato dt::after { content: ")"; }
+
+/* ── Ficha do sistema (crítica 1): a forma grande é o cartão do site, com o recorte curvo no canto de baixo (a mesma
+   máscara da placa do hero, na escala da forma: 60 × 15 px); o contorno do recorte é desenhado por cima (2 px no traço,
+   metade fica fora da máscara: sobra 1 px, como a borda). O espécime do Tipo é "Aa", não "AA": o caixa-alta é dos
+   títulos, não do espécime. */
+html[data-tema="virtualigned"] #vista-projeto .ficha-formas i:last-child {
+  -webkit-mask: linear-gradient(#000 0 0), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -6 126 32' preserveAspectRatio='none'%3E%3Cpath d='M0 26C5.5 26 10 23 13 19L24.5 5C27.5 1.5 31 0 36 0H120Q126 0 126 -5V26Z'/%3E%3C/svg%3E") right bottom / 60px 15.24px no-repeat;
+  -webkit-mask-composite: source-out;
+  mask: linear-gradient(#000 0 0), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -6 126 32' preserveAspectRatio='none'%3E%3Cpath d='M0 26C5.5 26 10 23 13 19L24.5 5C27.5 1.5 31 0 36 0H120Q126 0 126 -5V26Z'/%3E%3C/svg%3E") right bottom / 60px 15.24px no-repeat;
+  mask-composite: subtract; }
+html[data-tema="virtualigned"] #vista-projeto .ficha-formas i:last-child::after { content: ""; position: absolute; right: -1px; bottom: -1px; width: 60px; height: 15.24px; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -6 126 32'%3E%3Cpath d='M0 26C5.5 26 10 23 13 19L24.5 5C27.5 1.5 31 0 36 0H120Q126 0 126 -5' fill='none' stroke='%23A6A6A0' stroke-width='4.2'/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
+html[data-tema="virtualigned"] #vista-projeto .ficha-aa { text-transform: none; }
 `
 };
 const RECORTE = "M7 1H350Q356 1 356 7V228Q356 233 350 233H266C261 233 257.5 234.5 254.5 238L243 252C240 256 235.5 259 230 259H7Q1 259 1 253V7Q1 1 7 1Z";
@@ -568,7 +627,7 @@ function ligaAlinha(raiz, ctx) {
     if (vista || typeof IntersectionObserver !== "function") apresenta();
     else {
       olho = new IntersectionObserver((vistos) => {
-        if (!vistos.some((v) => v.isIntersecting)) return;
+        if (!vistos.some((v) => v.isIntersecting && v.intersectionRatio >= 0.35)) return;
         olho.disconnect();
         olho = null;
         apresenta();
@@ -803,29 +862,188 @@ function ligaCartoes(raiz, ctx) {
       tl.to(c.n, { y: 0, duration: 0.63, ease: molaNum }, t0 + 1.32);
     });
   };
-  if (!red && g) {
+  const quando = () => {
     const r = peca.getBoundingClientRect();
     const visto = r.top < innerHeight * 0.85 && r.bottom > innerHeight * 0.15;
-    arma();
     if (visto) desenhaEntrada();
     else if (typeof IntersectionObserver === "function") {
       olho = new IntersectionObserver((vs) => {
-        if (!vs.some((v) => v.isIntersecting)) return;
+        if (!vs.some((v) => v.isIntersecting && v.intersectionRatio >= 0.4)) return;
         olho.disconnect();
         olho = null;
         desenhaEntrada();
       }, { threshold: 0.4 });
       olho.observe(peca);
     } else desarma();
+  };
+  let abriu = null;
+  if (!red && g) {
+    arma();
+    const quadro = raiz.closest(".cap-quadro");
+    if (quadro && !("aberta" in quadro.dataset)) {
+      abriu = () => {
+        abriu = null;
+        quando();
+      };
+      raiz.addEventListener("cap:aberta", abriu, { once: true });
+    } else quando();
   }
   return () => {
     olho?.disconnect();
     medida?.disconnect();
     motor.para();
     tl?.kill();
+    if (abriu) raiz.removeEventListener("cap:aberta", abriu);
     for (const [el, ev, fn] of ouvintes) el.removeEventListener(ev, fn);
     if (peca.isConnected) peca.outerHTML = original;
     devolve();
+  };
+}
+const FIO = [
+  ["VIRTUAL", [
+    [-0.04, 0.3, -12, 0.18],
+    [0.03, -0.34, 9, 0.02],
+    [-0.02, 0.22, 14, 0.3],
+    [0.05, -0.26, -8, 0.1],
+    [-0.03, 0.36, 11, 0.38],
+    [0.04, -0.2, -15, 0.06],
+    [-0.05, 0.28, 7, 0.26]
+  ]],
+  ["ALIGNED", [
+    [0.03, -0.3, 13, 0.44],
+    [-0.04, 0.24, -9, 0.34],
+    [0.05, -0.38, 16, 0.58],
+    [-0.02, 0.32, -12, 0.4],
+    [0.04, -0.22, 8, 0.62],
+    [-0.03, 0.34, -14, 0.5],
+    [0.02, -0.28, 10, 0.54]
+  ]]
+];
+const FIO_JANELA = 0.3;
+const transFio = ([x, y, r], s) => `translate(${(x * (1 - s)).toFixed(4)}em, ${(y * (1 - s)).toFixed(4)}em) rotate(${(r * (1 - s)).toFixed(3)}deg)`;
+function pecaFio() {
+  const palavra = ([txt], k) => `<p class="vf-palavra${k ? " vf-palavra--2" : ""}">${[...txt].map((l) => `<span class="vf-l">${l}</span>`).join("")}</p>`;
+  return `<div class="peca-va-fio" aria-hidden="true">
+  <span class="vf-exemplo">(Exemplo)</span>
+  <div class="vf-bloco">${FIO.map(palavra).join("")}<span class="vf-caneta"></span></div>
+</div>`;
+}
+function ligaFio(raiz, ctx) {
+  const peca = raiz.querySelector(".peca-va-fio");
+  const g = ctx?.gsap;
+  if (!peca || ctx?.reduzido || !g) return void 0;
+  const original = pecaFio();
+  const els = [...peca.querySelectorAll(".vf-l")];
+  const dados = FIO.flatMap(([, d]) => d);
+  const caneta = peca.querySelector(".vf-caneta");
+  const mL = dados.map(() => mola(0));
+  const mC = mola(0);
+  let alvo = 0, mostrado = 0, aberta = false;
+  const desenha = () => {
+    els.forEach((el, i) => {
+      const s = mL[i].v;
+      el.style.transform = transFio(dados[i], s);
+      el.style.opacity = (0.26 + 0.74 * clamp(s, 0, 1)).toFixed(3);
+    });
+    caneta.style.transform = `scaleX(${clamp(mC.v, 0, 1).toFixed(4)})`;
+  };
+  const passo = (dt) => {
+    const meta = aberta ? alvo : 0;
+    mostrado += clamp(meta - mostrado, -1.6 * dt, 1.6 * dt);
+    mL.forEach((m, i) => {
+      m.alvo = liso((mostrado - dados[i][3]) / FIO_JANELA);
+      passoMola(m, dt);
+    });
+    mC.alvo = liso((mostrado - 0.86) / 0.14);
+    passoMola(mC, dt);
+    desenha();
+    return Math.abs(meta - mostrado) > 5e-4 || !mL.every((m) => assentou(m)) || !assentou(mC);
+  };
+  const motor = laco(passo);
+  desenha();
+  const est = { p: 0 };
+  const tw = g.fromTo(est, { p: 0 }, {
+    p: 1,
+    ease: "none",
+    onUpdate: () => {
+      alvo = est.p;
+      motor.acorda();
+    },
+    scrollTrigger: { trigger: peca, start: "top 88%", end: "center 55%", scrub: true, invalidateOnRefresh: true }
+  });
+  alvo = est.p;
+  const abre = () => {
+    aberta = true;
+    motor.acorda();
+  };
+  const quadro = raiz.closest(".cap-quadro");
+  let ouve = null;
+  if (!quadro || "aberta" in quadro.dataset) abre();
+  else {
+    ouve = () => {
+      ouve = null;
+      abre();
+    };
+    raiz.addEventListener("cap:aberta", ouve, { once: true });
+  }
+  return () => {
+    motor.para();
+    tw.scrollTrigger?.kill();
+    tw.kill();
+    if (ouve) raiz.removeEventListener("cap:aberta", ouve);
+    if (peca.isConnected) peca.outerHTML = original;
+  };
+}
+const GIROS = [["01-scan", "Scan"], ["02-plan", "Plano"], ["03-treat", "Tratamento"], ["04-support", "Suporte"]];
+const QUADROS = 25, COLUNAS = 5;
+const posQuadro = (f) => {
+  const q = clamp(Math.floor(f), 0, QUADROS - 1);
+  return `translate(${-(q % COLUNAS) * 20}%, ${-Math.floor(q / COLUNAS) * 20}%)`;
+};
+function peca3d() {
+  const folha = (arq, q, prox) => `<img class="v3-folha${prox ? " v3-folha--prox" : ""}" src="midia/virtualigned/giro-${arq}.webp" alt="" width="2000" height="1500" loading="lazy" decoding="async" style="transform:${posQuadro(q)}${prox ? ";opacity:0" : ""}">`;
+  return `<div class="peca-va-3d" aria-hidden="true"><div class="v3-grade">${GIROS.map(([arq, nome], i) => `<div class="v3-cel">${folha(arq, 12)}${folha(arq, 13, true)}<span class="v3-rot">${pad(i + 1)} ${nome}</span></div>`).join("")}</div></div>`;
+}
+function liga3d(raiz, ctx) {
+  const peca = raiz.querySelector(".peca-va-3d");
+  const g = ctx?.gsap;
+  if (!peca || ctx?.reduzido || !g) return void 0;
+  const original = peca3d();
+  const cels = [...peca.querySelectorAll(".v3-cel")].map((c) => {
+    const [a, b] = c.querySelectorAll(".v3-folha");
+    return { a, b, qa: 12, qb: 13, op: 0 };
+  });
+  const est = { f: 12 };
+  const desenha = () => {
+    const f = clamp(est.f, 0, QUADROS - 1);
+    const q = Math.floor(f), qb = Math.min(q + 1, QUADROS - 1);
+    const op = qb === q ? 0 : Math.round((f - q) * 50) / 50;
+    for (const c of cels) {
+      if (q !== c.qa) {
+        c.a.style.transform = posQuadro(q);
+        c.qa = q;
+      }
+      if (qb !== c.qb) {
+        c.b.style.transform = posQuadro(qb);
+        c.qb = qb;
+      }
+      if (op !== c.op) {
+        c.b.style.opacity = String(op);
+        c.op = op;
+      }
+    }
+  };
+  const tw = g.fromTo(est, { f: 0 }, {
+    f: QUADROS - 1,
+    ease: "none",
+    onUpdate: desenha,
+    scrollTrigger: { trigger: peca, start: "top 80%", end: "bottom 15%", scrub: 0.5, invalidateOnRefresh: true }
+  });
+  desenha();
+  return () => {
+    tw.scrollTrigger?.kill();
+    tw.kill();
+    if (peca.isConnected) peca.outerHTML = original;
   };
 }
 export {

@@ -564,7 +564,8 @@ function odometro(el, { gatilho = el, inicio = "top 88%", imediato = false, time
   sl.className = "so-leitor";
   sl.textContent = texto.trim();
   el.append(sl);
-  const fitas = [], soltos = [];
+  const fitas = [], soltos = [], partes = [];
+  let ini = 0;
   const pedaco = (t) => {
     if (!t) return;
     const s = document.createElement("span");
@@ -573,6 +574,8 @@ function odometro(el, { gatilho = el, inicio = "top 88%", imediato = false, time
     s.setAttribute("aria-hidden", "true");
     el.append(s);
     soltos.push(s);
+    partes.push([s, ini, ini + t.length]);
+    ini += t.length;
   };
   pedaco(m[1]);
   const digitos = [...m[2]].filter((c) => /\d/.test(c)).length;
@@ -598,9 +601,41 @@ function odometro(el, { gatilho = el, inicio = "top 88%", imediato = false, time
     col.append(fita);
     el.append(col);
     fitas.push([fita, seq.length - 1, seq.length]);
+    partes.push([col, ini, ini + 1]);
+    ini += 1;
     k++;
   }
   pedaco(m[3]);
+  const larguras = () => {
+    const med = document.createElement("span");
+    med.style.cssText = "position:absolute;left:0;top:0;visibility:hidden;white-space:pre";
+    med.textContent = texto;
+    el.append(med);
+    const tn = med.firstChild, rg = document.createRange(), xs = [];
+    for (let i = 0; i < tn.length; i++) {
+      rg.setStart(tn, i);
+      rg.setEnd(tn, i + 1);
+      xs.push(rg.getBoundingClientRect().left);
+    }
+    rg.setStart(tn, tn.length - 1);
+    rg.setEnd(tn, tn.length);
+    xs.push(rg.getBoundingClientRect().right);
+    med.remove();
+    for (const [p, a, b] of partes) {
+      const w = xs[b] - xs[a];
+      if (!(w > 0)) continue;
+      p.style.width = `${w}px`;
+      if (p.classList.contains("odo")) {
+        p.style.overflow = "visible";
+        p.style.clipPath = "inset(0 -0.5em)";
+        for (const n of p.firstElementChild.children) n.style.textAlign = "left";
+      }
+    }
+  };
+  larguras();
+  if (document.fonts && document.fonts.status !== "loaded") document.fonts.ready.then(() => {
+    if (partes[0]?.[0].isConnected) larguras();
+  });
   const tl = gsap.timeline({ paused: !imediato && !timeline, onComplete: () => {
     el.textContent = texto;
   } });
