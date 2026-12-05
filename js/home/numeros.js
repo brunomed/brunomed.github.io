@@ -110,7 +110,8 @@ function odometro(dd) {
     }
   };
 }
-function inicia(secao, app) {
+const cabePreso = (palco) => !celular() && !!palco && palco.offsetHeight <= innerHeight * 1.04;
+function monta(secao) {
   const palco = $(".numeros-palco", secao);
   const titulo = $("[data-numeros-titulo]", secao);
   const dds = $$("[data-odometro]", secao);
@@ -247,12 +248,12 @@ function inicia(secao, app) {
       gsap.ticker.add(passo);
     }
   };
-  const prender = !celular() && palco && palco.offsetHeight <= innerHeight * 1.04;
+  const prender = cabePreso(palco);
   let stHist;
   if (prender) {
-    prende(secao, { telas: TELAS, folga: FOLGA, palco, monta: (tl) => {
+    desfazeres.push(prende(secao, { telas: TELAS, folga: FOLGA, palco, monta: (tl) => {
       tl.to({}, { duration: 1 });
-    } });
+    } }).desfaz);
     stHist = ScrollTrigger.create({
       trigger: secao,
       start: () => `top ${Math.round(innerHeight * ANTES)}px`,
@@ -289,6 +290,34 @@ function inicia(secao, app) {
       split.revert();
     } catch {
     }
+  };
+}
+function inicia(secao, app) {
+  let desfaz = monta(secao);
+  if (reduz) return desfaz;
+  const palco = $(".numeros-palco", secao);
+  let preso = cabePreso(palco), espera = 0;
+  const confere = () => {
+    clearTimeout(espera);
+    espera = setTimeout(() => {
+      if (cabePreso(palco) === preso) return;
+      const refaz = () => {
+        desfaz?.();
+        desfaz = monta(secao);
+        preso = cabePreso(palco);
+        ScrollTrigger.sort();
+        ScrollTrigger.refresh();
+      };
+      if (app?.agora) app.agora(refaz);
+      else refaz();
+    }, 280);
+  };
+  addEventListener("resize", confere);
+  return () => {
+    removeEventListener("resize", confere);
+    clearTimeout(espera);
+    desfaz?.();
+    desfaz = null;
   };
 }
 export {

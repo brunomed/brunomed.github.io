@@ -121,7 +121,7 @@
   .demo-botao { padding: 0 12px; }
 }
 
-@media (max-width: 340px) {
-  .demo-botoes { gap: 6px; }
-  .demo-botao { padding: 0 10px; }
+@media (max-width: 350px) {
+  .demo-botoes { gap: 5px; }
+  .demo-botao { padding: 0 8px; font-size: 12px; }
 }

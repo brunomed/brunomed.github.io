@@ -113,12 +113,16 @@ async function inicia() {
     }
   };
   const focoDaSecao = (el) => el.matches("h1, h2") ? el : el.querySelector("h1, h2") || el;
+  let indo = null;
   const irParaSecao = (id, { suave = true } = {}) => {
     const el = document.getElementById(id);
     if (!el) return;
     const y = id === "inicio" ? 0 : yDaSecao(el);
+    const esta = { id, el };
+    indo = suave ? esta : null;
     rolaPara(y, { suave });
     quandoParar(() => {
+      if (indo === esta) indo = null;
       focaSem(focoDaSecao(el));
       menu.rele();
     });
@@ -188,6 +192,8 @@ async function inicia() {
   } else app.abriu();
   let ctx = null, coletor = null, desfazSecoes = [], desfazPecas = null, atual = null;
   const posicoes = /* @__PURE__ */ new Map();
+  let saidaDaHome = null, marcaDaVolta = null;
+  let marcaDaHome = () => null, alvoDaMarca = () => null;
   const disponiveis = () => ordem.filter((o) => o.dados);
   const proximo = (id) => {
     const ex = disponiveis();
@@ -225,6 +231,7 @@ async function inicia() {
   }
   function desmonta({ naTransicao = false } = {}) {
     if (atual) posicoes.set(atual, M.rolagem.y());
+    if (atual === "bruno") saidaDaHome = { y: M.rolagem.y(), marca: marcaDaHome(), w: innerWidth, h: innerHeight };
     desfazPecas?.();
     desfazPecas = null;
     desfazSecoes.forEach((f) => {
@@ -310,7 +317,12 @@ async function inicia() {
     M.fechaColetor();
     app.ctx = ctx;
     ScrollTrigger.refresh();
-    const y = ancora ? null : id === "bruno" || restaura ? posicoes.get(id) || 0 : 0;
+    let y = ancora ? null : id === "bruno" || restaura ? posicoes.get(id) || 0 : 0;
+    marcaDaVolta = null;
+    if (y && id === "bruno" && saidaDaHome?.marca && Math.abs(saidaDaHome.y - y) < 8 && (saidaDaHome.w !== innerWidth || saidaDaHome.h !== innerHeight)) {
+      marcaDaVolta = saidaDaHome.marca;
+      y = alvoDaMarca(marcaDaVolta) ?? y;
+    }
     restaurando = !ancora && y ? y : null;
     if (ancora) rolaPara(ancora);
     else rolaPara(y);
@@ -342,9 +354,10 @@ async function inicia() {
     }
     ScrollTrigger.refresh();
     if (restaurando != null) {
-      rolaPara(restaurando);
+      rolaPara((marcaDaVolta && alvoDaMarca(marcaDaVolta)) ?? restaurando);
       ScrollTrigger.update();
       restaurando = null;
+      marcaDaVolta = null;
     }
     menu.rele();
     if (foco) {
@@ -494,50 +507,111 @@ async function inicia() {
       guardada = null;
     }
   }
+  ScrollTrigger.addEventListener("revert", () => {
+    if (atual !== "bruno") return;
+    const todos = ScrollTrigger.getAll();
+    const y0 = scrollY;
+    const topoDe = (el) => y0 + el.getBoundingClientRect().top;
+    const comEspaco = todos.filter((t) => t.pin && t.trigger && t.vars.pinSpacing !== false);
+    const chaves = /* @__PURE__ */ new Map();
+    const chaveDe = (t) => {
+      let c = chaves.get(t);
+      if (c) return c;
+      let k = t.trigger ? topoDe(t.trigger) : (t.start || 0) + innerHeight, depois = 0;
+      if (t.trigger && !t.pin) {
+        for (const p of comEspaco) {
+          if (p === t || p.pin === t.trigger || !t.trigger.contains(p.pin)) continue;
+          const kp = topoDe(p.trigger);
+          if (kp >= k) {
+            k = kp;
+            depois = 1;
+          }
+        }
+      }
+      c = [-(t.vars?.refreshPriority || 0), t.vars?.containerAnimation ? 1e6 : k, depois];
+      chaves.set(t, c);
+      return c;
+    };
+    ScrollTrigger.sort((a, b) => {
+      const A = chaveDe(a), B = chaveDe(b);
+      return A[0] - B[0] || A[1] - B[1] || A[2] - B[2];
+    });
+  });
   const marcos = SECOES.map((n) => $(`[data-secao="${n}"]`, vHome)).filter(Boolean).map((el) => ScrollTrigger.create({ trigger: el, start: "top top", end: "bottom top", refreshPriority: -100 }));
   const COMECO = 0.03;
-  const pinoDe = (m) => ScrollTrigger.getAll().find((s) => s.pin === m.trigger);
+  let pinos = [];
+  const lePinos = () => {
+    const todos = ScrollTrigger.getAll();
+    pinos = marcos.map((m) => todos.find((st) => st.pin === m.trigger));
+  };
   const tetoTopo = (pino) => pino.start + COMECO * (pino.end - pino.start);
   const restoDe = (i, pino) => [pino.end, Math.max(pino.end + 1, marcos[i + 1]?.start ?? marcos[i].end)];
-  let marcaRedim = null, tRedim = 0;
-  const marcaAgora = () => {
-    if (atual !== "bruno") return null;
-    const y = M.rolagem.y();
+  const fracao = (y, a, b) => (y - a) / Math.max(1, b - a);
+  const marcaDe = (y) => {
+    if (pinos.length !== marcos.length) lePinos();
+    const max = ScrollTrigger.maxScroll(window);
+    if (max > 0 && y >= max - 2) return { tipo: "fim" };
     for (let i = 0; i < marcos.length; i++) {
-      const m = marcos[i], pino = pinoDe(m);
-      if (!pino) {
-        if (y >= m.start && y < m.end) return { i, tipo: "marco", p: (y - m.start) / Math.max(1, m.end - m.start) };
-        continue;
+      const m = marcos[i], pino = pinos[i];
+      if (pino) {
+        if (i === 0 && y < tetoTopo(pino)) return { i, tipo: "topo", y };
+        if (y >= pino.start && y < pino.end) return { i, tipo: "pino", p: fracao(y, pino.start, pino.end) };
+        if (i > 0 && y >= m.start && y < pino.start) return { i, tipo: "antes", p: fracao(y, m.start, pino.start) };
+        const [a, b] = restoDe(i, pino);
+        if (y >= a && y < b) return { i, tipo: "resto", p: fracao(y, a, b) };
+        if (i === 0) continue;
       }
-      if (y < pino.start) {
-        if (i === 0) return { i, tipo: "topo", y };
-        continue;
-      }
-      if (i === 0 && y < tetoTopo(pino)) return { i, tipo: "topo", y };
-      if (y < pino.end) return { i, tipo: "pino", p: (y - pino.start) / Math.max(1, pino.end - pino.start) };
-      const [a, b] = restoDe(i, pino);
-      if (y < b) return { i, tipo: "resto", p: (y - a) / Math.max(1, b - a) };
+      if (y >= m.start && y < m.end) return { i, tipo: "marco", p: fracao(y, m.start, m.end) };
     }
     return null;
   };
+  const alvoDe = (mc) => {
+    if (!mc) return null;
+    if (mc.tipo === "fim") return ScrollTrigger.maxScroll(window);
+    if (mc.tipo === "secao") return mc.id === "inicio" ? 0 : yDaSecao(mc.el);
+    const m = marcos[mc.i], pino = pinos[mc.i];
+    if (mc.tipo === "topo") return pino ? Math.min(mc.y, tetoTopo(pino)) : mc.y;
+    if (pino && mc.tipo === "pino") return pino.start + mc.p * (pino.end - pino.start);
+    if (pino && mc.tipo === "antes") return m.start + mc.p * Math.max(0, pino.start - m.start);
+    if (pino && mc.tipo === "resto") {
+      const [a, b] = restoDe(mc.i, pino);
+      return a + mc.p * (b - a);
+    }
+    return m.start + mc.p * (m.end - m.start);
+  };
+  let marcaRedim = null, tRedim = 0;
+  let ultima = null, wMedido = innerWidth, hMedido = innerHeight;
+  const mesmoTamanho = () => innerWidth === wMedido && (!fino || innerHeight === hMedido);
+  const guardaMarca = () => {
+    if (!marcaRedim && atual === "bruno" && !transicao.emCurso && mesmoTamanho()) ultima = marcaDe(M.rolagem.y());
+  };
+  addEventListener("scroll", guardaMarca, { passive: true });
+  const marcaAgora = () => atual === "bruno" ? marcaDe(M.rolagem.y()) : null;
+  marcaDaHome = () => mesmoTamanho() ? marcaAgora() : ultima;
+  alvoDaMarca = (mc) => {
+    lePinos();
+    const a = alvoDe(mc);
+    return a == null ? null : Math.max(0, Math.round(a));
+  };
   addEventListener("resize", () => {
-    if (!marcaRedim) marcaRedim = marcaAgora();
+    if (!marcaRedim && atual === "bruno") marcaRedim = indo ? { tipo: "secao", ...indo } : ultima || marcaAgora();
     clearTimeout(tRedim);
     tRedim = setTimeout(() => {
       marcaRedim = null;
+      guardaMarca();
     }, 1200);
   });
   ScrollTrigger.addEventListener("refresh", () => {
-    if (!marcaRedim || atual !== "bruno" || transicao.emCurso) return;
-    const { i, tipo, p, y } = marcaRedim;
-    const m = marcos[i], pino = pinoDe(m);
-    let alvo;
-    if (tipo === "topo") alvo = pino ? Math.min(y, tetoTopo(pino)) : y;
-    else if (tipo === "pino" && pino) alvo = pino.start + p * (pino.end - pino.start);
-    else if (tipo === "resto" && pino) {
-      const [a, b] = restoDe(i, pino);
-      alvo = a + p * (b - a);
-    } else alvo = m.start + p * (m.end - m.start);
+    lePinos();
+    wMedido = innerWidth;
+    hMedido = innerHeight;
+    if (atual !== "bruno" || transicao.emCurso) return;
+    if (!marcaRedim) {
+      ultima = marcaDe(M.rolagem.y());
+      return;
+    }
+    const alvo = alvoDe(marcaRedim);
+    if (alvo == null) return;
     rolaPara(Math.max(0, Math.round(alvo)));
     ScrollTrigger.update();
   });

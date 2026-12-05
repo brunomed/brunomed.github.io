@@ -414,6 +414,8 @@ ol, ul { padding: 0; list-style: none; }
   .botao:not(.botao--g) { --botao-altura: max(44px, var(--f-botao-altura)); }
   .menu .botao { --botao-altura: 44px; }
   .botao-menu { width: 44px; height: 44px; }
+
+  .menu-fecha { top: calc((var(--menu-altura) - 44px) / 2); }
   .info::before { content: ""; position: absolute; inset: -9px; }
 }
 
