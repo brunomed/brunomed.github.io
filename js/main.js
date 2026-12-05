@@ -194,6 +194,10 @@ async function inicia() {
   const posicoes = /* @__PURE__ */ new Map();
   let saidaDaHome = null, marcaDaVolta = null;
   let marcaDaHome = () => null, alvoDaMarca = () => null;
+  let saidaPedida = null;
+  const anotaSaida = (para) => {
+    if (atual === "bruno" && para !== "bruno" && !transicao.emCurso) saidaPedida = { y: M.rolagem.y(), marca: marcaDaHome(), w: innerWidth, h: innerHeight };
+  };
   const disponiveis = () => ordem.filter((o) => o.dados);
   const proximo = (id) => {
     const ex = disponiveis();
@@ -231,7 +235,11 @@ async function inicia() {
   }
   function desmonta({ naTransicao = false } = {}) {
     if (atual) posicoes.set(atual, M.rolagem.y());
-    if (atual === "bruno") saidaDaHome = { y: M.rolagem.y(), marca: marcaDaHome(), w: innerWidth, h: innerHeight };
+    if (atual === "bruno") {
+      saidaDaHome = saidaPedida || { y: M.rolagem.y(), marca: marcaDaHome(), w: innerWidth, h: innerHeight };
+      if (saidaPedida) posicoes.set("bruno", saidaPedida.y);
+    }
+    saidaPedida = null;
     desfazPecas?.();
     desfazPecas = null;
     desfazSecoes.forEach((f) => {
@@ -391,6 +399,7 @@ async function inicia() {
       return Promise.resolve();
     }
     const alvo = id === "bruno" ? "#/" : `#/${id}`;
+    anotaSaida(id);
     guardaLugar();
     if (location.hash !== alvo) history.pushState({ id }, "", alvo);
     navegacao.restaura = restaura;
@@ -418,6 +427,7 @@ async function inicia() {
     const r2 = rotaDe(location.hash);
     const yGuardado = e.state && e.state.id === r2.id && Number.isFinite(e.state.y) ? e.state.y : null;
     if (yGuardado != null) posicoes.set(r2.id, yGuardado);
+    anotaSaida(r2.id);
     navegacao.restaura = true;
     transicao.vai(r2.id, { rapido: true });
   });
@@ -453,8 +463,17 @@ async function inicia() {
           transicao.vai("bruno", { x: ev.clientX, y: ev.clientY }).then(() => irParaSecao(destino, { suave: false }));
         } else irParaSecao(destino, { suave: true });
       };
-      if (menu.aberto) menu.fecha({ devolveFoco: false }).then(vaiRolar);
-      else vaiRolar();
+      if (menu.aberto) {
+        const el = atual === "bruno" ? document.getElementById(destino) : null;
+        if (el) {
+          const cedo = { id: destino, el };
+          indo = cedo;
+          setTimeout(() => {
+            if (indo === cedo) indo = null;
+          }, 1500);
+        }
+        menu.fecha({ devolveFoco: false }).then(vaiRolar);
+      } else vaiRolar();
     }
   });
   document.addEventListener("keydown", (ev) => {
@@ -553,6 +572,7 @@ async function inicia() {
     if (max > 0 && y >= max - 2) return { tipo: "fim" };
     for (let i = 0; i < marcos.length; i++) {
       const m = marcos[i], pino = pinos[i];
+      if (m.trigger.hidden) continue;
       if (pino) {
         if (i === 0 && y < tetoTopo(pino)) return { i, tipo: "topo", y };
         if (y >= pino.start && y < pino.end) return { i, tipo: "pino", p: fracao(y, pino.start, pino.end) };

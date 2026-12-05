@@ -1,4 +1,4 @@
-import { gsap, ScrollTrigger, $, $$, reduz, fino, sobeLinhas, chega, trilho } from "../motion.js";
+import { gsap, ScrollTrigger, $, $$, reduz, fino, sobeLinhas, chega, trilho, comColetor } from "../motion.js";
 const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
 const DASH = 10, GAP = 7, ESPESSURA = 2, ALCANCE = 5;
 const SUAVE = 0.5, TAU = 110;
@@ -15,6 +15,7 @@ const PROF = [
   [".objeto-poster-nome", 0.9],
   [".objeto-poster-rotulo", 0.35]
 ];
+const MQ = "(max-width: 809px)";
 function ruido(i, sal) {
   const v = Math.sin((i + 1) * sal) * 43758.5453;
   return v - Math.floor(v);
@@ -31,6 +32,47 @@ function inicia(secao, app) {
   chega($$(".trabalhos-abertura .rotulo", secao), { gatilho: titulo, inicio: "top 82%", y: 14, stagger: 0.12 });
   if (reduz) return () => {
   };
+  const pecas = { palco, pista, passos, fim, titulo };
+  const vistos = { entradas: /* @__PURE__ */ new Set(), fim: false };
+  let coisas = [], limpa = null;
+  const arma = () => {
+    coisas = [];
+    limpa = comColetor(coisas, () => monta(secao, app, pecas, vistos));
+  };
+  const desarma = () => {
+    try {
+      limpa?.();
+    } catch (e) {
+      console.error(e);
+    }
+    limpa = null;
+    coisas.splice(0).forEach((f) => {
+      try {
+        f();
+      } catch (e) {
+        console.error(e);
+      }
+    });
+  };
+  arma();
+  const mq = matchMedia(MQ);
+  const cruzou = () => {
+    const refaz = () => {
+      desarma();
+      arma();
+      ScrollTrigger.sort();
+      ScrollTrigger.refresh();
+    };
+    if (app?.agora) app.agora(refaz);
+    else refaz();
+  };
+  mq.addEventListener("change", cruzou);
+  return () => {
+    mq.removeEventListener("change", cruzou);
+    desarma();
+  };
+}
+function monta(secao, app, { palco, pista, passos, fim, titulo }, vistos) {
   const limpezas = [];
   const tomBase = secao.dataset.tom || "escuro";
   secao.dataset.papel = "palco";
@@ -113,18 +155,21 @@ function inicia(secao, app) {
   reguas.forEach(montaRegua);
   const ro = new ResizeObserver(() => reguas.forEach(montaRegua));
   reguas.forEach((rg) => ro.observe(rg.host));
-  const entradas = passos.map((li) => {
+  const entradas = passos.map((li, i) => {
     const tl = gsap.timeline({ paused: true });
     sobeLinhas($(".passo-num", li), { timeline: tl, posicao: 0, duracao: 1.1 });
     sobeLinhas($(".passo-nome", li), { timeline: tl, posicao: 0.08, duracao: 1.1 });
     chega($(".passo-linha", li), { timeline: tl, posicao: 0.22, y: 16 });
-    return { tl, foi: false };
+    const foi = vistos.entradas.has(i);
+    if (foi) tl.progress(1);
+    return { tl, foi };
   });
-  let fimTl = null, fimFoi = false;
+  let fimTl = null, fimFoi = vistos.fim;
   if (fim) {
     fimTl = gsap.timeline({ paused: true });
     sobeLinhas($(".trabalhos-fim-titulo", fim), { timeline: fimTl, posicao: 0, duracao: 1.1 });
     chega($(".trabalhos-fim-botao", fim), { timeline: fimTl, posicao: 0.3, y: 16 });
+    if (fimFoi) fimTl.progress(1);
   }
   const camada = document.createElement("div");
   camada.className = "trabalhos-inunda";
@@ -310,11 +355,13 @@ function inicia(secao, app) {
       const vem = largo ? ds[i] < 0.62 && r.top < vh * 0.82 : r.top < vh * 0.86;
       if (vem) {
         e.foi = true;
+        vistos.entradas.add(i);
         e.tl.play();
       }
     });
     if (rf && (largo ? rf.left < vw * 0.92 && rf.top < vh * 0.85 : rf.top < vh * 0.86)) {
       fimFoi = true;
+      vistos.fim = true;
       fimTl?.play();
     }
     passos.forEach((li, i) => {
@@ -394,6 +441,11 @@ function inicia(secao, app) {
     }
   });
   if (perto.isActive) acorda();
+  const aoRefresh = () => {
+    if (perto.isActive) acorda();
+    else dorme();
+  };
+  ScrollTrigger.addEventListener("refresh", aoRefresh);
   const clique = (ev) => {
     if (ev.target instanceof Element && ev.target.closest(".passo-link")) paraCoreo();
   };
@@ -419,6 +471,7 @@ function inicia(secao, app) {
   const vigia = () => zeraLado();
   for (const el of [suave, palco, pista]) el?.addEventListener("scroll", vigia, { passive: true });
   return () => {
+    ScrollTrigger.removeEventListener("refresh", aoRefresh);
     dorme();
     perto.kill();
     ro.disconnect();
