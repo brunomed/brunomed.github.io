@@ -1,4 +1,4 @@
-import { gsap, ScrollTrigger, $, $$, reduz, celular, sobeLinhas, chega } from "../motion.js";
+import { gsap, ScrollTrigger, $, $$, reduz, sobeLinhas, chega } from "../motion.js";
 const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
 const abaixo = (el) => {
   const r = el.getBoundingClientRect();
@@ -226,7 +226,8 @@ function inicia(secao) {
   const quadro = $(".sobre-quadro", secao);
   const lista = $$(".sobre-ficha > li", secao);
   const rotulo = varre($(".sobre-texto > .rotulo", secao), { gatilho: grade, inicio: "top 80%" });
-  const nome = varre($(".sobre-quadro-nome", secao), { gatilho: celular() ? quadro : grade, inicio: celular() ? "top 88%" : "top 80%", atraso: 0.1 });
+  const umaColuna = matchMedia("(max-width: 980px)").matches;
+  const nome = varre($(".sobre-quadro-nome", secao), { gatilho: umaColuna ? quadro : grade, inicio: umaColuna ? "top 88%" : "top 80%", atraso: 0.1 });
   desfaz.push(rotulo.desfaz, nome.desfaz);
   const titulo = $("[data-sobre-titulo]", secao);
   sobeESolta(titulo, { inicio: "top 86%" });

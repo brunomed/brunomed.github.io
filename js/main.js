@@ -62,6 +62,7 @@ async function inicia() {
     velocidade = s.getVelocity();
   } });
   M.rolagem.y = () => smoother ? smoother.scrollTop() : scrollY;
+  const yDeGuardar = () => smoother ? scrollY : M.rolagem.y();
   M.rolagem.v = () => velocidade;
   const rolaPara = (alvo, { suave = false, onde = "top top" } = {}) => {
     if (typeof alvo === "number") {
@@ -196,7 +197,7 @@ async function inicia() {
   let marcaDaHome = () => null, alvoDaMarca = () => null;
   let saidaPedida = null;
   const anotaSaida = (para) => {
-    if (atual === "bruno" && para !== "bruno" && !transicao.emCurso) saidaPedida = { y: M.rolagem.y(), marca: marcaDaHome(), w: innerWidth, h: innerHeight };
+    if (atual === "bruno" && para !== "bruno" && !transicao.emCurso) saidaPedida = { y: yDeGuardar(), marca: marcaDaHome(), w: innerWidth, h: innerHeight };
   };
   const disponiveis = () => ordem.filter((o) => o.dados);
   const proximo = (id) => {
@@ -234,9 +235,9 @@ async function inicia() {
     if (meta) meta.content = fundoDe(id);
   }
   function desmonta({ naTransicao = false } = {}) {
-    if (atual) posicoes.set(atual, M.rolagem.y());
+    if (atual) posicoes.set(atual, yDeGuardar());
     if (atual === "bruno") {
-      saidaDaHome = saidaPedida || { y: M.rolagem.y(), marca: marcaDaHome(), w: innerWidth, h: innerHeight };
+      saidaDaHome = saidaPedida || { y: yDeGuardar(), marca: marcaDaHome(), w: innerWidth, h: innerHeight };
       if (saidaPedida) posicoes.set("bruno", saidaPedida.y);
     }
     saidaPedida = null;
@@ -414,7 +415,7 @@ async function inicia() {
     const st = history.state && typeof history.state === "object" ? history.state : {};
     if (st.id && st.id !== atual) return;
     try {
-      history.replaceState({ ...st, id: atual, y: Math.round(M.rolagem.y()) }, "");
+      history.replaceState({ ...st, id: atual, y: Math.round(yDeGuardar()) }, "");
     } catch {
     }
   }
@@ -503,13 +504,17 @@ async function inicia() {
     }, 220);
   }).observe(conteudo);
   try {
+    ScrollTrigger.clearScrollMemory("manual");
+  } catch {
+  }
+  try {
     history.scrollRestoration = "manual";
   } catch {
   }
   const CHAVE_ROLAGEM = "portfolio-rolagem";
   const gravaRolagem = () => {
     try {
-      sessionStorage.setItem(CHAVE_ROLAGEM, JSON.stringify({ vista: atual, y: Math.round(M.rolagem.y()) }));
+      sessionStorage.setItem(CHAVE_ROLAGEM, JSON.stringify({ vista: atual, y: Math.round(yDeGuardar()) }));
     } catch {
     }
   };

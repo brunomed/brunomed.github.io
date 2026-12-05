@@ -2,6 +2,8 @@
 .videos-cabeca { display: grid; gap: 22px; justify-items: start; }
 .videos-titulo .linha { white-space: nowrap; }
 
+@media (max-width: 360px) { .videos-titulo { font-size: min(44px, calc((100vw - 40px) / 7.2)); } }
+
 .videos-janela {
   margin-top: clamp(36px, 4.5vh, 44px);
   overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain;
